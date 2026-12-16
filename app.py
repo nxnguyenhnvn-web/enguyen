@@ -17,6 +17,7 @@ import chart as C
 import data as D
 import features as FE
 import forecast as F
+import news_tab as NT
 
 st.set_page_config(page_title="enguyen · VN Transport & Ports", page_icon="⚓", layout="wide")
 # FireAnt / HOSE board convention: green up, red down, yellow reference, purple ceiling, cyan floor
@@ -255,8 +256,12 @@ c2.metric("Group avg 1D", f"{avg1d:+.2%}")
 c3.metric("Stocks loaded", len(res))
 c4.metric("Forecast engine", ("Kronos · " + model_name.split("/")[-1]) if use_kronos else "Statistical")
 
-tab_rank, tab_stock, tab_ml, tab_fc, tab_macro = st.tabs(
-    ["🏆 Ranking", "🔎 Stock detail", "🤖 ML ranking", "🔮 Forecast & backtest", "🌏 Macro"])
+tab_rank, tab_stock, tab_ml, tab_fc, tab_macro, tab_news = st.tabs(
+    ["🏆 Ranking", "🔎 Stock detail", "🤖 ML ranking", "🔮 Forecast & backtest", "🌏 Macro", "📰 News"])
+
+# News first: the Stock detail tab calls st.stop() when no data loaded, which would skip it.
+with tab_news:
+    NT.render(symbols)
 
 # ------------------------------------------------------------------ ranking
 with tab_rank:

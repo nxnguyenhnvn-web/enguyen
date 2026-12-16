@@ -6,6 +6,9 @@ pandas
 numpy
 matplotlib
 lightgbm
+# Sector news tab (news_feed.py)
+feedparser
+requests
 # Kronos forecasting (model code in kronos_src/, weights auto-downloaded from Hugging Face)
 torch
 huggingface_hub

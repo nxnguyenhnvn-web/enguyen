@@ -23,6 +23,15 @@ Model weights (`NeoQuasar/Kronos-mini|small|base`) download from Hugging Face on
 | Macro | Sub-sector × macro-factor sensitivity matrix, VN-Index regime |
 
 | ML ranking | LightGBM cross-sectional ranker over ~125 liquid stocks: today's ML score with drivers, walk-forward backtest vs Kronos and momentum, feature importance |
+| News | Port / shipping / logistics / aviation / road-rail news and rumours, auto-refreshed every 15 min; tagged by sector and ticker; most-mentioned tickers |
+
+### News tab (`news_feed.py`, `news_tab.py`)
+- **Press RSS**: VnExpress, CafeF, Vietstock, VnEconomy, Thanh Niên, Tuổi Trẻ, Báo Giao thông, VietnamPlus — filtered to the sector by keywords and ticker/company names.
+- **Google News** (vi-VN): sector searches plus searches for the tickers in the selected group.
+- **Rumours / community**: F319 forum (best effort) and posts with words like *tin đồn, rò rỉ, nguồn tin*. Shown in their own sub-tab, marked unverified.
+- **FireAnt** (optional): FireAnt's API needs a login token. Add it in Streamlit Cloud → app → Settings → Secrets as `FIREANT_TOKEN = "..."`, and as a GitHub Actions secret with the same name for the hourly job. Without it, FireAnt is skipped.
+- **History**: `.github/workflows/update_news.yml` runs `update_news.py` hourly and commits `data/news_archive.json` (60 days), so the tab has history even when the app has been asleep.
+- Edit sources, tickers and keywords at the top of `news_feed.py`. Sentiment is a rough keyword count.
 
 **Composite score** = weighted FA (25) + TA (20) + Macro (15) + ML (20) + Forecast (10) + Liquidity (10); weights editable in the sidebar.
 
