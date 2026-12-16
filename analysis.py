@@ -38,11 +38,11 @@ UNIVERSE = {
 }
 
 GROUPS = {
-    "Vận tải công nghiệp (screenshot)": ["PJT", "CQN", "PHP", "GMD", "ALC", "CCR", "SCS", "MVN", "VTO",
+    "Industrial transport": ["PJT", "CQN", "PHP", "GMD", "ALC", "CCR", "SCS", "MVN", "VTO",
                                          "DXP", "PVP", "ULG", "TJC", "GIC", "STG", "VSG"],
-    "Cảng biển (seaports)": ["GMD", "PHP", "VSC", "SGP", "CDN", "DVP", "TCL", "PDN", "CLL", "DXP",
+    "Seaports": ["GMD", "PHP", "VSC", "SGP", "CDN", "DVP", "TCL", "PDN", "CLL", "DXP",
                              "CQN", "VGR", "PSP", "MVN", "CCR", "HAH"],
-    "Vận tải biển (shipping/tankers)": ["HAH", "VOS", "VTO", "PVT", "PVP", "GSP", "VIP", "PJT", "VSG", "TJC"],
+    "Shipping & tankers": ["HAH", "VOS", "VTO", "PVT", "PVP", "GSP", "VIP", "PJT", "VSG", "TJC"],
 }
 
 # ---------------------------------------------------------------- macro

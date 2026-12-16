@@ -26,26 +26,31 @@ BAND = {"hose": .07, "hnx": .10, "upcom": .15}  # daily price limits
 
 st.markdown("""
 <style>
-.block-container {padding-top: 1.2rem; max-width: 100%;}
-header[data-testid="stHeader"] {background: #11141c;}
-section[data-testid="stSidebar"] {background: #161a23; border-right: 1px solid #262b38;}
-h1, h2, h3 {color: #e8eaed; letter-spacing: -.01em;}
-h1 {font-size: 1.6rem !important;}
-div[data-testid="stMetric"] {background: #1b1f2a; border: 1px solid #262b38; border-radius: 6px; padding: 8px 12px;}
-div[data-testid="stMetricLabel"] p {color: #787b86; font-size: .78rem;}
-div[data-testid="stMetricValue"] {font-size: 1.25rem; color: #e8eaed;}
-.stTabs [data-baseweb="tab-list"] {gap: 2px; border-bottom: 1px solid #262b38;}
-.stTabs [data-baseweb="tab"] {background: #1b1f2a; padding: 6px 16px; border-radius: 6px 6px 0 0; color: #9aa0ab;}
-.stTabs [aria-selected="true"] {background: #262b38; color: #f26f21 !important;}
-div[data-testid="stExpander"] {background: #161a23; border: 1px solid #262b38; border-radius: 6px;}
-.brand {display:flex; align-items:center; gap:10px; margin-bottom:4px;}
-.brand .logo {background:#f26f21; color:#11141c; font-weight:800; border-radius:6px; padding:2px 8px; font-size:1.1rem;}
-.brand .name {color:#e8eaed; font-weight:700; font-size:1.25rem;}
+.block-container {padding-top: 2rem; padding-left: 2.5rem; padding-right: 2.5rem; max-width: 1600px;}
+header[data-testid="stHeader"] {background: transparent;}
+section[data-testid="stSidebar"] {background: #13161e; border-right: 1px solid #1f2430;}
+h1, h2, h3, h4, h5 {color: #e8eaed; letter-spacing: -.015em; font-weight: 600 !important;}
+h1 {font-size: 1.5rem !important; padding-bottom: 0 !important;}
+h3 {font-size: 1.05rem !important; margin-top: 1.2rem;}
+.subtitle {color: #6b7280; font-size: .85rem; margin: -2px 0 18px;}
+div[data-testid="stMetric"] {padding: 2px 0;}
+div[data-testid="stMetricLabel"] p {color: #6b7280; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em;}
+div[data-testid="stMetricValue"] {font-size: 1.35rem; color: #e8eaed; font-weight: 500;}
+.stTabs [data-baseweb="tab-list"] {gap: 22px; border-bottom: 1px solid #1f2430;}
+.stTabs [data-baseweb="tab"] {background: transparent; padding: 8px 0; color: #6b7280; font-size: .9rem;}
+.stTabs [aria-selected="true"] {color: #e8eaed !important;}
+.stTabs [data-baseweb="tab-highlight"] {background-color: #f26f21; height: 2px;}
+div[data-testid="stExpander"] details {border: 1px solid #1f2430; border-radius: 6px; background: transparent;}
+.brand {margin-bottom: 14px;}
+.brand .name {color:#e8eaed; font-weight:600; font-size:1.1rem; letter-spacing:-.01em;}
+.brand .name b {color:#f26f21;}
+.brand .tag {color:#6b7280; font-size:.75rem;}
 .board {width:100%; border-collapse:collapse; font-size:.8rem; font-variant-numeric: tabular-nums;}
-.board th {color:#787b86; font-weight:500; text-align:right; padding:3px 6px; border-bottom:1px solid #262b38;}
+.board th {color:#6b7280; font-weight:500; text-align:right; padding:3px 6px; border-bottom:1px solid #1f2430;
+          font-size:.68rem; text-transform:uppercase; letter-spacing:.05em;}
 .board th:first-child, .board td:first-child {text-align:left;}
-.board td {padding:5px 6px; text-align:right; border-bottom:1px solid #1f2430; font-weight:600;}
-.board tr:hover td {background:#232836;}
+.board td {padding:4px 6px; text-align:right; font-weight:500;}
+.board tr:hover td {background:#1b1f2a;}
 .board .hdr {display:flex; justify-content:space-between; padding:4px 6px; color:#e8eaed; font-weight:600;}
 .pill {color:white; padding:3px 10px; border-radius:4px; font-weight:700; font-size:.85rem;}
 </style>""", unsafe_allow_html=True)
@@ -133,9 +138,8 @@ def ml_backtest():
 
 
 # ------------------------------------------------------------------ sidebar
-st.sidebar.markdown("<div class='brand'><span class='logo'>e</span><span class='name'>enguyen</span></div>"
-                    "<div style='color:#787b86;font-size:.8rem;margin-bottom:8px'>VN Transport & Ports</div>",
-                    unsafe_allow_html=True)
+st.sidebar.markdown("<div class='brand'><div class='name'><b>e</b>nguyen</div>"
+                    "<div class='tag'>Vietnam transport & ports</div></div>", unsafe_allow_html=True)
 board_slot = st.sidebar.container()  # filled with the price board once data is loaded
 group = st.sidebar.selectbox("Stock group", list(A.GROUPS))
 extra = st.sidebar.text_input("Add tickers (comma separated)", "")
@@ -232,8 +236,8 @@ if res:  # FireAnt-style watchlist board, sorted by % change like the original
     avg = np.mean([r["chg_1d"] for r in res.values()])
     board_slot.markdown(
         f"<div class='hdr board' style='display:flex;justify-content:space-between;padding:4px 6px;font-weight:600'>"
-        f"<span>{group.split(' (')[0]}</span><span style='color:{board_color(avg, 0)}'>{avg:+.2%}</span></div>"
-        f"<table class='board'><tr><th>Mã</th><th>Giá</th><th>+/-</th><th>KL</th></tr>{rows_html}</table>",
+        f"<span>{group}</span><span style='color:{board_color(avg, 0)}'>{avg:+.2%}</span></div>"
+        f"<table class='board'><tr><th>Ticker</th><th>Price</th><th>Chg</th><th>Vol</th></tr>{rows_html}</table>",
         unsafe_allow_html=True)
 
 
@@ -242,12 +246,14 @@ def rating_color(r):
 
 
 def reasons_md(items):
-    icon = {"+": "🟢", "-": "🔴", "~": "🟡"}
+    icon = {"+": ":green[▲]", "-": ":red[▼]", "~": ":orange[•]"}
     return "\n".join(f"- {icon[s]} {t}" for s, t in items)
 
 
 # ------------------------------------------------------------------ header
 st.title(group)
+st.markdown(f"<div class='subtitle'>{len(symbols)} Vietnamese listed stocks · prices in thousand VND · "
+            f"updated {pd.Timestamp.now(tz='Asia/Ho_Chi_Minh'):%d %b %Y, %H:%M}</div>", unsafe_allow_html=True)
 c1, c2, c3, c4 = st.columns(4)
 if market:
     c1.metric("VN-Index", f"{market['close']:,.2f}", f"{market['ret_3m']:+.1%} 3M")
@@ -257,11 +263,7 @@ c3.metric("Stocks loaded", len(res))
 c4.metric("Forecast engine", ("Kronos · " + model_name.split("/")[-1]) if use_kronos else "Statistical")
 
 tab_rank, tab_stock, tab_ml, tab_fc, tab_macro, tab_news = st.tabs(
-    ["🏆 Ranking", "🔎 Stock detail", "🤖 ML ranking", "🔮 Forecast & backtest", "🌏 Macro", "📰 News"])
-
-# News first: the Stock detail tab calls st.stop() when no data loaded, which would skip it.
-with tab_news:
-    NT.render(symbols)
+    ["Ranking", "Stock detail", "ML ranking", "Forecast & backtest", "Macro", "News"])
 
 # ------------------------------------------------------------------ ranking
 with tab_rank:
@@ -298,7 +300,7 @@ with tab_rank:
         st.caption("Forecast column uses the statistical model for screening until you run Kronos "
                    "(button below or per stock in the Forecast tab). Prices in 1,000 VND.")
 
-        if st.button(f"🔮 Run Kronos forecast + backtest for all {len(res)} stocks", disabled=not use_kronos):
+        if st.button(f"Run Kronos forecast + backtest for all {len(res)} stocks", disabled=not use_kronos):
             bar = st.progress(0.0)
             for i, sym in enumerate(res):
                 bar.progress(i / len(res), text=f"Kronos → {sym}")
@@ -331,8 +333,8 @@ with tab_stock:
 
     # --- chart
     C.render(d, sym, fc=r["fc"], height=720, default_range="1Y", key="detail")
-    st.caption("Kéo để di chuyển, cuộn để phóng to · bật/tắt chỉ báo trên thanh công cụ · ⚙ đổi tham số "
-               f"(lưu trong trình duyệt) · Dự báo = {r['fc']['engine']} {horizon} phiên, đường chấm = P10/P90.")
+    st.caption("Drag to pan, scroll to zoom · toggle indicators in the toolbar · ⚙ changes their settings "
+               f"(saved in your browser) · Forecast = {r['fc']['engine']}, {horizon} sessions, dotted lines = P10/P90.")
 
     # --- scorecard
     st.markdown("### Scorecard & reasons")
@@ -522,4 +524,9 @@ with tab_macro:
 - **FDI & industrial parks** – northern FDI (Hai Phong, Quang Ninh) feeds GMD, PHP, VSC, CQN, DXP.
 - **Infrastructure** – Lach Huyen terminals, Cai Mep–Thi Vai, Lien Chieu (CDN), port tariff floor changes.""")
 
-st.caption("Data: Vietcap public APIs & Google News. Scores are rule-based and for research only — not investment advice.")
+# News last: its first fetch takes ~10 s and would otherwise hold up the other tabs.
+with tab_news:
+    NT.render(symbols)
+
+st.caption("Data: Vietcap public APIs, Vietnamese press RSS & Google News. Scores are rule-based and for research only "
+           "— not investment advice.")

@@ -64,9 +64,9 @@ button.on{background:#2a1d14}
 </style></head><body>
 <div id="bar">
   <div class="grp" id="ranges"></div>
-  <div class="grp"><span class="lbl">|</span><button data-type="candle">Nến</button><button data-type="line">Đường</button></div>
-  <div class="grp" id="ovl"><span class="lbl">Chỉ báo</span></div>
-  <div class="grp" id="subs"><span class="lbl">Khung phụ</span></div>
+  <div class="grp"><span class="lbl">|</span><button data-type="candle">Candles</button><button data-type="line">Line</button></div>
+  <div class="grp" id="ovl"><span class="lbl">Overlays</span></div>
+  <div class="grp" id="subs"><span class="lbl">Panels</span></div>
   <button id="gear" title="Indicator settings">⚙</button>
 </div>
 <div id="settings">
@@ -107,7 +107,7 @@ const ser=a=>a.map((v,i)=>v==null?{time:times[i]}:{time:times[i],value:+v.toFixe
 const RANGES={"1M":21,"3M":63,"6M":126,"1Y":250,"3Y":750,"All":1e9};
 const rg=document.getElementById("ranges");
 Object.keys(RANGES).forEach(r=>{const b=document.createElement("button");b.textContent=r;b.onclick=()=>{setRange(r)};b.dataset.r=r;rg.appendChild(b)});
-const OVL=[["MA","MA"],["EMA","EMA"],["BOLL","BOLL"],["VOL","Volume"]].concat(D.fc?[["FC","Dự báo"]]:[]);
+const OVL=[["MA","MA"],["EMA","EMA"],["BOLL","BOLL"],["VOL","Volume"]].concat(D.fc?[["FC","Forecast"]]:[]);
 const SUBS=[["MACD","MACD"],["RSI","RSI"],["STOCH","Stoch"]];
 function chip(parent,obj,key,label){const b=document.createElement("button");b.textContent=label;b.className=obj[key]?"on":"";
   b.onclick=()=>{obj[key]=!obj[key];b.className=obj[key]?"on":"";save();build(true)};parent.appendChild(b)}
@@ -163,7 +163,7 @@ function build(keepRange){
   if(S.ovl.FC&&D.fc){const fc=D.fc,link=[{time:bars[bars.length-1].time,value:bars[bars.length-1].close}];
     if(fc.paths) fc.paths.forEach(p=>chart.addSeries(LC.LineSeries,{color:"rgba(31,200,230,.25)",lineWidth:1,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false}).setData(link.concat(p)));
     [["high",2],["low",2],["mean",0]].forEach(([k,st])=>chart.addSeries(LC.LineSeries,{color:"#1fc8e6",lineWidth:k=="mean"?2:1,lineStyle:st,
-      priceLineVisible:false,lastValueVisible:k=="mean",title:k=="mean"?"Dự báo":""}).setData(link.concat(fc[k])))}
+      priceLineVisible:false,lastValueVisible:k=="mean",title:k=="mean"?"Forecast":""}).setData(link.concat(fc[k])))}
   // sub panes
   let pane=0;
   const subLeg=[];
