@@ -67,7 +67,7 @@ def foreign(symbol: str, start: str = "2020-01-01") -> pd.DataFrame:
 
 
 def load_one(sym):
-    return sym, D.history(sym), D.ratios_ttm(sym), foreign(sym)
+    return sym, D.history(sym, cross_check=False), D.ratios_ttm(sym), foreign(sym)   # fast path for ~125 stocks
 
 
 def load_all(symbols, workers=12) -> dict:

@@ -1,9 +1,11 @@
-"""Data access: Vietcap public APIs (prices, TTM ratios, profile, news) + Google News RSS."""
+"""Data access: prices cross-checked across Vietcap, Entrade, VNDirect and Vietstock;
+Vietcap IQ (TTM ratios, profile, news) + Google News RSS."""
 import json
 import time
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 import pandas as pd
@@ -59,25 +61,91 @@ def _vndirect(symbol, days):
         return _frame(json.loads(r.read()))
 
 
-SOURCES = [("Vietcap", _vietcap), ("Entrade", _entrade), ("VNDirect", _vndirect)]
+def _vietstock(symbol, days):
+    to = int(time.time()) + 86400
+    url = (f"https://api.vietstock.vn/tvnew/history?symbol={symbol}&resolution=1D"
+           f"&from={to - days * 2 * 86400}&to={to}")
+    h = {**UA, "Referer": "https://stockchart.vietstock.vn/"}
+    with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=20) as r:
+        return _frame(json.loads(r.read()), 1 if "INDEX" in symbol else 1000)
 
 
-def history(symbol: str, days: int = 1500) -> pd.DataFrame:
-    """Daily OHLCV from the first source that answers (Vietcap blocks non-VN servers).
-    Stock prices in 1,000 VND, index in points; df.attrs['source'] names the source. Never raises."""
+# Priority order: when sources agree, rows come from the first one that has them.
+SOURCES = [("Vietcap", _vietcap), ("Entrade", _entrade), ("VNDirect", _vndirect), ("Vietstock", _vietstock)]
+TOLERANCE = 0.01   # sources differ by up to ~0.5% after dividend adjustments; >1% is treated as a real disagreement
+
+
+def _clean(df, symbol, days):
+    if df.empty:
+        return df
+    if "INDEX" not in symbol:
+        df = df[df["volume"] > 0]
+    return df.drop_duplicates("time").tail(days).reset_index(drop=True)
+
+
+def _single(symbol, days):
     for name, fn in SOURCES:
         try:
-            df = fn(symbol, days)
+            df = _clean(fn(symbol, days), symbol, days)
         except Exception:
             continue
-        if df.empty:
-            continue
-        if "INDEX" not in symbol:
-            df = df[df["volume"] > 0]
-        df = df.drop_duplicates("time").tail(days).reset_index(drop=True)
-        df.attrs["source"] = name
-        return df
+        if not df.empty:
+            df.attrs.update(source=name, sources=[name], fixed_days=0, last_spread=np.nan)
+            return df
     return pd.DataFrame()
+
+
+def history(symbol: str, days: int = 1500, cross_check: bool = True) -> pd.DataFrame:
+    """Daily OHLCV in 1,000 VND (index in points). Never raises.
+
+    cross_check=True fetches every source in parallel and, day by day, keeps the close most sources
+    agree on: a day where the preferred source is >1% away from the others' median is replaced by a
+    row from a source that agrees. cross_check=False takes the first source that answers (fast path,
+    used for the ~125-stock ML universe).
+    df.attrs: source (main source), sources (all that answered), fixed_days (days corrected),
+    last_spread (max % gap between sources on the latest close).
+    """
+    if not cross_check:
+        return _single(symbol, days)
+    got = {}
+    with ThreadPoolExecutor(max_workers=len(SOURCES)) as ex:
+        futs = {name: ex.submit(fn, symbol, days) for name, fn in SOURCES}
+        for name, f in futs.items():
+            try:
+                df = _clean(f.result(), symbol, days)
+                if not df.empty:
+                    got[name] = df.set_index("time")
+            except Exception:
+                pass
+    if not got:
+        return pd.DataFrame()
+    names = [n for n, _ in SOURCES if n in got]
+    closes = pd.DataFrame({n: got[n]["close"] for n in names}).sort_index()
+    # Main source: the longest history among sources that match the cross-source median on >=99% of
+    # their days (a source that adjusts past prices differently fails this), ties broken by priority.
+    med_all = closes.median(axis=1)
+    off_rate = {n: float(((closes[n] / med_all - 1).abs() > TOLERANCE).sum()) / len(got[n]) for n in names}
+    main = max(names, key=lambda n: (len(names) < 3 or off_rate[n] <= 0.01, len(got[n]), -names.index(n)))
+    out = got[main][["open", "high", "low", "close", "volume"]].copy()
+    fixed = 0
+    if len(names) >= 3:
+        others = closes.drop(columns=main).reindex(out.index)
+        med = others.median(axis=1)
+        suspect = (others.notna().sum(axis=1) >= 2) & ((out["close"] / med - 1).abs() > TOLERANCE)
+        for day in out.index[suspect]:
+            row = others.loc[day].dropna()
+            agree = [n for n in row.index if abs(row[n] / med[day] - 1) <= TOLERANCE]
+            if len(agree) >= 2:   # at least two other sources agree with each other, not with the main one
+                out.loc[day, ["open", "high", "low", "close", "volume"]] = \
+                    got[agree[0]].loc[day, ["open", "high", "low", "close", "volume"]].values
+                fixed += 1
+    if "avg" in got.get("Vietcap", pd.DataFrame()):
+        out["avg"] = got["Vietcap"]["avg"].reindex(out.index)
+    out = out.reset_index()
+    last = closes.loc[out["time"].iloc[-1]].dropna() if out["time"].iloc[-1] in closes.index else pd.Series()
+    out.attrs.update(source=main, sources=names, fixed_days=fixed,
+                     last_spread=float(last.max() / last.min() - 1) if len(last) > 1 else np.nan)
+    return out
 
 
 def profile(symbol: str) -> dict:

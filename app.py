@@ -203,7 +203,8 @@ def evaluate(sym):
     exch = "hnx" if "hnx" in grp else "upcom" if "upcom" in grp else "hose"
     ref, ceil, floor = price_limits(d, exch)
     return {"sym": sym, "name": prof.get("enOrganShortName") or A.UNIVERSE.get(sym, (sym,))[0], "sub": sub,
-            "src": h.attrs.get("source", "?"), "exch": exch, "ref": ref, "ceil": ceil, "floor": floor,
+            "src": h.attrs.get("source", "?"), "srcs": h.attrs.get("sources", []),
+            "fixed": h.attrs.get("fixed_days", 0), "spread": h.attrs.get("last_spread", np.nan), "exch": exch, "ref": ref, "ceil": ceil, "floor": floor,
             "color": board_color(snap["close"], ref, ceil, floor),
             "d": d, "snap": snap, "fa": fa, "rat": rat, "prof": prof, "fc": fc, "summ": summ,
             "scores": scores, "why": why, "total": total, "rating": A.rating(total),
@@ -218,10 +219,16 @@ missing = [s for s in symbols if s not in res]
 if missing:
     st.sidebar.warning("No/short price data: " + ", ".join(missing))
 if res:
-    srcs = pd.Series([r["src"] for r in res.values()]).value_counts()
+    used = pd.Series([s for r in res.values() for s in r["srcs"]]).value_counts()
     n_fa = sum(bool(r["fa"]) for r in res.values())
-    st.sidebar.caption(f"Prices: {', '.join(f'{k} ({v})' for k, v in srcs.items())} · "
-                       f"Fundamentals/news: {n_fa}/{len(res)} stocks (Vietcap IQ)")
+    n_fixed = sum(r["fixed"] > 0 for r in res.values())
+    st.sidebar.caption(f"Prices cross-checked across {', '.join(f'{k} ({v})' for k, v in used.items())}"
+                       + (f" · corrected days on {n_fixed} stock{'s' if n_fixed > 1 else ''}" if n_fixed else "")
+                       + f" · Fundamentals: {n_fa}/{len(res)} stocks (Vietcap IQ)")
+    split = {s: r["spread"] for s, r in res.items() if pd.notna(r["spread"]) and r["spread"] > D.TOLERANCE}
+    if split:
+        st.sidebar.warning("Sources disagree on the latest price: "
+                           + ", ".join(f"{s} ({v:.1%})" for s, v in sorted(split.items(), key=lambda x: -x[1])))
 else:
     st.error("Could not reach any price source (Vietcap, Entrade, VNDirect). Try again in a minute.")
     st.stop()
@@ -321,6 +328,15 @@ with tab_stock:
     st.markdown(f"<span style='background:{rating_color(r['rating'])};color:white;padding:4px 10px;border-radius:6px;"
                 f"font-weight:700'>{r['rating']} · {r['total']:.1f}/100</span> &nbsp; sub-sector **{r['sub']}** · "
                 f"sector {prof.get('sector', '–')}", unsafe_allow_html=True)
+    n_src = len(r["srcs"])
+    if n_src >= 2:
+        agree = ("agree on the latest close" if pd.isna(r["spread"]) or r["spread"] <= D.TOLERANCE
+                 else f"differ by {r['spread']:.1%} on the latest close")
+        st.caption(f"Price check: {n_src} sources ({', '.join(r['srcs'])}) {agree}"
+                   + (f"; {r['fixed']} day{'s' if r['fixed'] > 1 else ''} corrected where one source was off"
+                      if r["fixed"] else "") + f". Chart data from {r['src']}.")
+    else:
+        st.caption(f"Price check: only {r['src']} answered, so prices are not cross-checked.")
     m = st.columns(6)
     m[0].metric("Price", f"{s['close']:.2f}", f"{r['chg_1d']:+.2%}")
     m[1].metric("52W range", f"{s['lo52']:.1f} – {s['hi52']:.1f}", f"{s['from_hi52']:+.1%} from high")
@@ -528,5 +544,6 @@ with tab_macro:
 with tab_news:
     NT.render(symbols)
 
-st.caption("Data: Vietcap public APIs, Vietnamese press RSS & Google News. Scores are rule-based and for research only "
+st.caption("Data: prices cross-checked across Vietcap, Entrade, VNDirect & Vietstock; fundamentals from Vietcap IQ; "
+           "news from Vietnamese press RSS & Google News. Scores are rule-based and for research only "
            "— not investment advice.")

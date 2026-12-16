@@ -6,7 +6,8 @@ pandas
 numpy
 matplotlib
 lightgbm
-# Sector news tab (news_feed.py) - editing this file makes Streamlit Cloud restart the app
+# Sector news tab (news_feed.py)
+# Note: editing this file makes Streamlit Cloud restart the app (needed when helper modules change)
 feedparser
 requests
 # Kronos forecasting (model code in kronos_src/, weights auto-downloaded from Hugging Face)
