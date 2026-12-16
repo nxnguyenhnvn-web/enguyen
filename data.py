@@ -5,7 +5,7 @@ import time
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, wait
 
 import numpy as np
 import pandas as pd
@@ -72,7 +72,8 @@ def _vietstock(symbol, days):
 
 # Priority order: when sources agree, rows come from the first one that has them.
 SOURCES = [("Vietcap", _vietcap), ("Entrade", _entrade), ("VNDirect", _vndirect), ("Vietstock", _vietstock)]
-TOLERANCE = 0.01   # sources differ by up to ~0.5% after dividend adjustments; >1% is treated as a real disagreement
+CROSS_CHECK_WAIT = 6   # seconds to wait for all sources before using the ones that answered
+TOLERANCE = 0.01  # sources differ by up to ~0.5% after dividend adjustments; >1% is treated as a real disagreement
 
 
 def _clean(df, symbol, days):
@@ -108,17 +109,20 @@ def history(symbol: str, days: int = 1500, cross_check: bool = True) -> pd.DataF
     if not cross_check:
         return _single(symbol, days)
     got = {}
-    with ThreadPoolExecutor(max_workers=len(SOURCES)) as ex:
-        futs = {name: ex.submit(fn, symbol, days) for name, fn in SOURCES}
-        for name, f in futs.items():
-            try:
-                df = _clean(f.result(), symbol, days)
-                if not df.empty:
-                    got[name] = df.set_index("time")
-            except Exception:
-                pass
-    if not got:
-        return pd.DataFrame()
+    ex = ThreadPoolExecutor(max_workers=len(SOURCES))
+    futs = {ex.submit(fn, symbol, days): name for name, fn in SOURCES}
+    # Some sources stall (rather than refuse) from servers outside Vietnam: use whatever answered in time.
+    done, _ = wait(futs, timeout=CROSS_CHECK_WAIT)
+    ex.shutdown(wait=False, cancel_futures=True)
+    for f in done:
+        try:
+            df = _clean(f.result(), symbol, days)
+            if not df.empty:
+                got[futs[f]] = df.set_index("time")
+        except Exception:
+            pass
+    if not got:                       # nothing answered in time: fall back to the slow, sequential path
+        return _single(symbol, days)
     names = [n for n, _ in SOURCES if n in got]
     closes = pd.DataFrame({n: got[n]["close"] for n in names}).sort_index()
     # Main source: the longest history among sources that match the cross-source median on >=99% of

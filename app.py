@@ -26,33 +26,73 @@ BAND = {"hose": .07, "hnx": .10, "upcom": .15}  # daily price limits
 
 st.markdown("""
 <style>
-.block-container {padding-top: 2rem; padding-left: 2.5rem; padding-right: 2.5rem; max-width: 1600px;}
-header[data-testid="stHeader"] {background: transparent;}
-section[data-testid="stSidebar"] {background: #13161e; border-right: 1px solid #1f2430;}
-h1, h2, h3, h4, h5 {color: #e8eaed; letter-spacing: -.015em; font-weight: 600 !important;}
-h1 {font-size: 1.5rem !important; padding-bottom: 0 !important;}
-h3 {font-size: 1.05rem !important; margin-top: 1.2rem;}
-.subtitle {color: #6b7280; font-size: .85rem; margin: -2px 0 18px;}
-div[data-testid="stMetric"] {padding: 2px 0;}
-div[data-testid="stMetricLabel"] p {color: #6b7280; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em;}
-div[data-testid="stMetricValue"] {font-size: 1.35rem; color: #e8eaed; font-weight: 500;}
-.stTabs [data-baseweb="tab-list"] {gap: 22px; border-bottom: 1px solid #1f2430;}
-.stTabs [data-baseweb="tab"] {background: transparent; padding: 8px 0; color: #6b7280; font-size: .9rem;}
-.stTabs [aria-selected="true"] {color: #e8eaed !important;}
-.stTabs [data-baseweb="tab-highlight"] {background-color: #f26f21; height: 2px;}
-div[data-testid="stExpander"] details {border: 1px solid #1f2430; border-radius: 6px; background: transparent;}
-.brand {margin-bottom: 14px;}
-.brand .name {color:#e8eaed; font-weight:600; font-size:1.1rem; letter-spacing:-.01em;}
-.brand .name b {color:#f26f21;}
-.brand .tag {color:#6b7280; font-size:.75rem;}
-.board {width:100%; border-collapse:collapse; font-size:.8rem; font-variant-numeric: tabular-nums;}
-.board th {color:#6b7280; font-weight:500; text-align:right; padding:3px 6px; border-bottom:1px solid #1f2430;
-          font-size:.68rem; text-transform:uppercase; letter-spacing:.05em;}
-.board th:first-child, .board td:first-child {text-align:left;}
-.board td {padding:4px 6px; text-align:right; font-weight:500;}
-.board tr:hover td {background:#1b1f2a;}
-.board .hdr {display:flex; justify-content:space-between; padding:4px 6px; color:#e8eaed; font-weight:600;}
-.pill {color:white; padding:3px 10px; border-radius:4px; font-weight:700; font-size:.85rem;}
+/* Trading-terminal look: black workspace, boxed panels with title bars, dense tabular numbers */
+html, body, [data-testid="stAppViewContainer"] {font-size: 13px;}
+[data-testid="stAppViewContainer"] {background: #000;}
+.block-container {padding: 2.6rem .9rem 1rem; max-width: 100%;}
+header[data-testid="stHeader"] {background: #0d0f12; border-bottom: 1px solid #23272e; height: 2.2rem;}
+section[data-testid="stSidebar"] {background: #0d0f12; border-right: 1px solid #23272e;}
+section[data-testid="stSidebar"] .block-container, section[data-testid="stSidebar"] > div {padding-top: .6rem;}
+h1, h2, h3, h4, h5 {color: #e6e8eb; font-weight: 600 !important; letter-spacing: 0;}
+h2, h3 {font-size: .95rem !important; text-transform: uppercase; letter-spacing: .04em; color: #c9ccd1;
+        border-bottom: 1px solid #23272e; padding: 0 0 4px !important; margin: .8rem 0 .5rem;}
+p, li, label {font-size: .92rem;}
+[data-testid="stCaptionContainer"] {color: #7b8494;}
+
+/* quote strip (top) */
+.qstrip {display: flex; flex-wrap: wrap; background: #0d0f12; border: 1px solid #23272e; margin-bottom: 8px;
+         font-variant-numeric: tabular-nums;}
+.q {padding: 5px 14px; border-right: 1px solid #23272e; display: flex; align-items: baseline; gap: 7px; white-space: nowrap;}
+.ql {color: #7b8494; font-size: .72rem; letter-spacing: .05em; font-weight: 600;}
+.qv {color: #e6e8eb; font-weight: 600; font-size: .95rem;}
+.qc {font-size: .8rem; font-weight: 600;}
+.qt {margin-left: auto; border-right: none; color: #7b8494; font-size: .75rem;}
+
+/* metrics as small quote boxes */
+div[data-testid="stMetric"] {background: #0d0f12; border: 1px solid #23272e; padding: 6px 10px;}
+div[data-testid="stMetricLabel"] p {color: #7b8494; font-size: .7rem; text-transform: uppercase; letter-spacing: .05em;}
+div[data-testid="stMetricValue"] {font-size: 1.15rem; color: #e6e8eb; font-weight: 600; font-variant-numeric: tabular-nums;}
+
+/* tabs as window tabs */
+[role="tablist"] {gap: 0 !important; background: #0d0f12; border: 1px solid #23272e !important; border-bottom: none !important;}
+[role="tablist"]::after, [role="tablist"] > span {display: none !important;}
+[data-testid="stTab"], [role="tab"] {background: transparent; padding: 7px 16px !important; margin: 0 !important;
+        border-right: 1px solid #23272e; border-top: 2px solid transparent; height: auto;}
+[data-testid="stTab"] p, [role="tab"] p {color: #8a919c; font-size: .78rem !important; font-weight: 600;
+        text-transform: uppercase; letter-spacing: .05em;}
+[data-testid="stTab"]:hover {background: #15181d;}
+[data-testid="stTab"][aria-selected="true"], [role="tab"][aria-selected="true"] {background: #1a1e24 !important;
+        border-top: 2px solid #d81222;}
+[data-testid="stTab"][aria-selected="true"] p, [role="tab"][aria-selected="true"] p {color: #fff !important;}
+[data-testid="stTabPanel"], [role="tabpanel"] {border: 1px solid #23272e; background: #08090b; padding: 10px 12px !important;
+        margin-top: 0 !important;}
+
+/* panels */
+div[data-testid="stExpander"] details {border: 1px solid #23272e; border-radius: 0; background: #0d0f12;}
+div[data-testid="stExpander"] summary {font-size: .82rem; text-transform: uppercase; letter-spacing: .04em;}
+[data-testid="stDataFrame"], [data-testid="stPlotlyChart"] {border: 1px solid #23272e;}
+[data-testid="stVerticalBlockBorderWrapper"] {border-radius: 0 !important;}
+.stButton button, .stDownloadButton button {border-radius: 2px; font-size: .82rem; padding: 2px 12px; min-height: 30px;}
+.stButton button[kind="primary"] {background: #1f6feb; border-color: #1f6feb;}
+[data-baseweb="select"] > div, [data-baseweb="input"] > div, .stTextInput input {border-radius: 2px !important;
+        min-height: 30px; font-size: .88rem;}
+[data-testid="stAlert"] {border-radius: 0;}
+
+/* sidebar watchlist */
+.brand {margin: 0 0 10px; padding-bottom: 8px; border-bottom: 1px solid #23272e;}
+.brand .name {color: #e6e8eb; font-weight: 700; font-size: 1.05rem;}
+.brand .name b {color: #d81222;}
+.brand .tag {color: #7b8494; font-size: .72rem; text-transform: uppercase; letter-spacing: .05em;}
+.board {width: 100%; border-collapse: collapse; font-size: .82rem; font-variant-numeric: tabular-nums;
+        background: #08090b; border: 1px solid #23272e;}
+.board th {color: #7b8494; font-weight: 600; text-align: right; padding: 3px 6px; background: #15181d;
+           border-bottom: 1px solid #23272e; font-size: .66rem; text-transform: uppercase; letter-spacing: .05em;}
+.board th:first-child, .board td:first-child {text-align: left;}
+.board td {padding: 2px 6px; text-align: right; font-weight: 600; border-bottom: 1px solid #121418;}
+.board tr:hover td {background: #1a2433;}
+.board .hdr {display: flex; justify-content: space-between; padding: 4px 6px; color: #e6e8eb; font-weight: 700;
+             background: #15181d; font-size: .75rem; text-transform: uppercase; letter-spacing: .04em;}
+.pill {color: white; padding: 2px 8px; border-radius: 2px; font-weight: 700; font-size: .8rem;}
 </style>""", unsafe_allow_html=True)
 
 
@@ -104,7 +144,7 @@ def load_news(sym, name):
     return pd.concat([D.news_vietcap(sym), D.news_google(sym, name)], ignore_index=True)
 
 
-@st.cache_resource(show_spinner="Loading Kronos model from Hugging Face…")
+@st.cache_resource(show_spinner="Loading forecast model…")
 def get_predictor(model_name):
     return F.load_kronos(model_name)
 
@@ -153,17 +193,18 @@ with st.sidebar.expander("Macro assumptions (-2 … +2)", expanded=False):
     macro = {k: st.slider(lbl, -2.0, 2.0, dv, 0.5, help=hp) for k, (lbl, dv, hp) in A.MACRO_FACTORS.items()}
 
 with st.sidebar.expander("Forecast settings", expanded=True):
-    model_name = st.selectbox("Kronos model", list(F.TOKENIZERS), index=1)
+    model_name = st.selectbox("Model size", list(F.TOKENIZERS), index=1,
+                              format_func=lambda m: m.split("-")[-1].capitalize())
     horizon = st.slider("Horizon (trading days)", 5, 60, 20, 5)
     lookback = st.slider("Lookback (days of context)", 120, 512, 400, 20)
     paths = st.slider("Sample paths", 1, 10, 5)
     windows = st.slider("Backtest windows", 2, 10, 4)
-    use_kronos = st.toggle("Use Kronos (else statistical model)", True)
+    use_kronos = st.toggle("Full model (off = quick estimate)", True)
 
 if use_kronos:
     predictor, kerr = get_predictor(model_name)
     if predictor is None:
-        st.sidebar.error(f"Kronos unavailable → statistical fallback.\n\n{kerr}")
+        st.sidebar.info("Full forecast model unavailable here; using the quick estimate.")
         use_kronos = False
 
 # ------------------------------------------------------------------ build universe table
@@ -195,7 +236,7 @@ def evaluate(sym):
     scores["TA"], why["TA"] = A.score_ta(snap)
     scores["Macro"], why["Macro"] = A.score_macro(sub, macro, market)
     scores["ML"], why["ML"] = A.score_ml(ml.loc[sym] if ml is not None and sym in ml.index else None)
-    scores["Forecast"], why["Forecast"] = A.score_forecast(fc["exp_ret"], summ.get("hit_rate"), fc["engine"], horizon)
+    scores["Forecast"], why["Forecast"] = A.score_forecast(fc["exp_ret"], summ.get("hit_rate"), "Forecast", horizon)
     scores["Liquidity"], why["Liquidity"] = A.score_liquidity(snap["value20"])
     total = A.composite(scores, weights)
     tp = prof.get("targetPrice")
@@ -212,25 +253,19 @@ def evaluate(sym):
             "upside": (tp / 1000 / snap["close"] - 1) if tp else np.nan}
 
 
-with st.spinner(f"Loading {len(symbols)} stocks from Vietcap…"):
+with st.spinner(f"Loading {len(symbols)} stocks…"):
     res = {s: r for s in symbols if (r := evaluate(s))}
 
 missing = [s for s in symbols if s not in res]
 if missing:
     st.sidebar.warning("No/short price data: " + ", ".join(missing))
 if res:
-    used = pd.Series([s for r in res.values() for s in r["srcs"]]).value_counts()
-    n_fa = sum(bool(r["fa"]) for r in res.values())
-    n_fixed = sum(r["fixed"] > 0 for r in res.values())
-    st.sidebar.caption(f"Prices cross-checked across {', '.join(f'{k} ({v})' for k, v in used.items())}"
-                       + (f" · corrected days on {n_fixed} stock{'s' if n_fixed > 1 else ''}" if n_fixed else "")
-                       + f" · Fundamentals: {n_fa}/{len(res)} stocks (Vietcap IQ)")
-    split = {s: r["spread"] for s, r in res.items() if pd.notna(r["spread"]) and r["spread"] > D.TOLERANCE}
+    split ={s: r["spread"] for s, r in res.items() if pd.notna(r["spread"]) and r["spread"] > D.TOLERANCE}
     if split:
         st.sidebar.warning("Sources disagree on the latest price: "
                            + ", ".join(f"{s} ({v:.1%})" for s, v in sorted(split.items(), key=lambda x: -x[1])))
 else:
-    st.error("Could not reach any price source (Vietcap, Entrade, VNDirect). Try again in a minute.")
+    st.error("Could not load prices. Try again in a minute.")
     st.stop()
 
 
@@ -258,16 +293,28 @@ def reasons_md(items):
 
 
 # ------------------------------------------------------------------ header
-st.title(group)
-st.markdown(f"<div class='subtitle'>{len(symbols)} Vietnamese listed stocks · prices in thousand VND · "
-            f"updated {pd.Timestamp.now(tz='Asia/Ho_Chi_Minh'):%d %b %Y, %H:%M}</div>", unsafe_allow_html=True)
-c1, c2, c3, c4 = st.columns(4)
-if market:
-    c1.metric("VN-Index", f"{market['close']:,.2f}", f"{market['ret_3m']:+.1%} 3M")
 avg1d = np.mean([r["chg_1d"] for r in res.values()]) if res else 0
-c2.metric("Group avg 1D", f"{avg1d:+.2%}")
-c3.metric("Stocks loaded", len(res))
-c4.metric("Forecast engine", ("Kronos · " + model_name.split("/")[-1]) if use_kronos else "Statistical")
+n_up = sum(r["chg_1d"] > 1e-9 for r in res.values())
+n_dn = sum(r["chg_1d"] < -1e-9 for r in res.values())
+traded = sum(r["snap"]["close"] * r["d"]["volume"].iloc[-1] for r in res.values()) / 1e6   # bn VND
+
+
+def _q(label, value, chg=None, color=None):
+    c = f" style='color:{color}'" if color else ""
+    return (f"<div class='q'><span class='ql'>{label}</span><span class='qv'{c}>{value}</span>"
+            + (f"<span class='qc'{c}>{chg}</span>" if chg else "") + "</div>")
+
+
+idx_chg = idx["close"].iloc[-1] / idx["close"].iloc[-2] - 1 if idx is not None and len(idx) > 1 else 0
+strip = (_q("VN-INDEX", f"{market['close']:,.2f}" if market else "–", f"{idx_chg:+.2%}", board_color(idx_chg, 0))
+         + _q("3M", f"{market['ret_3m']:+.1%}" if market else "–", None,
+              board_color(market["ret_3m"], 0) if market else None)
+         + _q(group.upper(), f"{avg1d:+.2%}", None, board_color(avg1d, 0))
+         + _q("ADV / DEC", f"<span style='color:{UP}'>{n_up}</span> / <span style='color:{DOWN}'>{n_dn}</span>")
+         + _q("VALUE", f"{traded:,.0f} bn")
+         + _q("STOCKS", f"{len(res)}")
+         + f"<div class='q qt'>{pd.Timestamp.now(tz='Asia/Ho_Chi_Minh'):%d %b %Y %H:%M} ICT</div>")
+st.markdown(f"<div class='qstrip'>{strip}</div>", unsafe_allow_html=True)
 
 tab_rank, tab_stock, tab_ml, tab_fc, tab_macro, tab_news = st.tabs(
     ["Ranking", "Stock detail", "ML ranking", "Forecast & backtest", "Macro", "News"])
@@ -298,19 +345,19 @@ with tab_rank:
                       subset=["Price", "1D"])
                .map(lambda v: "color:#e8eaed;font-weight:700", subset=["Ticker"])
                .map(lambda v: f"background-color:{rating_color(v)};color:white;font-weight:600", subset=["Rating"]))
-        st.dataframe(sty, use_container_width=True, hide_index=True, height=38 * len(tbl) + 40)
+        st.dataframe(sty, use_container_width=True, hide_index=True, height=35 * len(tbl) + 38, row_height=35)
 
         fig = go.Figure(go.Bar(x=tbl["Ticker"], y=tbl["SCORE"], marker_color=[rating_color(x) for x in tbl["Rating"]],
                                text=tbl["Rating"], textposition="outside"))
         fig.update_layout(height=320, margin=dict(t=20, b=10), yaxis=dict(range=[0, 100], title="Composite score"))
         st.plotly_chart(fig, use_container_width=True)
-        st.caption("Forecast column uses the statistical model for screening until you run Kronos "
+        st.caption("Forecast column is a quick screening estimate until you run the full forecast "
                    "(button below or per stock in the Forecast tab). Prices in 1,000 VND.")
 
-        if st.button(f"Run Kronos forecast + backtest for all {len(res)} stocks", disabled=not use_kronos):
+        if st.button(f"Run forecast + backtest for all {len(res)} stocks", disabled=not use_kronos):
             bar = st.progress(0.0)
             for i, sym in enumerate(res):
-                bar.progress(i / len(res), text=f"Kronos → {sym}")
+                bar.progress(i / len(res), text=f"Forecasting {sym}")
                 h = res[sym]["d"]
                 st.session_state.fc[(sym, model_name, horizon, use_kronos)] = run_forecast(
                     sym, str(h["time"].iloc[-1]), horizon, lookback, paths, windows, model_name, True)
@@ -325,32 +372,24 @@ with tab_stock:
     r = res[sym]
     d, s, fa, prof = r["d"], r["snap"], r["fa"], r["prof"]
     st.subheader(f"{sym} — {prof.get('enOrganName') or r['name']}")
-    st.markdown(f"<span style='background:{rating_color(r['rating'])};color:white;padding:4px 10px;border-radius:6px;"
-                f"font-weight:700'>{r['rating']} · {r['total']:.1f}/100</span> &nbsp; sub-sector **{r['sub']}** · "
-                f"sector {prof.get('sector', '–')}", unsafe_allow_html=True)
-    n_src = len(r["srcs"])
-    if n_src >= 2:
-        agree = ("agree on the latest close" if pd.isna(r["spread"]) or r["spread"] <= D.TOLERANCE
-                 else f"differ by {r['spread']:.1%} on the latest close")
-        st.caption(f"Price check: {n_src} sources ({', '.join(r['srcs'])}) {agree}"
-                   + (f"; {r['fixed']} day{'s' if r['fixed'] > 1 else ''} corrected where one source was off"
-                      if r["fixed"] else "") + f". Chart data from {r['src']}.")
-    else:
-        st.caption(f"Price check: only {r['src']} answered, so prices are not cross-checked.")
+    st.markdown(f"<span style='background:{rating_color(r['rating'])};color:white;padding:2px 8px;border-radius:2px;"
+                f"font-weight:600;font-size:.8rem'>{r['rating']} · {r['total']:.1f}/100</span> &nbsp; "
+                f"<span style='color:#7b8494;font-size:.85rem'>{r['sub']} · {prof.get('sector', '–')}</span>",
+                unsafe_allow_html=True)
     m = st.columns(6)
     m[0].metric("Price", f"{s['close']:.2f}", f"{r['chg_1d']:+.2%}")
     m[1].metric("52W range", f"{s['lo52']:.1f} – {s['hi52']:.1f}", f"{s['from_hi52']:+.1%} from high")
     m[2].metric("Market cap", f"{fa.get('market_cap_bn', np.nan):,.0f} bn" if fa else "–")
     m[3].metric("Volatility (ann.)", f"{s['volatility']:.0%}")
     tp = prof.get("targetPrice")
-    m[4].metric("Vietcap target", f"{tp / 1000:.1f}" if tp else "–",
+    m[4].metric("Analyst target", f"{tp / 1000:.1f}" if tp else "–",
                 f"{r['upside']:+.1%} ({prof.get('rating', '')})" if tp else None)
     m[5].metric("Foreign own.", f"{prof.get('foreignerPercentage', 0):.1%}" if prof.get("foreignerPercentage") else "–")
 
     # --- chart
     C.render(d, sym, fc=r["fc"], height=720, default_range="1Y", key="detail")
     st.caption("Drag to pan, scroll to zoom · toggle indicators in the toolbar · ⚙ changes their settings "
-               f"(saved in your browser) · Forecast = {r['fc']['engine']}, {horizon} sessions, dotted lines = P10/P90.")
+               f"(saved in your browser) · Forecast {horizon} sessions, dotted lines = P10/P90.")
 
     # --- scorecard
     st.markdown("### Scorecard & reasons")
@@ -389,7 +428,7 @@ with tab_stock:
         f2.update_layout(height=340, margin=dict(t=40, b=10), legend=dict(orientation="h"))
         st.plotly_chart(f2, use_container_width=True)
     else:
-        st.warning("No fundamental data from Vietcap for this ticker.")
+        st.warning("No fundamental data for this ticker.")
 
     # --- news
     st.markdown("### News")
@@ -404,12 +443,10 @@ with tab_stock:
 with tab_fc:
     sym_f = st.selectbox("Ticker", list(res), key="fc_sym")
     rf = res[sym_f]
-    st.caption(f"Engine: **{'Kronos · ' + model_name if use_kronos else 'Statistical GBM'}** · horizon {horizon} · "
-               f"lookback {lookback} · {paths} paths · {windows} backtest windows. "
-               "Kronos (NeoQuasar) is a foundation model pre-trained on K-line data from 45+ exchanges; "
-               "it samples future OHLCV paths from the recent candles.")
+    st.caption(f"Horizon {horizon} sessions · lookback {lookback} · {paths} paths · {windows} backtest windows. "
+               "The model samples possible future price paths from the recent candles.")
     if st.button(f"Run forecast + backtest for {sym_f}", type="primary"):
-        with st.spinner("Forecasting… (Kronos on CPU takes a few seconds per path)"):
+        with st.spinner("Forecasting… (takes a few seconds per path)"):
             out = run_forecast(sym_f, str(rf["d"]["time"].iloc[-1]), horizon, lookback, paths, windows,
                                model_name, use_kronos)
         st.session_state.fc[(sym_f, model_name, horizon, use_kronos)] = out
@@ -481,14 +518,14 @@ published. Score = % of the universe the stock is predicted to beat.""")
     if bt:
         st.markdown(f"### Walk-forward backtest (retrained monthly, tested {bt['test_start'][:7]} → "
                     f"{bt['generated'][:7]}, {bt['universe_size']} stocks)")
-        names = {"ml": "ML ranker", "momentum": "Momentum 12-1", "kronos": "Kronos-small"}
+        names = {"ml": "ML ranker", "momentum": "Momentum 12-1", "kronos": "Forecast model"}
         rows = []
         for key, v in bt["results"].items():
             scope, mth, window = key.split("|")
             s = v["summary"]
             if s:
                 rows.append({"Universe": "All ~120" if scope == "all" else "Transport/ports", "Method": names[mth],
-                             "Period": "Full test" if window == "full" else "Kronos window", "Months": s["months"],
+                             "Period": "Full test" if window == "full" else "Forecast window", "Months": s["months"],
                              "Rank IC": s["mean_ic"], "IC t-stat": s["ic_t"], "IC > 0": s["pct_ic_pos"],
                              "Top-quintile excess / mo": s["top_excess_m"], "Q5 − Q1 / mo": s["spread_m"]})
         st.dataframe(pd.DataFrame(rows).style.format(
@@ -544,6 +581,5 @@ with tab_macro:
 with tab_news:
     NT.render(symbols)
 
-st.caption("Data: prices cross-checked across Vietcap, Entrade, VNDirect & Vietstock; fundamentals from Vietcap IQ; "
-           "news from Vietnamese press RSS & Google News. Scores are rule-based and for research only "
+st.caption("News from Vietnamese press RSS & Google News. Scores are rule-based and for research only "
            "— not investment advice.")
