@@ -1,0 +1,227 @@
+{
+  "_note": "Port & shipping projects for the Projects tab. Figures come from press reports and company announcements; check the official decision before relying on them. Coordinates are approximate (site centre). status: operating | construction | approved | proposed. Timeline 'planned': true = a target date, not yet happened. 'keywords' pick related news, filings and tenders.",
+  "projects": [
+    {
+      "id": "lien-chieu-cdn", "short": "Liên Chiểu – Da Nang Port berths",
+      "name": "Liên Chiểu general, bulk & container berths (Da Nang Port)",
+      "name_vi": "Bến cảng tổng hợp, hàng rời, container Liên Chiểu – Cảng Đà Nẵng",
+      "region": "Da Nang",
+      "lat": 16.143, "lon": 108.140, "half_km": 2.5,
+      "status": "approved",
+      "tickers": ["CDN"],
+      "watch": ["CDN"],
+      "owner": "Da Nang Port JSC (CDN)",
+      "capex": "≈ VND 12,800 bn",
+      "capacity": "Ships up to 100,000 DWT; replaces Tien Sa port over time",
+      "summary": "Da Nang city approved the investment policy and named Da Nang Port as investor in December 2026. Press reports put the start of construction in 2028.",
+      "start": "2028-01-01", "finish": null,
+      "timeline": [
+        {"date": "2026-12-15", "event": "Investment policy and investor approved by Da Nang city", "source": "https://danangport.com/"},
+        {"date": "2026-12-17", "event": "CDN discloses the approval decision to the exchange"},
+        {"date": "2028-01-01", "approx": true, "event": "Construction start (target, per press)", "planned": true}
+      ],
+      "keywords": ["liên chiểu", "lien chieu"],
+      "sources": ["https://danangport.com/"]
+    },
+    {
+      "id": "lien-chieu-container", "short": "Liên Chiểu container terminal",
+      "name": "Liên Chiểu container terminal (Hateco – APM Terminals)",
+      "name_vi": "Bến cảng container Liên Chiểu",
+      "region": "Da Nang",
+      "lat": 16.152, "lon": 108.138, "half_km": 2.5,
+      "status": "construction",
+      "tickers": [],
+      "watch": ["CDN"],
+      "owner": "Hateco Group, Hateco Port, APM Terminals B.V. consortium",
+      "capex": "> VND 45,000 bn (≈ USD 1.7 bn)",
+      "capacity": "8 container berths, ~2,750 m of quay, ships up to 18,000 TEU",
+      "summary": "Shared infrastructure (breakwater, channel) finished in March 2026; the container terminal broke ground on 25 April 2026. A competitor to Da Nang Port's own berths.",
+      "start": "2026-04-25", "finish": null,
+      "timeline": [
+        {"date": "2022-12-14", "event": "Shared infrastructure (breakwater, channel) starts"},
+        {"date": "2026-03-31", "approx": true, "event": "Shared infrastructure completed"},
+        {"date": "2026-04-25", "event": "Container terminal groundbreaking", "source": "https://tuoitre.vn/da-nang-khoi-cong-sieu-du-an-cang-lien-chieu-hon-45-000-ti-dong-2026042510291659.htm"}
+      ],
+      "keywords": ["liên chiểu", "lien chieu", "hateco", "apm terminals"],
+      "sources": ["https://tuoitre.vn/da-nang-khoi-cong-sieu-du-an-cang-lien-chieu-hon-45-000-ti-dong-2026042510291659.htm",
+                  "https://moc.gov.vn/vn/tin-tuc/1184/93575/ngay-2542026--khoi-cong-du-an-dau-tu-xay-dung-tong-the-ben-cang-container-lien-chieu.aspx"]
+    },
+    {
+      "id": "gemalink-2", "short": "Gemalink phase 2",
+      "name": "Gemalink deep-sea port – phase 2",
+      "name_vi": "Cảng nước sâu Gemalink giai đoạn 2",
+      "region": "Cai Mep – Thi Vai",
+      "lat": 10.497, "lon": 107.004, "half_km": 2.5,
+      "status": "construction",
+      "tickers": ["GMD"],
+      "watch": ["GMD"],
+      "owner": "Gemadept (GMD) with CMA Terminals",
+      "capex": "≈ USD 200–220 m",
+      "capacity": "+1.0 m TEU/yr (total > 3 m TEU/yr), ships up to 250,000 DWT",
+      "summary": "Broke ground on 17 April 2026; Gemadept targets commercial operation in Q3–Q4 2027. Phase 1 already runs above its 1.5 m TEU design capacity.",
+      "start": "2026-04-17", "finish": "2027-12-31",
+      "timeline": [
+        {"date": "2026-04-17", "event": "Phase 2 groundbreaking", "source": "https://www.gemadept.com.vn/en/groundbreaking-for-gemalink-deep-sea-port-phase-2-elevating-the-status-of-an-international-trade-gateway/"},
+        {"date": "2027-10-01", "approx": true, "event": "Commercial operation (target Q3–Q4 2027)", "planned": true},
+        {"date": "2029-01-01", "approx": true, "event": "Phase 3 in operation (target late 2028 – early 2029)", "planned": true}
+      ],
+      "keywords": ["gemalink"],
+      "sources": ["https://www.gemadept.com.vn/en/groundbreaking-for-gemalink-deep-sea-port-phase-2-elevating-the-status-of-an-international-trade-gateway/",
+                  "https://bbw.vn/khoi-cong-cang-nuoc-sau-gemalink-2-du-kien-di-vao-hoat-dong-vao-quy-iv2027-57351.html"]
+    },
+    {
+      "id": "nam-dinh-vu-3", "short": "Nam Dinh Vu phase 3",
+      "name": "Nam Dinh Vu port – phase 3",
+      "name_vi": "Cảng Nam Đình Vũ giai đoạn 3",
+      "region": "Hai Phong",
+      "lat": 20.826, "lon": 106.820, "half_km": 2.5,
+      "status": "operating",
+      "tickers": ["GMD"],
+      "watch": ["GMD", "VSC", "PHP"],
+      "owner": "Gemadept (GMD)",
+      "capex": "≈ VND 2,800 bn",
+      "capacity": "+650,000 TEU/yr (cluster total > 2 m TEU/yr)",
+      "summary": "First vessel called at berth no. 7 on 30 September 2025. 2026 is the ramp-up year; Gemadept guided ~40% utilisation.",
+      "start": "2024-01-01", "finish": "2025-09-30",
+      "timeline": [
+        {"date": "2025-09-30", "event": "First vessel at berth no. 7 – phase 3 operating", "source": "https://www.gemadept.com.vn/en/gemadept-officially-puts-phase-3-of-the-nam-dinh-vu-port-cluster-into-operation/"},
+        {"date": "2026-12-31", "approx": true, "event": "Ramp-up target ~40% utilisation (≈300k TEU)", "planned": true}
+      ],
+      "keywords": ["nam đình vũ", "nam dinh vu"],
+      "sources": ["https://www.gemadept.com.vn/en/gemadept-officially-puts-phase-3-of-the-nam-dinh-vu-port-cluster-into-operation/"]
+    },
+    {
+      "id": "lach-huyen-3-4", "short": "Lach Huyen berths 3–4",
+      "name": "Lach Huyen container terminals 3 & 4",
+      "name_vi": "Bến container số 3, 4 Lạch Huyện – Cảng Hải Phòng",
+      "region": "Hai Phong",
+      "lat": 20.790, "lon": 106.912, "half_km": 2.5,
+      "status": "operating",
+      "tickers": ["PHP"],
+      "watch": ["PHP", "VSC", "GMD", "HAH"],
+      "owner": "Hai Phong Port (PHP)",
+      "capex": "≈ VND 6,900 bn",
+      "capacity": "2 container berths; MSC services calling",
+      "summary": "Opened in 2025, bringing Lach Huyen to six container berths. Equipment (RTG cranes) is still being added in 2026; MBS estimated ~48% utilisation after 9M 2026.",
+      "start": "2023-01-01", "finish": "2025-06-30",
+      "timeline": [
+        {"date": "2025-06-30", "approx": true, "event": "Terminals 3 & 4 inaugurated (2025)"},
+        {"date": "2026-09-30", "approx": true, "event": "~48% utilisation after 9 months (MBS estimate)"}
+      ],
+      "keywords": ["bến 3, 4", "bến số 3", "bến 3 và 4", "bến 3,4", "lạch huyện"],
+      "sources": ["https://vietnamnews.vn/economy/1717604/hai-phong-inaugurates-terminals-at-lach-huyen-international-container-port.html"]
+    },
+    {
+      "id": "lach-huyen-9-12", "short": "Lach Huyen berths 9–12",
+      "name": "Lach Huyen container terminals 9 – 12",
+      "name_vi": "Bến container số 9 – 12 Lạch Huyện",
+      "region": "Hai Phong",
+      "lat": 20.782, "lon": 106.902, "half_km": 3.0,
+      "status": "construction",
+      "tickers": [],
+      "watch": ["PHP", "VSC", "GMD"],
+      "owner": "Lach Huyen Port Investment JSC (Xuan Cau – PSA International)",
+      "capex": "VND 24,845 bn",
+      "capacity": "4 berths, 1,800 m quay + 400 m barge berth, ships 12,000–18,000 TEU",
+      "summary": "Investment policy approved by the Prime Minister (Decision 1497/QĐ-TTg, July 2025). Groundbreaking on 23 November 2026; berths 9–10 by 2030, berths 11–12 in 2031–2035. New competition for Hai Phong's listed port operators.",
+      "start": "2026-11-23", "finish": "2035-12-31",
+      "timeline": [
+        {"date": "2025-07-08", "event": "Investment policy approved (Decision 1497/QĐ-TTg)"},
+        {"date": "2026-11-23", "event": "Groundbreaking", "source": "https://nguoiquansat.vn/hai-phong-chinh-thuc-khoi-cong-them-4-ben-cang-moi-von-gan-25-000-ty-329704.html"},
+        {"date": "2030-12-31", "event": "Berths 9 & 10 complete (phase 1 target)", "planned": true},
+        {"date": "2035-12-31", "event": "Berths 11 & 12 complete (phase 2 target)", "planned": true}
+      ],
+      "keywords": ["bến số 9", "bến 9", "số 9, 10", "9, 10, 11", "lạch huyện"],
+      "sources": ["https://nguoiquansat.vn/hai-phong-chinh-thuc-khoi-cong-them-4-ben-cang-moi-von-gan-25-000-ty-329704.html",
+                  "https://vneconomy.vn/chap-thuan-chu-truong-dau-tu-4-ben-cang-container-tai-khu-ben-lach-huyen-hon-24-800-ty-dong.htm"]
+    },
+    {
+      "id": "can-gio", "short": "Can Gio transshipment port",
+      "name": "Can Gio international transshipment port",
+      "name_vi": "Cảng trung chuyển quốc tế Cần Giờ",
+      "region": "Ho Chi Minh City",
+      "lat": 10.468, "lon": 106.975, "half_km": 3.5,
+      "status": "approved",
+      "tickers": ["MVN"],
+      "watch": ["MVN", "GMD", "SGP"],
+      "owner": "Saigon Newport consortium with MSC / TiL; VIMC (MVN) assigned a role",
+      "capex": "≈ VND 128,000 bn (≈ USD 5 bn)",
+      "capacity": "≈ 571 ha; up to ~21 m TEU/yr at full build-out (7 phases)",
+      "summary": "Investor approved by Ho Chi Minh City in 2026 with special mechanisms passed by the National Assembly. Groundbreaking has slipped from April to Q4 2026 and was not confirmed at the time of writing.",
+      "start": "2026-12-31", "finish": null,
+      "timeline": [
+        {"date": "2026-04-29", "event": "Investor approval decision handed over", "source": "https://baodautu.vn/tphcm-trao-quyet-dinh-chap-thuan-nha-dau-tu-thuc-hien-sieu-cang-quoc-te-can-gio-d580625.html"},
+        {"date": "2026-12-31", "approx": true, "event": "Groundbreaking (target Q4 2026, not confirmed)", "planned": true}
+      ],
+      "keywords": ["cần giờ", "can gio"],
+      "sources": ["https://baodautu.vn/tphcm-trao-quyet-dinh-chap-thuan-nha-dau-tu-thuc-hien-sieu-cang-quoc-te-can-gio-d580625.html",
+                  "https://www.dnse.com.vn/senses/tin-tuc/vimc-nhan-nhiem-vu-don-luc-trien-khai-sieu-cang-can-gio-113500-ty-dong-35186122"]
+    },
+    {
+      "id": "cai-mep-ha", "short": "Cai Mep Ha port",
+      "name": "Cai Mep Ha general & container port",
+      "name_vi": "Cảng tổng hợp và container Cái Mép Hạ",
+      "region": "Cai Mep – Thi Vai",
+      "lat": 10.485, "lon": 107.015, "half_km": 3.5,
+      "status": "approved",
+      "tickers": [],
+      "watch": ["GMD", "SGP"],
+      "owner": "Approved Jan 2026 for a Geleximco – ITC – SCIC consortium; a Vingroup-led consortium was approved for the wider Cai Mep Ha port complex in Dec 2026",
+      "capex": "VND 50,820 bn (port); ≈ USD 7.9 bn (Vingroup complex)",
+      "capacity": "≈ 351 ha; designed for the largest container ships",
+      "summary": "Ho Chi Minh City approved the investment policy in January 2026 (Decision 703/QĐ-UBND) and converted 40.5 ha of protection forest for the site in December 2026. Reports on the investor line-up differ; check the latest decision.",
+      "start": null, "finish": null,
+      "timeline": [
+        {"date": "2026-01-30", "event": "Investment policy approved (Decision 703/QĐ-UBND)", "source": "https://theleader.vn/tphcm-chap-thuan-chu-truong-dau-tu-cang-cai-mep-ha-hon-50000-ty-dong-d44174.html"},
+        {"date": "2026-12-10", "event": "40.53 ha of protection forest converted for the port"},
+        {"date": "2026-12-15", "event": "Vingroup-led consortium approved for the ≈USD 7.9 bn complex (press)"}
+      ],
+      "keywords": ["cái mép hạ", "cai mep ha"],
+      "sources": ["https://theleader.vn/tphcm-chap-thuan-chu-truong-dau-tu-cang-cai-mep-ha-hon-50000-ty-dong-d44174.html",
+                  "https://vietbao.vn/lien-danh-do-thanh-vien-vingroup-dung-dau-lam-khu-to-hop-cang-cai-mep-ha-gan-8-ty-usd-615154.html"]
+    },
+    {
+      "id": "nam-do-son", "short": "Nam Do Son port zone",
+      "name": "Nam Do Son port & logistics zone",
+      "name_vi": "Khu bến cảng và trung tâm logistics Nam Đồ Sơn",
+      "region": "Hai Phong",
+      "lat": 20.665, "lon": 106.770, "half_km": 5.0,
+      "status": "proposed",
+      "tickers": [],
+      "watch": ["PHP", "VSC", "GMD"],
+      "owner": "Vingroup (proposed)",
+      "capex": "≈ VND 101,700 bn (other reports: up to VND 373,800 bn)",
+      "capacity": "≈ 2,800 – 4,400 ha (reports differ)",
+      "summary": "Proposed by Vingroup; the Ministry of Construction found the first two berths consistent with the seaport master plan. No investment-policy approval had been reported as of November 2026. Site location is approximate.",
+      "start": null, "finish": null,
+      "timeline": [
+        {"date": "2025-12-01", "approx": true, "event": "Ministry of Construction: first berths consistent with the master plan"},
+        {"date": "2026-11-20", "event": "Investment policy still not approved (press)"}
+      ],
+      "keywords": ["nam đồ sơn", "nam do son"],
+      "sources": ["https://nguoiquansat.vn/vingroup-de-xuat-sieu-cang-hon-101-700-ty-dong-tai-hai-phong-329628.html"]
+    },
+    {
+      "id": "chan-may", "short": "Chan May breakwater & berths",
+      "name": "Chan May port – breakwater and new berths",
+      "name_vi": "Đê chắn sóng và các bến cảng Chân Mây",
+      "region": "Hue",
+      "lat": 16.333, "lon": 108.015, "half_km": 2.5,
+      "status": "proposed",
+      "tickers": [],
+      "watch": ["CDN"],
+      "owner": "Hue city (public / PPP)",
+      "capex": "≈ VND 8,000 bn to complete the breakwater (press); west breakwater PPP ≈ VND 1,800 bn",
+      "capacity": "Breakwater extension; berth no. 6 for 10,000 DWT ships",
+      "summary": "Hue is raising money to finish the breakwater and berths. The VND 757 bn breakwater phase was due Q1 2026; the west breakwater was put on the PPP list in July 2026.",
+      "start": null, "finish": null,
+      "timeline": [
+        {"date": "2026-03-31", "approx": true, "event": "VND 757 bn breakwater phase due"},
+        {"date": "2026-07-31", "approx": true, "event": "West breakwater phase 1 added to the PPP list"},
+        {"date": "2026-12-14", "event": "≈ VND 8,000 bn plan to complete breakwater (press)"}
+      ],
+      "keywords": ["chân mây", "chan may"],
+      "sources": ["https://www.vietnamplus.vn/hue-huy-dong-nguon-luc-dau-tu-hoan-thien-cac-ben-va-de-chan-song-cang-chan-may-post1127006.vnp"]
+    }
+  ]
+}
