@@ -375,6 +375,43 @@ def _tender_card(t: dict) -> str:
             f"{datetime.fromisoformat(t['published']):%d %b %Y}{proj}</div></div>")
 
 
+SUGG_COLOUR = {"Status change?": "#f26f21", "New project?": "#1f6feb", "New milestone?": "#9aa0ab"}
+
+
+def _suggestions(sugg: list[dict], now: datetime):
+    """Headlines that point to a new project or a change the project list doesn't show yet."""
+    if not sugg:
+        return
+    n_new = sum(s["kind"] == "New project?" for s in sugg)
+    n_chg = sum(s["kind"] == "Status change?" for s in sugg)
+    head = " · ".join(x for x in (f"{n_new} possible new project{'s' * (n_new != 1)}" if n_new else "",
+                                  f"{n_chg} possible status change{'s' * (n_chg != 1)}" if n_chg else "",
+                                  f"{len(sugg) - n_new - n_chg} new milestone{'s' * (len(sugg) - n_new - n_chg != 1)}"
+                                  if len(sugg) - n_new - n_chg else "") if x)
+    with st.expander(f"Spotted in the news: {head}", expanded=bool(n_chg)):
+        st.caption("Found automatically in news and filings of the last 60 days (words like approval, investor "
+                   "selection, groundbreaking, inauguration). The project list below is not changed until it is "
+                   "checked and edited in data/projects.json.")
+        cards = []
+        for s in sugg[:20]:
+            colour = SUGG_COLOUR[s["kind"]]
+            stage = P.STATUS[s["stage"]][0]
+            if s["kind"] == "Status change?":
+                what = f"{html.escape(s['name'])}: news says <b>{stage}</b>, list shows {P.STATUS[s['current']][0]}"
+            elif s["kind"] == "New milestone?":
+                what = f"{html.escape(s['name'])}: {stage.lower()} news not in its timeline"
+            else:
+                what = f"{html.escape(s['name'])} · <b>{stage}</b>" + (f" · {html.escape(s['money'])}" if s["money"] else "")
+            more = f" · {s['n']} articles" if s["n"] > 1 else ""
+            when = datetime.fromisoformat(s["published"]).strftime("%d %b %Y")
+            cards.append(
+                f"<div class='nw-item'><span class='pj-badge' style='background:{colour}22;color:{colour};"
+                f"border:1px solid {colour}55'>{s['kind'].rstrip('?')}</span> {what}"
+                f"<div><a href='{html.escape(s['link'], quote=True)}' target='_blank'>{html.escape(s['title'])}</a></div>"
+                f"<div class='nw-meta'>{html.escape(str(s['source']))} · {when}{more}</div></div>")
+        st.markdown("".join(cards), unsafe_allow_html=True)
+
+
 def render(symbols: list[str]):
     st.markdown(NT.CSS + CSS, unsafe_allow_html=True)
     projects = P.load()
@@ -390,6 +427,7 @@ def render(symbols: list[str]):
     for i, s in enumerate(sorted(P.STATUS, key=lambda s: P.STATUS[s][2])):
         m[i].metric(P.STATUS[s][0], counts[s])
     m[4].metric("Recent tenders", len(tenders))
+    _suggestions(P.suggestions(news, filings, projects), now)
 
     c = st.columns([3, 2])
     show = c[0].pills("Show", list(P.STATUS), selection_mode="multi", default=list(P.STATUS),

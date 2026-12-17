@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import os
 import re
+from datetime import datetime
 
 PROJECTS_FILE = os.path.join(os.path.dirname(__file__), "data", "projects.json")
 
@@ -143,3 +144,124 @@ def ai_progress(p: dict, source: str, before: str, after: str, img_before, img_a
         return out
     except Exception:
         return {"error": "Could not read Claude's answer."}
+
+# ------------------------------------------------------------------ auto-detected updates (no AI)
+STAGE_RANK = {"proposed": 0, "approved": 1, "construction": 2, "operating": 3}
+EVENT_RX = [   # (stage, pattern) – checked in this order, the strongest stage wins
+    ("operating", re.compile(r"khánh thành|đưa vào (?:khai thác|vận hành|hoạt động)|đón (?:chuyến )?tàu đầu tiên|"
+                             r"chuyến tàu đầu tiên|chính thức (?:khai thác|vận hành)", re.I)),
+    ("construction", re.compile(r"khởi công|động thổ|lễ khởi động", re.I)),
+    ("approved", re.compile(r"chấp thuận (?:chủ trương|nhà đầu tư)|phê duyệt chủ trương|quyết định chủ trương|"
+                            r"trao quyết định|lựa chọn nhà đầu tư|giao (?:đất|khu nước|mặt nước)|"
+                            r"cấp giấy chứng nhận đăng ký đầu tư|phê duyệt (?:dự án|quy hoạch)", re.I)),
+    ("proposed", re.compile(r"đề xuất (?:đầu tư|xây|làm|dự án)|xin chủ trương|nghiên cứu đầu tư|muốn (?:đầu tư|làm)", re.I)),
+]
+FUTURE_RX = re.compile(r"dự kiến|sẽ |sắp|kế hoạch|phấn đấu|mục tiêu|chuẩn bị|lùi|chậm|"
+                       r"(?:khởi công|hoàn thành|khai thác|vận hành|khánh thành)\s+(?:vào\s+|từ\s+|trong\s+)?"
+                       r"(?:năm|quý|tháng|cuối|đầu|giữa)", re.I)
+NOT_PORT_RX = re.compile(r"HKQT|nhà ga|khu công nghiệp|\bKCN\b|bệnh viện|lớn nhất|tuyến đường|kết nối", re.I)
+PLACES = ["Hải Phòng", "Quảng Ninh", "Đà Nẵng", "Bà Rịa", "Vũng Tàu", "TP.HCM", "TPHCM", "Cần Giờ", "Long An",
+          "Tây Ninh", "Đồng Nai", "Thanh Hóa", "Nghệ An", "Hà Tĩnh", "Quảng Trị", "Huế", "Quảng Ngãi", "Bình Định",
+          "Khánh Hòa", "Ninh Thuận", "Cà Mau", "Cần Thơ", "Kiên Giang", "An Giang", "Đồng Tháp", "Bình Thuận",
+          "Lâm Đồng", "Gia Lai", "Quảng Nam", "Quảng Bình", "Thái Bình", "Nam Định", "Ninh Bình", "Hưng Yên",
+          "Vĩnh Long", "Trà Vinh", "Sóc Trăng", "Bạc Liêu", "Bình Dương", "Phú Yên", "Đắk Lắk"]
+VAGUE = {"cảng", "bến", "bến cảng", "khu bến", "cảng biển", "cảng mới", "bến mới", "bến cảng mới", "cảng quốc tế",
+         "cảng container", "bến cảng container", "bến container", "cảng tổng hợp", "cảng cạn", "icd",
+         "trung tâm logistics", "cảng nước sâu", "siêu cảng", "cảng biển mới", "khu bến cảng"}
+PORT_RX = re.compile(r"cảng|bến|khu bến|đê chắn sóng|luồng hàng hải|cảng cạn|ICD|trung tâm logistics|kho bãi", re.I)
+NAME_RX = re.compile(r"((?:siêu |)(?:cảng|bến cảng|khu bến|bến|cảng cạn|ICD|trung tâm logistics)"
+                     r"(?:\s+(?:số\s+)?[\w\-–,]+){0,6})", re.I)
+MONEY_RX = re.compile(r"(\d[\d\.,]*\s*(?:nghìn tỷ|tỷ|tỉ)\s*(?:đồng|USD)?|\d[\d\.,]*\s*triệu USD)", re.I)
+
+
+def _stage_of(title: str) -> str | None:
+    for stage, rx in EVENT_RX:
+        if rx.search(title):
+            return stage
+    return None
+
+
+def _name_key(title: str) -> str:
+    """Rough project name from a headline, used to group headlines about the same new project."""
+    m = NAME_RX.search(title)
+    if not m:
+        return ""
+    words = [w for w in re.split(r"\s+", m.group(1).strip(" ,–-")) if w]
+    stop = {"tại", "ở", "với", "vốn", "có", "của", "hơn", "gần", "được", "và", "cho", "đón", "trị", "giá"}
+    out = []
+    for w in words:
+        if w.lower() in stop or re.match(r"^\d", w) and out and out[-1].lower() not in ("số", "bến"):
+            break
+        if w.endswith(","):
+            out.append(w.rstrip(","))
+            break
+        out.append(w)
+    return " ".join(out).strip(" ,").lower()
+
+
+def suggestions(news: list[dict], filings: list[dict], projects: list[dict]) -> list[dict]:
+    """Headlines that look like a new project or a change the project list does not show yet.
+    Each: kind ("New project?", "Status change?", "New milestone?"), stage, planned, title, link,
+    published, source, project id / name (or a guessed name), money, n (headlines grouped)."""
+    rows = [n for n in news if not n.get("rumor")] + filings
+    out: dict[str, dict] = {}
+    for r in sorted(rows, key=lambda r: r["published"], reverse=True):
+        title = r["title"]
+        if not PORT_RX.search(title) or OTHER_RX.search(title):
+            continue
+        stage = _stage_of(title)
+        if not stage:
+            continue
+        planned = bool(FUTURE_RX.search(title))
+        low = f"{title} {r.get('summary', '')}".lower()
+        proj = next((p for p in projects if any(k.lower() in low for k in p.get("keywords", []))), None)
+        money = MONEY_RX.search(title)
+        base = {"stage": stage, "planned": planned, "title": title, "link": r["link"], "published": r["published"],
+                "source": r.get("source") or r.get("symbol", ""), "money": money.group(1) if money else "", "n": 1}
+        if proj:
+            cur = STAGE_RANK[proj["status"]]
+            day = r["published"][:10]
+            near = any(abs((datetime.fromisoformat(e["date"]) - datetime.fromisoformat(day)).days) <= 10
+                       for e in proj.get("timeline", []))
+            if not planned and STAGE_RANK[stage] > cur:
+                kind = "Status change?"
+            elif not near and STAGE_RANK[stage] >= cur:
+                kind = "New milestone?"
+            else:
+                continue                                    # already reflected in the project card
+            key = f"{proj['id']}|{kind}|{stage}|{planned}"
+            item = {**base, "kind": kind, "project": proj["id"], "name": proj["name"],
+                    "current": proj["status"]}
+        else:
+            if planned or NOT_PORT_RX.search(title):
+                continue
+            m_stage = next(rx for s, rx in EVENT_RX if s == stage).search(title)
+            m_name = NAME_RX.search(title, m_stage.start())     # the port must be what the verb is about
+            if not m_name or m_name.start() - m_stage.end() > 45:
+                m_name = NAME_RX.search(title)
+                if not m_name or m_name.start() > 15 or m_name.start() > m_stage.start():
+                    continue
+            name = _name_key(title[m_name.start():])
+            place = next((pl for pl in PLACES if pl.lower() in title.lower()), "")
+            words = [w for w in name.split() if not re.match(r"^\d", w)]
+            while words and " ".join(words) not in VAGUE and len(words) > 1 and words[-1] in ("mới", "lớn", "xanh", "hiện", "đại"):
+                words.pop()
+            core = " ".join(words)
+            if not core or core in VAGUE or len(words) < 2:
+                if not place:
+                    continue                                    # "bến cảng mới" with no place: not useful
+                label, key = f"Port works in {place}", f"new|{place.lower()}|{stage}"
+            else:
+                at = title.lower().find(core)
+                orig = title[at:at + len(core)] if at >= 0 else core
+                label = orig[:1].upper() + orig[1:] + (f" ({place})" if place and place.lower() not in core else "")
+                key = f"new|{core}"
+            item = {**base, "kind": "New project?", "project": None, "name": label, "current": None}
+        if key in out:                                      # newest headline kept, others counted
+            out[key]["n"] += 1
+            if not out[key]["money"] and item["money"]:
+                out[key]["money"] = item["money"]
+        else:
+            out[key] = item
+    order = {"Status change?": 0, "New project?": 1, "New milestone?": 2}
+    return sorted(out.values(), key=lambda s: (order[s["kind"]], s["published"]), reverse=False)
