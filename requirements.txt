@@ -10,6 +10,8 @@ lightgbm
 # Note: editing this file makes Streamlit Cloud restart the app (needed when helper modules, theme or thesis.py change)
 feedparser
 requests
+# Projects tab: Sentinel-2 satellite images of project sites (satellite.py)
+rasterio
 # Kronos forecasting (model code in kronos_src/, weights auto-downloaded from Hugging Face)
 torch
 huggingface_hub

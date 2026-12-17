@@ -18,6 +18,7 @@ import data as D
 import features as FE
 import forecast as F
 import news_tab as NT
+import projects_tab as PT
 import thesis as TH
 
 st.set_page_config(page_title="enguyen · VN Transport & Ports", page_icon="⚓", layout="wide")
@@ -317,8 +318,8 @@ strip = (_q("VN-INDEX", f"{market['close']:,.2f}" if market else "–", f"{idx_c
          + f"<div class='q qt'>{pd.Timestamp.now(tz='Asia/Ho_Chi_Minh'):%d %b %Y %H:%M} ICT</div>")
 st.markdown(f"<div class='qstrip'>{strip}</div>", unsafe_allow_html=True)
 
-tab_rank, tab_stock, tab_ml, tab_fc, tab_macro, tab_news = st.tabs(
-    ["Ranking", "Stock detail", "ML ranking", "Forecast & backtest", "Macro", "News"])
+tab_rank, tab_stock, tab_ml, tab_fc, tab_macro, tab_news, tab_proj = st.tabs(
+    ["Ranking", "Stock detail", "ML ranking", "Forecast & backtest", "Macro", "News", "Projects"])
 
 # ------------------------------------------------------------------ ranking
 with tab_rank:
@@ -437,6 +438,9 @@ with tab_stock:
     # --- company announcements with short summaries
     st.markdown("### Company announcements")
     NT.render_stock(sym)
+
+    # --- port projects this company builds or competes with
+    PT.render_stock(sym)
 
     # --- news
     st.markdown("### News")
@@ -588,6 +592,9 @@ with tab_macro:
 # News last: its first fetch takes ~10 s and would otherwise hold up the other tabs.
 with tab_news:
     NT.render(symbols)
+
+with tab_proj:
+    PT.render(symbols)
 
 st.caption("News from Vietnamese press RSS & Google News. Scores are rule-based and for research only "
            "— not investment advice.")
