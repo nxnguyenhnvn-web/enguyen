@@ -18,6 +18,7 @@ import data as D
 import features as FE
 import forecast as F
 import news_tab as NT
+import thesis as TH
 
 st.set_page_config(page_title="enguyen · VN Transport & Ports", page_icon="⚓", layout="wide")
 # FireAnt / HOSE board convention: green up, red down, yellow reference, purple ceiling, cyan floor
@@ -390,6 +391,9 @@ with tab_stock:
     C.render(d, sym, fc=r["fc"], height=720, default_range="1Y", key="detail")
     st.caption("Drag to pan, scroll to zoom · toggle indicators in the toolbar · ⚙ changes their settings "
                f"(saved in your browser) · Forecast {horizon} sessions, dotted lines = P10/P90.")
+
+    # --- bull / bear case, adjustable view and the two bots
+    TH.render(r, res)
 
     # --- scorecard
     st.markdown("### Scorecard & reasons")
