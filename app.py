@@ -434,6 +434,10 @@ with tab_stock:
     else:
         st.warning("No fundamental data for this ticker.")
 
+    # --- company announcements with short summaries
+    st.markdown("### Company announcements")
+    NT.render_stock(sym)
+
     # --- news
     st.markdown("### News")
     nw = load_news(sym, prof.get("viOrganShortName", ""))

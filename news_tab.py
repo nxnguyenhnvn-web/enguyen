@@ -13,9 +13,11 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
+import filings as FL
 import news_feed as NF
 
 ARCHIVE = os.path.join(os.path.dirname(__file__), "data", "news_archive.json")
+FILINGS_ARCHIVE = os.path.join(os.path.dirname(__file__), "data", "filings_archive.json")
 REFRESH_MIN = 15
 UP, DOWN, REF = "#00c076", "#ff3b4e", "#6b7280"
 # news_feed keeps Vietnamese sector keys (stored in the archive); show them in English.
@@ -30,6 +32,8 @@ CSS = """<style>
 .nw-sum {color:#8b919c; font-size:.8rem; margin-top:3px; line-height:1.45;}
 .nw-tick {color:#f26f21; font-weight:600; margin-right:6px;}
 .nw-rumor {color:#d05cf2; font-weight:600; margin-right:6px;}
+.nw-cat {display:inline-block; border:1px solid #2b313b; color:#9aa0ab; font-size:.68rem; padding:0 5px; margin-right:6px; text-transform:uppercase; letter-spacing:.03em;}
+.nw-ai {color:#1f6feb; font-weight:600;}
 .nw-dot {display:inline-block; width:6px; height:6px; border-radius:50%; margin-right:8px; vertical-align:middle;}
 </style>"""
 
@@ -47,6 +51,57 @@ def _load(symbols: tuple[str, ...], days: int):
     arts = NF.merge(arts, NF.load_archive(ARCHIVE))       # archive = history kept by the GitHub Action
     return [a.__dict__ for a in arts], status, datetime.now(NF.VN_TZ)
 
+
+@st.cache_data(ttl=30 * 60, show_spinner=False)
+def _load_filings(symbols: tuple[str, ...], days: int = 60):
+    known = FL.load_archive(FILINGS_ARCHIVE)          # archive = summaries kept by the GitHub Action
+    try:
+        items, status = FL.collect(list(symbols), known, days=days)
+    except Exception as e:
+        items, status = [], {"all": f"error: {type(e).__name__}"}
+    have = {f.key for f in items}
+    cutoff = datetime.now(NF.VN_TZ) - timedelta(days=days)
+    items += [f for k, f in known.items() if k not in have and f.symbol in symbols
+              and datetime.fromisoformat(f.published) >= cutoff]
+    items.sort(key=lambda f: f.published, reverse=True)
+    return [f.__dict__ for f in items], status
+
+
+def _filing_card(f: dict, now: datetime, show_symbol: bool = True) -> str:
+    tick = f"<span class='nw-tick'>{f['symbol']}</span>" if show_symbol else ""
+    cat = f"<span class='nw-cat'>{html.escape(f['category'])}</span>" if f["category"] else ""
+    when = datetime.fromisoformat(f["published"])
+    meta = " · ".join(["Company filing" if f["kind"] == "filing" else "CafeF article",
+                       when.strftime("%d %b %Y") if (now - when).days >= 1 else _ago(f["published"], now)]
+                      + (["<span class='nw-ai'>AI summary</span>"] if f.get("summary_by") == "claude" else [])
+                      + ([f"<a href='{html.escape(f['pdf'], quote=True)}' target='_blank' "
+                          f"style='font-size:.74rem;color:#6b7280'>PDF</a>"] if f.get("pdf") else []))
+    summ = f"<div class='nw-sum'>{html.escape(f['summary'])}</div>" if f.get("summary") else ""
+    return (f"<div class='nw-item'>{tick}{cat}"
+            f"<a href='{html.escape(f['link'], quote=True)}' target='_blank'>{html.escape(f['title'])}</a>"
+            f"{summ}<div class='nw-meta'>{meta}</div></div>")
+
+
+def render_filings(items: list[dict], now: datetime, limit: int = 60, show_symbol: bool = True, key: str = "fl"):
+    cats = sorted({f["category"] for f in items if f["category"]})
+    c = st.columns([3, 1])
+    pick = c[0].multiselect("Type", cats, placeholder="All types", key=f"{key}_cat")
+    only_filings = c[1].toggle("Filings only", False, key=f"{key}_only")
+    rows = [f for f in items if (not pick or f["category"] in pick) and (not only_filings or f["kind"] == "filing")]
+    if not rows:
+        st.caption("No company announcements match these filters.")
+        return
+    st.markdown("".join(_filing_card(f, now, show_symbol) for f in rows[:limit]), unsafe_allow_html=True)
+    if len(rows) > limit:
+        st.caption(f"Showing {limit} of {len(rows)}.")
+
+
+def render_stock(sym: str, limit: int = 10):
+    """Latest announcements of one company, for the Stock detail page."""
+    st.markdown(CSS, unsafe_allow_html=True)
+    with st.spinner("Loading company announcements…"):
+        items, _ = _load_filings((sym,), 180)
+    render_filings(items, datetime.now(NF.VN_TZ), limit, show_symbol=False, key=f"fl_{sym}")
 
 def _ago(iso: str, now: datetime) -> str:
     m = int((now - datetime.fromisoformat(iso)).total_seconds() // 60)
@@ -117,12 +172,19 @@ def render(symbols: list[str]):
 
         left, right = st.columns([3, 2], gap="large")
         with left:
-            t1, t2 = st.tabs([f"News  {len(news)}", f"Rumours  {len(rumors)}"])
+            fil, _fs = _load_filings(tuple(sorted(symbols)), 60)
+            fil = [f for f in fil if datetime.fromisoformat(f["published"]) >= cutoff
+                   and (not q or q in f["title"].lower() or q.upper() == f["symbol"])]
+            t1, t3, t2 = st.tabs([f"News  {len(news)}", f"Company filings  {len(fil)}", f"Rumours  {len(rumors)}"])
             with t1:
                 _list(news, now, 60)
             with t2:
                 st.caption("Forum and FireAnt posts, and articles using rumour wording. Unverified — for reference only.")
                 _list(rumors, now, 60)
+            with t3:
+                st.caption("Official announcements from listed port, shipping and logistics companies (HOSE / HNX "
+                           "filings via CafeF) and articles about them, each with a 1–2 sentence summary.")
+                render_filings(fil, now, 60)
         with right:
             st.markdown("##### Most mentioned")
             top = mentions.most_common(12)
