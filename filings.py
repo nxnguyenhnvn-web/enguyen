@@ -26,6 +26,7 @@ from pathlib import Path
 
 import requests
 
+import company_sites as CS
 from news_feed import TICKERS, VN_TZ
 
 UA = {"User-Agent": "Mozilla/5.0 (news-reader; VN transport dashboard)"}
@@ -167,9 +168,14 @@ def _sentences(s: str, k: int = 2, limit: int = 320) -> str:
 
 
 def rule_summary(f: Filing) -> str:
-    if f.kind == "article":
-        same = f.body.strip(" .").lower() == f.title.strip(" .").lower()
-        return "" if not f.body or same else _sentences(f.body)
+    if f.kind in ("article", "website"):
+        body = re.sub(r"\s*\[(…|\.\.\.)\]\s*$", "…", (f.body or "").strip())
+        same = body.strip(" .").lower() == f.title.strip(" .").lower()
+        useless = (re.match(r"(Bấm|Click|Nhấn) vào đây", body, re.I)
+                   or (f.kind == "website" and not re.search(r"[^\x00-\x7F]", body)))   # bare file names
+        if not body or same or useless:
+            return _expand(f.title.rstrip(" .")) + "." if f.kind == "website" and useless else ""
+        return _sentences(body)
     rest = re.sub(rf"^{f.symbol}\s*:\s*", "", f.title).strip(" .")
     rest = _expand(rest)
     m = re.match(r"((?:Tổng )?Công ty[^:]*?|Ngân hàng[^:]*?|Sở Giao dịch[^:]*?)\s+"
@@ -250,7 +256,7 @@ def ai_summary(f: Filing, client=None) -> str | None:
 # Collect + archive
 # --------------------------------------------------------------------------
 def collect(symbols: list[str], known: dict[str, Filing] | None = None, days: int = 60,
-            per_symbol: int = 15, workers: int = 12) -> tuple[list[Filing], dict[str, str]]:
+            per_symbol: int = 15, workers: int = 12, websites: bool = True) -> tuple[list[Filing], dict[str, str]]:
     """Latest filings for every symbol; details fetched only for items not already known."""
     known = known or {}
     status: dict[str, str] = {}
@@ -281,7 +287,34 @@ def collect(symbols: list[str], known: dict[str, Filing] | None = None, days: in
                 pass
             f.summary, f.summary_by = rule_summary(f), "rule"
             out.append(f)
+    if websites:
+        out += collect_websites([s for s in symbols if s in CS.SITES], set(known), cutoff, status, workers)
     return sorted(out, key=lambda f: f.published, reverse=True), status
+
+
+def collect_websites(symbols: list[str], known_links: set[str], cutoff: datetime,
+                     status: dict[str, str], workers: int = 12) -> list[Filing]:
+    """New posts from the companies' own websites (see company_sites.SITES)."""
+    out: list[Filing] = []
+    with cf.ThreadPoolExecutor(max_workers=workers) as ex:
+        futs = {ex.submit(CS.collect_symbol, s, known_links): s for s in symbols}
+        for fu in cf.as_completed(futs):
+            s = futs[fu]
+            try:
+                got, st = fu.result()
+            except Exception as e:
+                status[f"{s} website"] = f"error: {type(e).__name__}"
+                continue
+            status[f"{s} website"] = st
+            for g in got:
+                if datetime.fromisoformat(g["published"]) < cutoff:
+                    continue
+                cat = categorize(g["title"])[0]
+                f = Filing(symbol=s, title=g["title"], link=g["link"], published=g["published"], kind="website",
+                           category="Company news" if cat == "Announcement" else cat, body=g["lead"])
+                f.summary, f.summary_by = rule_summary(f), "rule"
+                out.append(f)
+    return out
 
 
 def load_archive(path: str | Path) -> dict[str, Filing]:

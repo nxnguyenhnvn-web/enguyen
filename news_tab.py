@@ -13,6 +13,8 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
+import analysis as A
+import company_sites as CS
 import filings as FL
 import news_feed as NF
 
@@ -71,7 +73,9 @@ def _filing_card(f: dict, now: datetime, show_symbol: bool = True) -> str:
     tick = f"<span class='nw-tick'>{f['symbol']}</span>" if show_symbol else ""
     cat = f"<span class='nw-cat'>{html.escape(f['category'])}</span>" if f["category"] else ""
     when = datetime.fromisoformat(f["published"])
-    meta = " · ".join(["Company filing" if f["kind"] == "filing" else "CafeF article",
+    src = {"filing": "Exchange filing", "article": "CafeF article"}.get(
+        f["kind"], f"Company website · {CS.SITE_NAME.get(f['symbol'], '')}")
+    meta = " · ".join([src,
                        when.strftime("%d %b %Y") if (now - when).days >= 1 else _ago(f["published"], now)]
                       + (["<span class='nw-ai'>AI summary</span>"] if f.get("summary_by") == "claude" else [])
                       + ([f"<a href='{html.escape(f['pdf'], quote=True)}' target='_blank' "
@@ -84,10 +88,11 @@ def _filing_card(f: dict, now: datetime, show_symbol: bool = True) -> str:
 
 def render_filings(items: list[dict], now: datetime, limit: int = 60, show_symbol: bool = True, key: str = "fl"):
     cats = sorted({f["category"] for f in items if f["category"]})
-    c = st.columns([3, 1])
+    c = st.columns([3, 2])
     pick = c[0].multiselect("Type", cats, placeholder="All types", key=f"{key}_cat")
-    only_filings = c[1].toggle("Filings only", False, key=f"{key}_only")
-    rows = [f for f in items if (not pick or f["category"] in pick) and (not only_filings or f["kind"] == "filing")]
+    kinds = {"All sources": None, "Exchange filings": "filing", "Company websites": "website", "Press": "article"}
+    kind = kinds[c[1].selectbox("Source", list(kinds), key=f"{key}_src")]
+    rows = [f for f in items if (not pick or f["category"] in pick) and (not kind or f["kind"] == kind)]
     if not rows:
         st.caption("No company announcements match these filters.")
         return
@@ -172,8 +177,10 @@ def render(symbols: list[str]):
 
         left, right = st.columns([3, 2], gap="large")
         with left:
-            fil, _fs = _load_filings(tuple(sorted(symbols)), 60)
+            every = tuple(sorted(set(A.UNIVERSE) | {s for g in A.GROUPS.values() for s in g} | set(symbols)))
+            fil, _fs = _load_filings(every, 60)
             fil = [f for f in fil if datetime.fromisoformat(f["published"]) >= cutoff
+                   and (not only_group or f["symbol"] in symbols)
                    and (not q or q in f["title"].lower() or q.upper() == f["symbol"])]
             t1, t3, t2 = st.tabs([f"News  {len(news)}", f"Company filings  {len(fil)}", f"Rumours  {len(rumors)}"])
             with t1:
@@ -182,8 +189,8 @@ def render(symbols: list[str]):
                 st.caption("Forum and FireAnt posts, and articles using rumour wording. Unverified — for reference only.")
                 _list(rumors, now, 60)
             with t3:
-                st.caption("Official announcements from listed port, shipping and logistics companies (HOSE / HNX "
-                           "filings via CafeF) and articles about them, each with a 1–2 sentence summary.")
+                st.caption("Official HOSE / HNX filings (via CafeF), news the companies post on their own websites, "
+                           "and press articles about them, each with a 1–2 sentence summary.")
                 render_filings(fil, now, 60)
         with right:
             st.markdown("##### Most mentioned")

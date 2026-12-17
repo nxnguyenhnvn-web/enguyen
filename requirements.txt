@@ -6,7 +6,7 @@ pandas
 numpy
 matplotlib
 lightgbm
-# Sector news tab (news_feed.py) and company filings (filings.py)
+# Sector news tab (news_feed.py), company filings (filings.py) and company websites (company_sites.py)
 # Note: editing this file makes Streamlit Cloud restart the app (needed when helper modules, theme or thesis.py change)
 feedparser
 requests
