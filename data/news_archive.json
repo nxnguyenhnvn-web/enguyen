@@ -1,5 +1,517 @@
 [
  {
+  "title": "Nghệ An: Xoá thêm một lối đi dân sinh mất an toàn qua đường sắt",
+  "link": "https://baoxaydung.vn/nghe-an-xoa-them-mot-loi-di-dan-sinh-mat-an-toan-qua-duong-sat-192261217213405296.htm",
+  "source": "Báo Giao thông",
+  "published": "2026-12-17T22:04:00+07:00",
+  "summary": "Việc đóng vĩnh viễn lối đi trái phép qua đường sắt không chỉ giảm nguy cơ tai nạn, mà còn hiện thực hoá kế hoạch xoá toàn bộ đường ngang trái phép cắt đường sắt theo chỉ đạo của Chính phủ.",
+  "kind": "press",
+  "sectors": [
+   "Đường bộ & sắt"
+  ],
+  "tickers": [],
+  "sentiment": -1,
+  "rumor": false
+ },
+ {
+  "title": "Ngành logistics đứng trước \"cánh cửa\" mới, CTCK hé lộ loạt doanh nghiệp tiềm năng trong năm 2027",
+  "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOREhDb200dmw0Z3VHaUhJaFNxbWE3MDhLS3pHNGFJZVJCcGhhTXQxVGlPSlluQmpsN0tLek1xNWpLSEwwMXhaZXBJVURpZF9GdjdwY3prVjc3WEU2eHU3eVUzYXE3cXNQcnJHS3J6c1JjQ3ZZXzIwdWtoeFY4X05FZF8ybkJFbDQyQmJRc0ZDcWtNejk2NHdoZWk1eThTSHoyWTF3Z0J4OGxtMlhoSFlZekFVU2xmQUhjRUxKTmFoYnEtUy1wX3dr?oc=5",
+  "source": "Tạp chí Nhịp sống thị trường",
+  "published": "2026-12-17T22:00:01+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Logistics"
+  ],
+  "tickers": [],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
+  "title": "Thêm 2 tàu dầu bốc cháy tại eo biển Hormuz",
+  "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQaXZSTHBrdnROdzhfSFR0azQzQnhvbExQWUw2M082NHA2ZGFNRkEwYy1qR1FWWXpLVEk2RjVBd01hUTFJNFdmTmtkNEdsMDJLaFNVb1Q4c1ZEZ0xNYS1rTERRaF81UEN0a3RxVl9iTktkM3NLMmhZbTc5a1RKOTUzYzFMR2duU0hiMUE?oc=5",
+  "source": "VOV.VN",
+  "published": "2026-12-17T21:56:25+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Vận tải biển"
+  ],
+  "tickers": [],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
+  "title": "Khối ngoại tiếp tục xả hàng, bán ròng 744 tỷ",
+  "link": "https://vneconomy.vn/khoi-ngoai-tiep-tuc-xa-hang-ban-rong-744-ty.htm",
+  "source": "VnEconomy",
+  "published": "2026-12-17T21:55:09+07:00",
+  "summary": "Khối ngoại tiếp tục bán ròng 744,1 tỷ đồng trong phiên hôm nay. FPT được mua ròng mạnh nhất với 103,2 tỷ đồng, theo sau là GMD và NAF. Ở chiều ngược lại, TCB bị bán ròng 93,6 tỷ đồng, VIC bị bán ròng 79,2 tỷ đồng và ACB bị bán ròng 74,7 tỷ đồng.",
+  "kind": "press",
+  "sectors": [],
+  "tickers": [
+   "GMD"
+  ],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
+  "title": "Vì sao hãng tăng chuyến nhưng vé máy bay Tết tuyến Thanh Hóa, Vinh vẫn cạn sớm?",
+  "link": "https://tuoitre.vn/vi-sao-hang-tang-chuyen-nhung-ve-may-bay-tet-tuyen-thanh-hoa-vinh-van-can-som-100261217204100563.htm",
+  "source": "Tuổi Trẻ",
+  "published": "2026-12-17T21:38:00+07:00",
+  "summary": "Các hãng bay tăng thêm khoảng 1,5 triệu ghế so với Tết năm ngoái, giá vé rẻ nhất trục TP.HCM - Hà Nội gần như đi ngang nhưng vé phổ thông về Thanh Hóa, Vinh ngày 25 đến 28 tháng Chạp vẫn cạn sớm như mùa trước.",
+  "kind": "press",
+  "sectors": [
+   "Hàng không"
+  ],
+  "tickers": [],
+  "sentiment": 1,
+  "rumor": false
+ },
+ {
+  "title": "Kẻ tấn công lợi dụng jsDelivr và CDN của Lowe’s để triển khai mã đánh cắp thông tin thẻ qua WebRTC",
+  "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPLXRpMEhweHRZZmx1VlhLVnhkcTdHaURRN0VvMmlkZGN1UHVmd0dSYnpuUGN6MktiNjZwQ3lIYTMxQ3JmbTh1QzNPVTlteTRieDM1RUl6VTJWRmdKWXhtcDdodE9TS3JVb1poNHBPVG5ONWxxeEtIOGVZdnR3NDhZYWZUZFp3ZC1jclpOUXpfVkx5dnEyYVctQWU2YWdiQmFIaUdyM1F5eXh2QTczMExPelppbEZyTnZKQVNVdzZ0M0dreDNneUJ0QWd3?oc=5",
+  "source": "news.lavx.hu",
+  "published": "2026-12-17T20:46:18+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [],
+  "tickers": [
+   "CDN"
+  ],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
+  "title": "Công ty Cảng Đà Nẵng (CDN) được chấp thuận đầu tư bến cảng 12.800 tỷ đồng tại Liên Chiểu",
+  "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNa2xLbFJNdGVQZjRZMmJHb1FyLUp0a0s5S3RrRlVxMzdOcWt6TzVidi1VVExudUhhdnFGVXJLZHNqNnJad2xJQU5kRzZNZzhsTU12YU5ib2JOT3FTSTNOU1QydUcxZG9uOUpoTkxvVWtmYW9DdUo5OXRHSlM0X0tMS183NlI3ZnRyVm5neVc1ZTRKUDVyaWphV0thN0NSY3RjMG5MazNhRlFqa1dPRHpleEtnc3F0bGF6QkE5LXYwaTdFQQ?oc=5",
+  "source": "Báo Pháp Luật Việt Nam",
+  "published": "2026-12-17T20:43:15+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Cảng biển"
+  ],
+  "tickers": [
+   "CDN"
+  ],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
+  "title": "Nghệ An: Chỉ định thầu khu tái định cư 102 tỷ đồng phục vụ đường sắt tốc độ cao Bắc - Nam",
+  "link": "https://baoxaydung.vn/nghe-an-chi-dinh-thau-khu-tai-dinh-cu-102-ty-dong-phuc-vu-duong-sat-toc-do-cao-bac-nam-19226121720064171.htm",
+  "source": "Báo Giao thông",
+  "published": "2026-12-17T20:39:00+07:00",
+  "summary": "Để kịp tiến độ giải phóng mặt bằng (GPMB) cho Dự án đường sắt tốc độ cao Bắc - Nam, UBND xã Thần Lĩnh (tỉnh Nghệ An) đã thực hiện chỉ định thầu rút gọn khu tái định cư trị giá hơn 102 tỷ đồng.",
+  "kind": "press",
+  "sectors": [
+   "Đường bộ & sắt"
+  ],
+  "tickers": [],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
+  "title": "Đề xuất nhiều quy định mới về nạo vét vùng nước cảng biển và đường thủy nội địa",
+  "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPcVY3N3dHNlhwNlFzV3c1RjRpSmdJQXBoX214SExQanVGSHhlN3dCQ3VOOTdIbzNaTmVBWDJ6LU8zdHY2dEVFTl9XdVpDZWZ3NTBWSERGaXB4dmxYU29VTGNmOGQ3bXRZb3BRV3FFTWNlZWZUY1NsVUZEbHVkUk1hZm1xSWh2RlJDSkhXRi1fYktCMThwS1FyQU9odXBMVjcyekd6Z1lodFdJTF9FR01pSW9jaFVtY1RJcTVsbHpneU5mYzFi?oc=5",
+  "source": "Tạp chí Người xây dựng",
+  "published": "2026-12-17T20:37:00+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Cảng biển",
+   "Đường bộ & sắt"
+  ],
+  "tickers": [],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
+  "title": "Việt Nam – bang Oregon (Hoa Kỳ) thúc đẩy hợp tác bán dẫn, logistics và đào tạo nhân lực",
+  "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPbmVqLXlBSFRhdVZTMkZVX0p0YloyQlBrMVJJN2l5VGUzdHJiM1pTM2NNYXduUlh5blhYaFMtc3ZPRWV5a1FYZnpfZVFEUjY4WENjM3FTYU9uWTh0enRjWVdQenBZVWh2ZkVwVEFSZE5rRlJoTDFfYTRtOXh1Zk51STNLMjNXY29LVWdYa3FhdFhiVDVKSFl4Y05YdHZpUGdQUnZ4UTRmbHZSUUs1YzNqdXVyYmprTFpRTURJUWo1QWpjZw?oc=5",
+  "source": "Tạp chí Doanh nghiệp và Hội nhập",
+  "published": "2026-12-17T20:09:24+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Logistics"
+  ],
+  "tickers": [],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
+  "title": "Bí thư Tỉnh ủy Trịnh Xuân Trường: Nâng cấp tuyến đường thủy nội địa trên sông Cầu, mở hướng kết nối ra biển",
+  "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQUWt2clN4WExOaFY2QXltS2hDRjcwQUFZRTVXMVJHcU9iSDdja2FOZm9McVQxT1h4MDhTYWdPTjE5YjNOZVhFTkxjUHJfM1U3QzFIQWFqVll4dmxNRm5hWWhwWFIya3Q1WkRLOW0xTFNacTRqcjZVY0xyaWhwWHpqbUZDREdSYlFsWVZFRFJ3RVdoNHc3TDNtbnVkRkI3OUZSS0pFS0ltQTJzWWl2T0dWeWQ3OVA3cW1rUEpENTFJWGlJbkxZdG9VS3pn?oc=5",
+  "source": "Báo và Phát thanh, truyền hình Thái Nguyên",
+  "published": "2026-12-17T19:41:00+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Đường bộ & sắt"
+  ],
+  "tickers": [],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
+  "title": "Champions League: Hé lộ số tiền thưởng “khủng” các đội bóng nhận được sau mỗi trận",
+  "link": "https://baoxaydung.vn/champions-league-he-lo-so-tien-thuong-khung-cac-doi-bong-nhan-duoc-sau-moi-tran-192261217184157438.htm",
+  "source": "Báo Giao thông",
+  "published": "2026-12-17T19:33:00+07:00",
+  "summary": "Với quỹ phân phối lên tới hàng tỷ euro, Champions League không chỉ là cuộc đua danh hiệu mà còn mang lại nguồn thu khổng lồ cho các câu lạc bộ. Mỗi chiến thắng, trận hòa hay tấm vé đi tiếp đều có thể giúp các đội bóng bỏ túi hàng triệu euro.",
+  "kind": "press",
+  "sectors": [],
+  "tickers": [
+   "ALC"
+  ],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
+  "title": "Quy hoạch chi tiết sân bay Nà Sản vốn 5.260 tỷ đồng qua vòng thẩm định",
+  "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNRjZtUDlYbUsxZEY0SXBCWjBXczVHajRWZ1pEV25OYmVuSmlRY0R2SHp6elA1UTNwN3loVk8zQTlhR0VlcldBWWFBMUhaSkVCR29aRFluREhRVEZ5NTNvNWFuaFpuX1B6UXFRSWlCT3FndWQ1Mk9QVjJaYTZ1bm5fZFJFTUJOWW1BZERhUXNLQzRfajFnU3V1SXRtcU44bVFUa1BqaQ?oc=5",
+  "source": "Baodautu.vn",
+  "published": "2026-12-17T19:23:00+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Hàng không"
+  ],
+  "tickers": [],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
+  "title": "Đầu tư mở rộng không gian mới phát triển logistics vùng, đẩy mạnh xuất, nhập khẩu",
+  "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNbDhvaHdCNkVVektXNUtIaVdhSEZoV3lSUk1CR29KWGZ6OERZdGNhc05TNzBPTlJFd2phTmtlTFNWc25OSFdTaG1MM2xJb3FEVHZldTlpMkFOYVNSdDk1eXJIVUtNQUk1QmRXc0Fub0U1blBGZmVrUU1yakVwTFNyR1k3b0lSZVU0dGRtcVp0d2wxRzRGenFReWFvbGJXcVVHUkhPNg?oc=5",
+  "source": "Vietnam.vn",
+  "published": "2026-12-17T19:15:04+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Logistics"
+  ],
+  "tickers": [],
+  "sentiment": 1,
+  "rumor": false
+ },
+ {
+  "title": "Khu kinh tế đặc biệt: Không chỉ cần sân bay, cảng biển - Báo Tin tức và Dân tộc",
+  "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOVk5tcGJXeHdzOG1KWEJZaWRyTG44bmI1bWZ0UFdWWTl2YVRRd3g4R0hNUlhIcmFSNGdwZ2NidXZkbzRHNnQySHhYSllSSzN0LU5YU3VYXzRHLThwM2xpaGtBVmpWOUhvNk5WY1dPYWtaSmo1WnVNM2ZUMi00b0w2S0dkY3hCeWc4cERrWGU1SWMwaHJ1?oc=5",
+  "source": "Báo Tin tức và Dân tộc - TTXVN",
+  "published": "2026-12-17T19:08:40+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Hàng không",
+   "Cảng biển"
+  ],
+  "tickers": [],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
+  "title": "Hé lộ kế hoạch đầu tư hơn 13.000 tỷ đồng cho hệ thống cảng biển Thanh Hóa",
+  "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQd1RNT21YRkRVbnAyTzczeWhPV2hIc05MR21PSEp4WWlJUzlMTFBsT0tuTDhBWmNtR0lMQjBlZjBJb2wzSEpBRnZKb01uWmVDT0pKbjg2cFI2dFJCUXRDSjBqRFBCaHhsUzhESlpmanpPd2tNWXdpLTgzUUttVFdja2kyQml5ZTliYnBYaGhIVTdZMlFmOGF4M3RMUjRaRHMwelNQOXlzcENtM0dhYnRrWWJfUjg?oc=5",
+  "source": "cafeland.vn",
+  "published": "2026-12-17T19:05:00+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Cảng biển"
+  ],
+  "tickers": [],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
+  "title": "Lạng Sơn hướng tới trung tâm kinh tế cửa khẩu và logistics hiện đại",
+  "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPR041OUdVYXVJcVJUUjRhbUdZckdEWkhDeWxpcFpTMzhtelRCODRsRjZ2anVOZFZaeWlzYmxxOTdQcnk2VEVWU3lNNDVKRno5b3dzTmRHUnpFUVhMOWxqLUpPRU9MS3ltSEVUOGM1Y1VMRFRUNWJIRHhoejA4QVE0aG5lbUZBWHA4TFZNR2g3TUZKRHFhQVhiWnBGR3BUZU9mZGE5RlktRS1vcFBPcHJlRQ?oc=5",
+  "source": "Báo Quân đội nhân dân",
+  "published": "2026-12-17T18:01:30+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Logistics"
+  ],
+  "tickers": [],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
+  "title": "Phát triển logistics vùng biên không chỉ là xây dựng thêm kho bãi",
+  "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOZW0xMlc2cWhBYlNlc0ZGa2EtWTdlc1NiQlJ5Q1J4cVhwRkF6MWVDcTA5aHV5dlpwSFlLZU5GVnVpc2dvUVphOGxuUGtWMlZHQl9KNjJ5c3dCOVpQS2REM0JOczNHZnR6VnZyenMwZ19zYUR1eGYySlhvMTVnRzh6YXlHdUEwLWFyT1BOZFR6TDl2QQ?oc=5",
+  "source": "Vietnam.vn",
+  "published": "2026-12-17T17:45:38+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Logistics"
+  ],
+  "tickers": [],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
+  "title": "Đề xuất quy định mới về quản lý nạo vét vùng nước cảng biển và đường thủy nội địa",
+  "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQYzZYMXV3UTYtUnhXVnZULVlhbldxUEE1dzRBWHJBei0wSHhiQThLR3BBNlA3dVdqcWhpWlNaV2llZFp0Mk1WR19jY19sZU1qOFJ3UGhpQ2NnSHhvVDIwTnIzT2UxM3NoZ2hsb1VZd2VpbEpDbWlsOGtsdmpHNTlhNUpZeUVQLTduU3JhOHRiRzgzaTIzbklZVGJiSFJrSFRJT2w2RnB4ZjVvOFEtcGwteHZTV3Q5dXhjTlEwakZGSGxjdWN6a0E?oc=5",
+  "source": "baochinhphu.vn",
+  "published": "2026-12-17T17:37:00+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Cảng biển",
+   "Đường bộ & sắt"
+  ],
+  "tickers": [],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
+  "title": "Tư vấn quốc tế nêu thách thức chọn công nghệ đường sắt tốc độ cao Bắc - Nam",
+  "link": "https://thanhnien.vn/tu-van-quoc-te-neu-thach-thuc-chon-cong-nghe-duong-sat-toc-do-cao-bac-nam-185261217164116235.htm",
+  "source": "Thanh Niên",
+  "published": "2026-12-17T17:34:00+07:00",
+  "summary": "Tư vấn quốc tế cho hay, thách thức khi lựa chọn công nghệ đường sắt tốc độ cao Bắc - Nam là phải đảm bảo tiêu chuẩn Việt Nam và phù hợp quốc tế, áp dụng được cho các tuyến khác trong tương lai.",
+  "kind": "press",
+  "sectors": [
+   "Đường bộ & sắt"
+  ],
+  "tickers": [],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
+  "title": "Logistics vùng biên: Làm sao giữ lại giá trị gia tăng?",
+  "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOMlNTR0J2dWZOOFhuNjY0eXB2VmRsZzlCa2s4TVE5SWN4WWM4OHVERG5qNHkyQWxKSHl4V0JEZ2w3LWhRYzNSZXdiMTJOQVhVYWMwT0VQMWg2aVZ5Qkt4YVd4Qk44c0NPenRLS3pxM3NJSFg5UnlyQUNfUjVqeUJhVEVna0ZYQlFCS3hCOFQ4dlgzUGdpMG1F?oc=5",
+  "source": "Báo Đại biểu Nhân dân",
+  "published": "2026-12-17T17:22:01+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Logistics"
+  ],
+  "tickers": [],
+  "sentiment": 1,
+  "rumor": false
+ },
+ {
+  "title": "VSC: Giấy chứng nhận đăng ký chào bán thêm cổ phiếu ra công chúng",
+  "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNZWNjWXh5VzFoR2JyUFNwY2hNMGNnTHBYZ1ZsNUlkblA2ME5vbS1RMDlkV01UV25TeVVNU05YSXZvcGMzUWFocmR0djcxRG5LUFFqeEtrRUwzRjdHZXFITV9Jb1ZWRTBpMjBscmNkRzRMMTFxTDN6R28yaHduTFp2Q0xEMWhsbFotcWZkdV9WcGtKbXY1ZTN0RVdfRWk4Ykp5UWxfLXRqOTlibjdJbEE?oc=5",
+  "source": "Vietstock",
+  "published": "2026-12-17T17:20:10+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [],
+  "tickers": [
+   "VSC"
+  ],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
+  "title": "Lạng Sơn cần biến lợi thế cửa khẩu thành sức cạnh tranh logistics",
+  "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPZF8zSmhnTTZlNlpnLWJJZHJmSnB4N2ZKOXdlVkYta3dpbnRiUHdSZ204Q0JFci1rVHFCVm1Ma0psbzJmcFRURm9SMjV6N1NiMVVXV19kOW11eHgzdXJObXVJanlYS3BPQjJ0WmVya2h0WnRwLU1XZXB3bm9rUlJDZGJRZDJyaWhrU1ZjZTJnSkJBZkZVNXYxVFdTUkc0YWxfeDZuY0FrSjQ0N1dYd2MyaVRCYTI?oc=5",
+  "source": "Dân tộc và Phát triển",
+  "published": "2026-12-17T17:04:01+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Logistics"
+  ],
+  "tickers": [],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
+  "title": "Lạng Sơn: Phối Hợp Tổ Chức Diễn Đàn Xúc Tiến Đầu Tư, Mở Rộng Không Gian Phát Triển Mới, Thúc Đẩy Logistics Vùng Biên",
+  "link": "https://news.google.com/rss/articles/CBMijgJBVV95cUxQMEhMU1l4cHNSaW91WDF4T2xESGFqaEZndTBmY2tILXBlSTZBalBCUlNWLXRMRzg2Z1BQUWs3a1hDN3ZTSTlpVWVQTVlEdWlYWGl6Y1I3VzV4SElkczdUTnE0UTd1ZFlubU9mdXNaRjgxSjlLT0N3ZWZ4RUZleHdmckswN0NmSnp3ZjJhdVozUkRQTkZ5MjZLbDVRVFFSbUVZOFpobmJTaG1YdHUtbzNwYi1uN2Z6ajVQYkNFTXNBLWVOMEp1SWlFb3d5OFZTa3M3NFUxSUpUMTZxY3c4T29hc3QzX0cwUXFRY3pPZVUzRWJKZ0kzd2hzZnlvSW5lM0hSSlBVTkxLbTBfZjQ1SXc?oc=5",
+  "source": "DuLichTayBac.vn",
+  "published": "2026-12-17T16:54:19+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Logistics"
+  ],
+  "tickers": [],
+  "sentiment": 1,
+  "rumor": false
+ },
+ {
+  "title": "Tạo đột phá về logistics khu vực vùng biên",
+  "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQaVFmS0M1aHRwRDg1LWVlQUhTbGNScl9BUWp0X2Fmd2hGRmU0cVliNjJyajVWd190dWhVeG1ZZjlMMUtPVGtDVE0xTWw5NWVSNXJpRWM3TWdNOVcyT1hPZjQ2SGRrM19Pd3YwN0JNY0VLRjNld2ZIMjlLTFZqQnNPSV9jQzg?oc=5",
+  "source": "Tạp Chí Điện Tử Thiên Nhiên Và Môi Trường",
+  "published": "2026-12-17T16:34:00+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Logistics"
+  ],
+  "tickers": [],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
+  "title": "Hãng dịch vụ hàng không NASCO ước lãi trước thuế gần 34 tỷ trong 2026, vượt 88% kế hoạch",
+  "link": "http://vietstock.vn/2026/12/hang-dich-vu-hang-khong-nasco-uoc-lai-truoc-thue-gan-34-ty-trong-2026-vuot-88-ke-hoach-737-1524821.htm",
+  "source": "Vietstock – Doanh nghiệp",
+  "published": "2026-12-17T16:32:46+07:00",
+  "summary": "CTCP Dịch vụ Hàng không Sân bay Việt Nam (NASCO, UPCoM: NAS) ước đạt gần 636 tỷ đồng doanh thu và gần 34 tỷ đồng lợi nhuận trước thuế trong năm 2026, đều vượt xa kế hoạch đề ra.",
+  "kind": "press",
+  "sectors": [
+   "Hàng không"
+  ],
+  "tickers": [],
+  "sentiment": 1,
+  "rumor": false
+ },
+ {
+  "title": "Chính thức đưa hệ thống thu không dùng tiền mặt tại Cảng hàng không Thọ Xuân",
+  "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNalZBWUNrUkQ1eGxjTDl0QndGQWlJWERZOG5lVk12NEk3V29kbUtjTmtxNXZPSVdBRjhLY21KTVN4RFVPeTZOMEhJU2swMDdacE5hbDNJM3VielM2cS1mZHpOYWs3N0xqTEVPNFZhWl9CWF9vYVhxZlNXN2FUdlVLcUdjMmZPRWpCckJjYTAtYnVNTzlLWU9zdUQtMnFqb0VOZXBrZkV4dk5KeFJsTTJJT3JhME9uM3dqVWJyS1pscGlyU3RVQWNjVElRT1VpOWdBMlE?oc=5",
+  "source": "Cục hàng không Việt Nam",
+  "published": "2026-12-17T16:20:00+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Hàng không"
+  ],
+  "tickers": [],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
+  "title": "Đình chỉ nhân viên sân bay đưa tin khách hỏi thủ tục vận chuyển thi hài lên Facebook",
+  "link": "https://thanhnien.vn/dinh-chi-nhan-vien-san-bay-dua-tin-khach-hoi-thu-tuc-van-chuyen-thi-hai-len-facebook-185261217160209709.htm",
+  "source": "Thanh Niên",
+  "published": "2026-12-17T16:19:00+07:00",
+  "summary": "Công ty TNHH MTV Dịch vụ mặt đất sân bay Việt Nam (VIAGS) vừa thông báo chính thức về việc tiếp nhận phản ánh của cộng đồng về việc một nhân viên đăng tải nội dung liên quan đến thông tin cá nhân của khách hàng lên mạng xã hội.",
+  "kind": "press",
+  "sectors": [
+   "Hàng không"
+  ],
+  "tickers": [],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
+  "title": "Logistics vùng biên – Mở rộng không gian phát triển, kết nối chuỗi cung ứng",
+  "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQN211X3lqcmI1QXFvRXZjdVFqeDlieUVKenNUVWFzZkRlUm5GUUt4M3VwNVlVTWRORHUyMHRuemRNcmd4V19BWlBJWkJnSDBHdTdLbnpTeVhsa1Bxb0IyZTlRZHFUX2tSZzRPUVdQZjZFUG16b25weGpkUFhoZ2Jhd1pfelRSN3VyNlRaekFmWFZtenhQUlFWT25nQlg4Ym1JRjYxT2tvdjRqc05vSXh6WktDYmxPU3NDTGlIeg?oc=5",
+  "source": "Trung tâm Nội dung số và Truyền thông",
+  "published": "2026-12-17T16:15:53+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Logistics"
+  ],
+  "tickers": [],
+  "sentiment": 1,
+  "rumor": false
+ },
+ {
+  "title": "Tây Ninh: Khu công nghiệp Long Hậu mở rộng quỹ đất, đón dòng vốn sản xuất mới",
+  "link": "https://www.vietnamplus.vn/tay-ninh-khu-cong-nghiep-long-hau-mo-rong-quy-dat-don-dong-von-san-xuat-moi-post1155213.vnp",
+  "source": "VietnamPlus",
+  "published": "2026-12-17T16:12:42+07:00",
+  "summary": "Khu công nghiệp hiện có hơn 100 doanh nghiệp Việt Nam, gần 50 nhà đầu tư Nhật Bản, gần 30 nhà đầu tư Hàn Quốc và các doanh nghiệp Mỹ, Đức, Pháp, Anh, Canada, Trung Quốc. Tây Ninh tạo lợi thế mới từ phát triển khu công nghiệp gắn với logistics Tây Ninh: Công nghiệp là động lực phát triển cho Khu Kinh tế cửa khẩu Mộc Bài Tây Ninh mời gọi đầu tư vào 32 khu đất phát triển nông nghiệp công nghệ cao",
+  "kind": "press",
+  "sectors": [
+   "Logistics"
+  ],
+  "tickers": [],
+  "sentiment": 1,
+  "rumor": false
+ },
+ {
+  "title": "Gemadept, Cảng Hải Phòng trước cơ hội từ cảng nước sâu",
+  "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPWWJKdWFmaFZJdTNIYnYzNnBjWHMwLUxHcmhOc1loalQ1M01WUm9fN0lQNy1DUm1BUXZscFIzWkp5Wmw4ZzFMZWpPeTVkdXVMZENac2dmdDlVejFLTlFsXzdOT1AxQkVhaFRBd2ZsVEJaQ0hXNWFBV3lUY1Y5d2lGYV9DOFhtZXRkV2tMZDJZQ0Q?oc=5",
+  "source": "Mekong ASEAN",
+  "published": "2026-12-17T16:02:55+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Cảng biển"
+  ],
+  "tickers": [
+   "GMD",
+   "PHP"
+  ],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
+  "title": "Viconship (VSC) dự kiến phát hành hơn 187 triệu cổ phiếu, huy động gần 1.872 tỷ đồng",
+  "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNc19EWnpza0ZRMGh5a3F0aHk2MlUycTE0dDNiNlg1OTVCR0laODlLUVhIVDdaaGJoQS1teFp3VmRRWlMtSVkybnpfckZkcFdEQ3BHNFB0dVU3VjQtbHAtcGp3TFh4ZC0yaHp2blZYcldLRXN3MkZPZmgxZG9Ed002d01acWE3bkdfMjBFZFphaFo1QU8ySENzcUM2bUc2ZFZ3TGpqcWxXZ2lDRThVcHFOVEMzejlLVlI1NFdjdDg5M0tVTzhhRG5z?oc=5",
+  "source": "Thuonghieucongluan.com.vn",
+  "published": "2026-12-17T15:54:00+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [],
+  "tickers": [
+   "VSC"
+  ],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
+  "title": "Phó Thủ tướng Phạm Thị Thanh Trà: Phát triển logistics vùng biên, tạo dư địa cho tăng trưởng hai con số",
+  "link": "https://tuoitre.vn/pho-thu-tuong-pham-thi-thanh-tra-phat-trien-logistics-vung-bien-tao-du-dia-cho-tang-truong-hai-con-so-100261217143146975.htm",
+  "source": "Tuổi Trẻ",
+  "published": "2026-12-17T15:46:00+07:00",
+  "summary": "Phó Thủ tướng Phạm Thị Thanh Trà cho biết việc giảm chi phí, nâng cao sức cạnh tranh logistics Việt Nam sẽ tạo dư địa lớn góp phần thực hiện mục tiêu tăng trưởng hai con số của đất nước và của từng địa phương.",
+  "kind": "press",
+  "sectors": [
+   "Logistics"
+  ],
+  "tickers": [],
+  "sentiment": 1,
+  "rumor": false
+ },
+ {
+  "title": "Logistics vùng biên: Lạng Sơn trao 9 dự án vốn 24.300 tỷ đồng",
+  "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNcTZ6LTZuYmlCRWkzcDhKejV1a0UydGZuWGJDMjdYaXhIcE9aeXRSMkxsdjJpTjFTbFRuekFwSV8yTzRMRkFVQi1FNE1KM1ZJRElQZWlrUG13V0hIRU1KS0J1bFBka0RzM0otUkNiV1h4Tk1ubTljRHYxNkJzZGZsOUNYbHAwWFFIX18yeW5lcjFrOWdRbm9xc2dDdnQ4aXB5STg2TGVUdw?oc=5",
+  "source": "Tạp chí Doanh nghiệp & Kinh tế xanh",
+  "published": "2026-12-17T15:45:47+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Logistics"
+  ],
+  "tickers": [],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
+  "title": "Khởi công tổ hợp bảo dưỡng máy bay rộng 20ha ở Phú Quốc",
+  "link": "https://tuoitre.vn/khoi-cong-to-hop-bao-duong-may-bay-rong-20ha-o-phu-quoc-10026121715160857.htm",
+  "source": "Tuổi Trẻ",
+  "published": "2026-12-17T15:39:00+07:00",
+  "summary": "Tổ hợp bảo dưỡng, sửa chữa và đại tu máy bay tại Phú Quốc vừa khởi công, có quy mô khoảng 20ha, với nhà chứa máy bay mái vòm vượt nhịp 176,5m, không có cột giữa.",
+  "kind": "press",
+  "sectors": [
+   "Hàng không"
+  ],
+  "tickers": [],
+  "sentiment": 1,
+  "rumor": false
+ },
+ {
+  "title": "Doanh nhân trẻ hiến kế phát triển chuỗi cung ứng hàng hóa Việt Nam - Lào",
+  "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOQ2RLSnJENW8tMjBmRGtsMXIwbnNaTU9IbDUxWVdEWnNmMUxmZGwtTmJuS0lOYWJYbk1WNHFFMEdXVHVSd0lMbk1HU21RSndrQ21GN3AxU0F4dXVHZ1VUR0lMRGtGRlpwcHdPWnI4QXZsbWZHNzZhVlpxTEtrUjMyZEJoSmF6SDQ0YnZBV1puRXh6RXktc0RXSnNhRXF5Yy1ZNVlzdWl5XzQ4Yjg?oc=5",
+  "source": "Báo Tiền Phong",
+  "published": "2026-12-17T15:38:31+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Logistics"
+  ],
+  "tickers": [],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
   "title": "Mở rộng không gian phát triển mới, thúc đẩy logistics vùng biên",
   "link": "https://baoxaydung.vn/mo-rong-khong-gian-phat-trien-moi-thuc-day-logistics-vung-bien-192261217102500526.htm",
   "source": "Báo Giao thông",
@@ -11,6 +523,50 @@
   ],
   "tickers": [],
   "sentiment": 1,
+  "rumor": false
+ },
+ {
+  "title": "Phát huy lợi thế cửa ngõ giao thương, thúc đẩy phát triển logistics vùng biên Lạng Sơn",
+  "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQWWZMTEY2MFdrdXhma0VKcC1RUDRaVzBVRmY2TkgwdG1RM25lSWlTTVRHRFljenVkNnhsbzhBaEpDNEdmMDVua1FsLU82ZDluTHotSGR5TlQ1WkktYmpZZmhoS1NST1VBWnlPamxCbERyTmctaVBQWkhDZHMwYkdFMzFORTJGY0FSM29TNjlSeURGSUZEVW9rc1Z1VGtvU0NrTm5UY2gxaTFWOHRNa0xtQzV2YlZydWg4ZDluak9sZ080LUQxelRZR3NQUnNLUQ?oc=5",
+  "source": "Trung tâm Nội dung số và Truyền thông",
+  "published": "2026-12-17T14:58:21+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Logistics"
+  ],
+  "tickers": [],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
+  "title": "Hơn 63.000 tỷ đồng vốn đăng ký tại Diễn đàn Logistics Vùng biên",
+  "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOVHJROGVhWGd4WmJoS2ZsMGdrQzBaQWJ3TG9ldUVubkVXN0I2ZWFwYjU2LVhHYU90Ykl6N1h4VWVCQzRtb2daM1FpanVVWWNhaDFpYzRaMVNic2J4c3R6U1pTS0xnaGpzc0VEeXBZY2JFcEtPVFRsZ0JoZEI4NDJyZHBiWElvUS1vX1dZdkYyODBhOUZBazZrRA?oc=5",
+  "source": "Báo Công Lý",
+  "published": "2026-12-17T14:51:01+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Logistics"
+  ],
+  "tickers": [],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
+  "title": "VTV trực tiếp bóng chuyền nữ Việt Nam hôm nay 17/12 - Link xem trực tiếp Cảng Hải Phòng đấu Vĩnh Long",
+  "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPXzJnZVdRT05hakV4S3FjRHQxWnNvTlFMWmwtY0Foc1JzSnhwWkNCX2RlQjlURk1KM015NVRPUzVGLWlxY2JfSVBYVEo0TlE1YWhkZUFBRVRnNjFCTzdLN1ZiVzFZdTJ3SXMwcGRDajFweG1jc1d4d3RSZnY4WFhQTjg3UGtZQ1dIT2xTajBwYzFwQ0pCSi16UXMzaXFscm80QjhSX0JHcXhtaTRkeHUzZzlkeW9RQVdZU05YU0V1X1FxMV9ZX1ZidDlQd0VlRVpIOGRXWC02bVBRQ25PMnNF?oc=5",
+  "source": "Techz.vn",
+  "published": "2026-12-17T14:48:00+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Cảng biển"
+  ],
+  "tickers": [
+   "PHP"
+  ],
+  "sentiment": 0,
   "rumor": false
  },
  {
@@ -58,20 +614,6 @@
   "rumor": false
  },
  {
-  "title": "Hơn 63.000 tỷ đồng vốn đăng ký tại Diễn đàn Logistics Vùng biên",
-  "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPMmxWb3dUVVMtLVlycUwzZVlaVFdQZmsyQWxPdk91MVRKVFhfOVAxQmNDWS15MENCSnFwbHVjVUxLNFI4RkY3a2lNWjY3M3g1SWtsNjYzZkhNU0YyTlYzanMyYzFYOVJ3S0tHSlVldXJUNDJjeU83UUZvb3Q2T2dYLV9nSUdEQU9MT2JfNjJJWWJCZUktSEJfQ0VpQ0ctMWJU?oc=5",
-  "source": "baove.congly.vn",
-  "published": "2026-12-17T14:36:01+07:00",
-  "summary": "",
-  "kind": "gnews",
-  "sectors": [
-   "Logistics"
-  ],
-  "tickers": [],
-  "sentiment": 0,
-  "rumor": false
- },
- {
   "title": "Hai hầm xuyên núi hóa giải điểm nghẽn đường sắt qua đèo Khe Nét, Quảng Trị",
   "link": "https://baoxaydung.vn/hai-ham-xuyen-nui-hoa-giai-diem-nghen-duong-sat-qua-deo-khe-net-quang-tri-192261217111236729.htm",
   "source": "Báo Giao thông",
@@ -104,6 +646,20 @@
   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQWUxtMVl2NEs3bC1reU9sSVdoS0J2NjRsSi1yeGFDUVVvcU54VmZ1V0FOel9CXzYwVnhIMGg2cXlzdVFjTDhoSEhacWNHN1VOUW5jVUt4aTg4d0tEOUhwRzJabG9JNU5qa0drb0VFUF9yazZzM185TVVnaW5yck9iZ0FleXhIZXFOOFhsM1FnaGM?oc=5",
   "source": "Vietnam.vn",
   "published": "2026-12-17T14:14:44+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Logistics"
+  ],
+  "tickers": [],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
+  "title": "Phó Thủ tướng: Lạng Sơn cần đột phá phát triển logistics vùng biên",
+  "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQakd2S2RINTkxTkc2eXNRb2diYTdYTkNZdE11YUwyM3FfTUxzSDVlQkJCdC1McnpLazhDWVZoRmluYXJZSW84c2wxb3Z0NENkZFJ6WEpYbU95UUFQdHNBcXNCZl9kelEtWmZna0tnODZBMG9uOG1RZWd5cGF3RFhkZXk4emI5QWlaUzg0NmVZRHV0Zw?oc=5",
+  "source": "Vietnam.vn",
+  "published": "2026-12-17T14:10:25+07:00",
   "summary": "",
   "kind": "gnews",
   "sectors": [
@@ -184,22 +740,6 @@
   "rumor": false
  },
  {
-  "title": "VTV trực tiếp bóng chuyền nữ Việt Nam hôm nay 17/12 - Link xem trực tiếp Cảng Hải Phòng đấu Vĩnh Long",
-  "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPXzJnZVdRT05hakV4S3FjRHQxWnNvTlFMWmwtY0Foc1JzSnhwWkNCX2RlQjlURk1KM015NVRPUzVGLWlxY2JfSVBYVEo0TlE1YWhkZUFBRVRnNjFCTzdLN1ZiVzFZdTJ3SXMwcGRDajFweG1jc1d4d3RSZnY4WFhQTjg3UGtZQ1dIT2xTajBwYzFwQ0pCSi16UXMzaXFscm80QjhSX0JHcXhtaTRkeHUzZzlkeW9RQVdZU05YU0V1X1FxMV9ZX1ZidDlQd0VlRVpIOGRXWC02bVBRQ25PMnNF?oc=5",
-  "source": "Techz.vn",
-  "published": "2026-12-17T13:32:46+07:00",
-  "summary": "",
-  "kind": "gnews",
-  "sectors": [
-   "Cảng biển"
-  ],
-  "tickers": [
-   "PHP"
-  ],
-  "sentiment": 0,
-  "rumor": false
- },
- {
   "title": "Xúc tiến đầu tư, mở rộng không gian phát triển mới, thúc đẩy logistics vùng biên",
   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQYl91MkU1Wl9JMkI4aXp3ZThqWVVjWm5CTWFwVHlnRlJsMV9CaEt5Zlg0N0Q4UVAtMy04eC1HUkpKVktBOUl2LVlEZGRMWlpVN3BNX3M0MUZLTFVSQnhhR2I2MXRSRDhxc1gzLTZETTFQWk1RWU5EeU0tY1lBaHFuMGZKTjdTMWs4bTU0dENDZnpQRFFMYS02RzNfaTNTNkN4TjViaWNnYThlYmRuQjZDTTQweHY?oc=5",
   "source": "Báo Nhân Dân điện tử",
@@ -222,6 +762,20 @@
   "kind": "press",
   "sectors": [
    "Đường bộ & sắt"
+  ],
+  "tickers": [],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
+  "title": "9 dự án gần 24.300 tỷ đồng đổ vào Lạng Sơn, hé lộ cuộc đua logistics vùng biên",
+  "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQaTd3NWU1alp1MjB4aG9ZSzRlR2RFOFZlQmtaUVhmRnNHMmFwb3RLRjRJd3JJb0g2dEpoM2lKMjZvMXRxM0J5MjJzdnpKRElmSUpYcURoaFdxWkhVT3c1RGI0b3l5RU55RXotS3Y0aXVkanI5NmhIMFRnMVBjMmRLbU1EczRLOUxBVmlWTDhIVUtnZHh0aVlWOXFJQVZNUU9PenE4ZGx6eHdwQW9hSi1oMW5uaw?oc=5",
+  "source": "Người Quan Sát",
+  "published": "2026-12-17T13:15:01+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Logistics"
   ],
   "tickers": [],
   "sentiment": 0,
@@ -410,6 +964,20 @@
   "rumor": false
  },
  {
+  "title": "Ngăn buôn lậu, hàng cấm qua đường hàng không dịp Tết",
+  "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQeXBaM0M0VEVINE9UY09kSHppbm95NWJlTHo0V0IzVjJjSmZFNmxrT2JJdFFHdTI4SU5WWTlJTVJ3X1F3NTA0eDdKLUtzYklFZVc4WDhBa1dqMnQ1clFPbkdFU3QtQmJPME5lRmk0OFBYREh0ZzYtdjB6cElNTHhDOEQxSHdhVFVsUDhnUXVzaw?oc=5",
+  "source": "Báo Kinh tế đô thị",
+  "published": "2026-12-17T11:46:25+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Hàng không"
+  ],
+  "tickers": [],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
   "title": "Vị thế mới của Vân Đồn mở ra cơ hội gì cho sân bay quốc tế",
   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNa0FOT2Q1emJkNjVFcVpTbjJJSUJDVGdEOVA5M3JXQllNSHM5VzlyOXptV01nWFp3N2xvaHFCcGNrSHQtWXQ3bEc1U3NubEFaVWhrZkMxWWpUOHd4alhhOVIyVVJocXlsOXM5YlBnaEs1Z3dJd3hsRE0tcjRfUkR0bGowb0VNR01LcmFBbDJsR2lxdEwtTlFSMEMyczAwVnNL?oc=5",
   "source": "Tạp chí Hàng không",
@@ -519,6 +1087,20 @@
   "kind": "gnews",
   "sectors": [
    "Logistics"
+  ],
+  "tickers": [],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
+  "title": "Việt Nam sắp có sân bay gần 10.000 tỷ đồng tại tỉnh miền núi Tây Bắc: Quy hoạch trên diện tích 171,7ha, hướng tới đón 1,5 triệu khách mỗi năm",
+  "link": "https://news.google.com/rss/articles/CBMihwJBVV95cUxOencxU1hZQVh4eUpUYlU1NGJQLXJCbWE5dERJN3doTmNUaGotSkwwQ3RaTG1MV2szM1JLWUNjTG5RUHRUNTI0aDJNdzBmaktpcTNIWWJ4NmR0bENQOVlDTGw2Nkw2T043bDBEbHJCVGlWT09PLVpWcW4xVXF3T3MyYjV2WDdEYTNRWDFUVFVfVFdaaGRnOTMwTEhEQWRaOWh0Tk1HLVBCRWZIaFZFZTZqUXQ2NU9OZjBFRnR5MWRiTTZlVjJzYXVfSFJtVGk5NUZ3R0xHcEZYTnE0ZXZKSklUWXUyenRwbXY2bDBndXNzRUMzSWhLb2xwWElTeHpZV2FjR1QyMThjQQ?oc=5",
+  "source": "CafeF",
+  "published": "2026-12-17T10:31:00+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Hàng không"
   ],
   "tickers": [],
   "sentiment": 0,
@@ -891,20 +1473,6 @@
   "rumor": false
  },
  {
-  "title": "Logistics kết nối khu công nghiệp, mở lối cho nhà cung ứng Việt vào chuỗi sản xuất",
-  "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPdDlHR0NZUWF0cFB4R25TNGxXWktQRXFIcno3OHEwUTNNZHgwMTdFTjlDR2RBd3hUSTk4c245OUl3UGxSMTQ3OFdrN210NUxUOV94YmtkR3VBZzBoSHhsQ09PemJPel9wSUNWMmhuaVY1U2lHRnRyejRuYzFndWI0c0hqYjNuUGd0X3R6SGw4dnRYRkVGWFZCZnREdDNLMDJYUUFqVnhLbWd0NExpbENVUlVrM2d2Z1F1M21XT25R?oc=5",
-  "source": "Fili.vn",
-  "published": "2026-12-17T04:44:48+07:00",
-  "summary": "",
-  "kind": "gnews",
-  "sectors": [
-   "Logistics"
-  ],
-  "tickers": [],
-  "sentiment": 0,
-  "rumor": false
- },
- {
   "title": "‘Ông lớn’ cảng biển Trung Quốc tìm cơ hội hợp tác, đầu tư tại Gia Lai",
   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNOTNWUW41Y3ItOURxdkVhcGpLWE91T0tITTFwUzloQVd1VmFJallpaFh3clhRWlNzSXFQNUFUVjFKUENOZ3R6anllMFBTVzlOSlRTNzhYckxCcUl6LWNiN2RMWkdIWUpadnJRN3VMdm8xRzZDb2tiS3I1NHZzRGpZYWxsUDRYa3lpS2Q2N0RQVmNIRlU?oc=5",
   "source": "Vietnam.vn",
@@ -1019,13 +1587,12 @@
  },
  {
   "title": "Chính thức khai thác hơn 36km luồng hàng hải công cộng Cẩm Phả",
-  "link": "https://baoxaydung.vn/chinh-thuc-khai-thac-hon-36km-luong-hang-hai-cong-cong-cam-pha-192261216151600975.htm",
-  "source": "Báo Giao thông",
+  "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPSEdaaXJ6VnJJZy1zQ0VUQmpyUVlVZTdxQ1VTV0gwcmJERFVlVDVLcmxFMmxwcFlZYzNOX0I4Q1lDNlE2T3RKQzN0Ui11dmZhbm8tRVZXV1Z6clg0dDRIclFVZkhoTnJLNDhYdGNuODI2ckZOamhqMlV5X04ySkZTWGFTOTU4RDhiVlFkU1NvVTF4OThnYmFWMDRESFdVYnBiNS1UZnZaa2Nka1E?oc=5",
+  "source": "Báo Xây dựng",
   "published": "2026-12-16T20:57:00+07:00",
-  "summary": "Tuyến luồng hàng hải công cộng Cẩm Phả phục vụ dùng chung cho khu bến Cẩm Phả (cảng biển Quảng Ninh) đã hoàn thiện và chính thức đưa vào khai thác. Tuyến luồng dài hơn 36km, rộng 200m, với độ sâu thiết kế và khai thác khác nhau theo từng phân đoạn.",
-  "kind": "press",
+  "summary": "",
+  "kind": "gnews",
   "sectors": [
-   "Cảng biển",
    "Vận tải biển"
   ],
   "tickers": [],
@@ -1131,20 +1698,6 @@
   "rumor": false
  },
  {
-  "title": "18.021 sản phẩm hàng giả, hàng không rõ nguồn gốc bị gỡ bỏ trên nền tảng thương mại điện tử trong năm 2026",
-  "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPQkIyU2ZkODdJdDg5WTZSR0VWbVZyQUQ3anJGNVA2YlVBOThmbms4SVZha3pMbUo4d0F1ZC1rUE93czZLUS16VFgxTEF0emVUejdfU3hwM19LZVZQSjM4em53dG8xUkV2cHQwejQzcnB4bkZhd1p1QjlSV24xX3dYc3R4cHcyRVF2OU0yeVA0QnZndWRyQUNDandZTVRNODJHX0ZqYlUtZk5MZmgtajBwNVFWYTF0Rmg3Q25aY28yUGpZWVBqYV94QVozVTlvaUc0Y3lVam9fYk1uNEl4ZnFyaDcxTGpMNUU?oc=5",
-  "source": "Thuonghieucongluan.com.vn",
-  "published": "2026-12-16T19:00:00+07:00",
-  "summary": "",
-  "kind": "gnews",
-  "sectors": [
-   "Hàng không"
-  ],
-  "tickers": [],
-  "sentiment": 0,
-  "rumor": false
- },
- {
   "title": "Khám phá Boeing 777X, “siêu phẩm” hàng không trị giá hàng tỷ USD mà Sun PhuQuoc Airways vừa đặt mua",
   "link": "https://thanhnien.vn/kham-pha-boeing-777x-sieu-pham-hang-khong-tri-gia-hang-ty-usd-ma-sun-phuquoc-airways-vua-dat-mua-185261216183037969.htm",
   "source": "Thanh Niên",
@@ -1156,6 +1709,20 @@
   ],
   "tickers": [],
   "sentiment": 1,
+  "rumor": false
+ },
+ {
+  "title": "18.021 sản phẩm hàng giả, hàng không rõ nguồn gốc bị gỡ bỏ trên nền tảng thương mại điện tử trong năm 2026",
+  "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPQkIyU2ZkODdJdDg5WTZSR0VWbVZyQUQ3anJGNVA2YlVBOThmbms4SVZha3pMbUo4d0F1ZC1rUE93czZLUS16VFgxTEF0emVUejdfU3hwM19LZVZQSjM4em53dG8xUkV2cHQwejQzcnB4bkZhd1p1QjlSV24xX3dYc3R4cHcyRVF2OU0yeVA0QnZndWRyQUNDandZTVRNODJHX0ZqYlUtZk5MZmgtajBwNVFWYTF0Rmg3Q25aY28yUGpZWVBqYV94QVozVTlvaUc0Y3lVam9fYk1uNEl4ZnFyaDcxTGpMNUU?oc=5",
+  "source": "Thuonghieucongluan.com.vn",
+  "published": "2026-12-16T19:00:00+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Hàng không"
+  ],
+  "tickers": [],
+  "sentiment": 0,
   "rumor": false
  },
  {
@@ -1294,20 +1861,6 @@
   "kind": "press",
   "sectors": [
    "Đường bộ & sắt"
-  ],
-  "tickers": [],
-  "sentiment": 0,
-  "rumor": false
- },
- {
-  "title": "TP. Hồ Chí Minh đặt mục tiêu ngành Logistics đóng góp 8 - 10% GRDP vào năm 2035",
-  "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQUTZVdkJ0XzQ5dl9mOTRJVXkzMzU5SG1yMnJTRlZ1MFpfbHZuTHBNRFdCZ3NGTDRWVVFwc0w4RWNReUU2dmpuTHZ0anQwTVdYSlJXbVFFbXAyTktZU1BQZ3o3M2RHVHppX1c5dTFwYmlpV3dMdHVoTURvMWFsa0tneXA4WUpqaGdfRTVySmlrQkw2Tk5zcWRiT2JkWVNBZ1BfMWVXeTFvNndQT2FxSU03RkM5RHo?oc=5",
-  "source": "VOH",
-  "published": "2026-12-16T17:03:11+07:00",
-  "summary": "",
-  "kind": "gnews",
-  "sectors": [
-   "Logistics"
   ],
   "tickers": [],
   "sentiment": 0,
@@ -1501,6 +2054,20 @@
   "rumor": false
  },
  {
+  "title": "TP. Hồ Chí Minh đặt mục tiêu ngành Logistics đóng góp 8 - 10% GRDP vào năm 2035",
+  "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOSDVMdnFrWTZrWnVieEd5UlZMaFpvSXhFcUYwMkc1b1F5QkVReVE0bjVySFZmNFcyRUI4WUh1X1J5b0VhRXdFRy15UU5EUVVOdnZJOVR4RUhqeFVnSEhwOW5pbkFxY3hfZlBtcnluRWU1NVNObkhFRFN3RjV3S3ByMFNQdjNOOUhrMEFuUFhBS2dpZ0FyNHJwMTJQZzRyM2ZkZi1vb2NKWTB1V0c2bWJuYkxidw?oc=5",
+  "source": "HTV",
+  "published": "2026-12-16T15:44:00+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Logistics"
+  ],
+  "tickers": [],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
   "title": "Gia Lai: Hoàn thành mẻ cấp phối đá dăm đầu tiên trên toàn dự án Cao tốc Quy Nhơn - Pleiku",
   "link": "https://baoxaydung.vn/gia-lai-hoan-thanh-me-cap-phoi-da-dam-dau-tien-tren-toan-du-an-cao-toc-quy-nhon-pleiku-192261216142403353.htm",
   "source": "Báo Giao thông",
@@ -1676,6 +2243,20 @@
   "rumor": false
  },
  {
+  "title": "Logistics kết nối khu công nghiệp, mở lối cho nhà cung ứng Việt vào chuỗi sản xuất",
+  "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPdDlHR0NZUWF0cFB4R25TNGxXWktQRXFIcno3OHEwUTNNZHgwMTdFTjlDR2RBd3hUSTk4c245OUl3UGxSMTQ3OFdrN210NUxUOV94YmtkR3VBZzBoSHhsQ09PemJPel9wSUNWMmhuaVY1U2lHRnRyejRuYzFndWI0c0hqYjNuUGd0X3R6SGw4dnRYRkVGWFZCZnREdDNLMDJYUUFqVnhLbWd0NExpbENVUlVrM2d2Z1F1M21XT25R?oc=5",
+  "source": "Fili.vn",
+  "published": "2026-12-16T13:51:32+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Logistics"
+  ],
+  "tickers": [],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
   "title": "Doanh nghiệp Việt sở hữu 69 con tàu với tổng sức chở hơn 2,1 triệu tấn: Vừa nhận thêm \"tân binh\" đóng tại Nhật Bản",
   "link": "https://cafef.vn/doanh-nghiep-viet-so-huu-69-con-tau-voi-tong-suc-cho-hon-21-trieu-tan-vua-nhan-them-tan-binh-dong-tai-nhat-ban-188261216134047597.chn",
   "source": "CafeF – Doanh nghiệp",
@@ -1700,20 +2281,6 @@
   "kind": "gnews",
   "sectors": [
    "Logistics"
-  ],
-  "tickers": [],
-  "sentiment": 0,
-  "rumor": false
- },
- {
-  "title": "Xe tải chở hàng phục vụ kinh doanh gia đình có phải là xe vận tải nội bộ?",
-  "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQLW1FQTdGX3FYamFzTEdINmJlOS1teEhSWGFBd3Zpczk3aEl0YUllaEJSNWdGSnljSFdDYmhiempVNEtzOGVPNG1lU08tQUZIUjNlcTFlMTNqSFFjb1BqV2hWT21jcjNaUXY3SnVPdW9teWEtMU9meG04Rk1MTXZiM3pBRkNpY1JYZFZ4S3lpNHlST0pGb2plNV9FQ1d0MGJ0TnF6QjdfdGU0bC1JcDNwU0FrNUlBR1XSAbwBQVVfeXFMUFh3RHpRRzVLNThmWmM0QlhrbDRSRll5WUk1NzF5LTZzaFdNTHQtQlFZNlJNSVd1ajdITnFERG90ZU5WNUw0ZnljWnc3eW9LZTVZWmttZEhtbTF5WHl3aHBRby1sVTlneExlQWFDT2tSSzYwaWhQRnp3U1dKVVFwU3gzcDFzNzVzVjBDYnVuUWtJemkxcGdsZEZLZHJzZVkzbnF6Y092TVdKWTdodWlTSWVCSlZOMl9scVZPeXE?oc=5",
-  "source": "Báo Đời sống và Pháp luật",
-  "published": "2026-12-16T13:30:00+07:00",
-  "summary": "",
-  "kind": "gnews",
-  "sectors": [
-   "Đường bộ & sắt"
   ],
   "tickers": [],
   "sentiment": 0,
@@ -2009,6 +2576,20 @@
   "rumor": false
  },
  {
+  "title": "Trung Quốc mở tuyến tàu hàng trực tiếp từ Hải Nam đến Mátxcơva",
+  "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPWHI1T1BtakVZWEZzNExaYnNSNU9neVFwZzA1ZkMyM2M0V2xRQUFtQjNGYjNTejVzVGlrMS1fbG15NTQ1QklIYXdnRDVhWlRaRXdsNEE5UjVkczVaNlJxbGpXUkF3TnVndWZadi1GWTlyaU5vWVBkbXlGQmxzbGlOdjExZjIyczRSUGlVRExtTllwcGYxOWxxVHdSNi1GdTRiUlhWeQ?oc=5",
+  "source": "Laodong.vn",
+  "published": "2026-12-16T10:11:25+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Vận tải biển"
+  ],
+  "tickers": [],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
   "title": "Diễn biến mới về sân bay Phú Bài, dự kiến mở rộng nhiều hạng mục",
   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNRGJkclhuVVBIOGVpVWRsVnA3SFc3LXlUZ29RQWNreHhRQ2Q4MExJOV9ZODBCeUZpbnFsOHExdXpiMlp5bDh5Z05COHptLURVbXFwMjZ5X0hRbUdEeHNETm05MDBlcWJld016NXNGb19ZeTFBNjBydHBxbkxqVnVwRTNhZmh3SV9jakUzRWI3WmYxUmVMR1FHNmp0REdmS1RMNGw3eg?oc=5",
   "source": "Báo Dân Việt",
@@ -2020,6 +2601,34 @@
   ],
   "tickers": [],
   "sentiment": 1,
+  "rumor": false
+ },
+ {
+  "title": "Xe tải chở hàng phục vụ kinh doanh gia đình có phải là xe vận tải nội bộ?",
+  "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNak9XRnJkY1lSVlA4bDVCMXZHWElKZGUxUndGSFB6OWNOazhCcVZqRGEwbGpkSHA2UzcxUGpCRGRTSV95SWxpUjI0ZUh0TDk3dmtnUGpONGdrQThyTnJkWU5QMW5Fdzl3NnFOVDZTU1VMS3pZU0s5V19hSGFYSWlDSm5zSWdRYmFsNnNXVTk1a0pQVEQtR1FYMHRHeEhmR2ZmcWY0U0w0cDhiNUVJa2JnY0cxOGFwZy14b1E?oc=5",
+  "source": "baochinhphu.vn",
+  "published": "2026-12-16T10:04:00+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Đường bộ & sắt"
+  ],
+  "tickers": [],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
+  "title": "Láng giềng Việt Nam được tặng \"miễn phí\" tàu sân bay 13.850 tấn, trị giá hơn 1.500 tỷ đồng, kỳ vọng sử dụng thêm 20 năm",
+  "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNQzRGZWRZcWRNQ1ZOSXo0UlhqMjZINXFjXy1PUDFwZW5nTW1vbG5YUDhUbzZpMFFabjFieWNPeE1jN0pZZ0hTbjV5RTlodWkwYTM2QjgxUmpJWHBLNW1RSjlQMk9veGVrV245MlVRdHZRNUJZaUF2UHg2YVZPMHNCbWZLWGdRTlNSMG5tbXlLNVNnMjdxMFQ0ZlVRclcxd2xjOERjcF9lb1ZOU2J3US1SV21aWlBYNGtUbzEyWUtCTTRoeHpsRURCd3BxZDlxTEoxanJDN00teHphWjZRZWE5MUFoaS02Smtr?oc=5",
+  "source": "CafeF",
+  "published": "2026-12-16T09:53:00+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Hàng không"
+  ],
+  "tickers": [],
+  "sentiment": 0,
   "rumor": false
  },
  {
@@ -2528,20 +3137,6 @@
   "rumor": false
  },
  {
-  "title": "Nhu cầu vốn đầu tư hệ thống cảng biển đến năm 2030 tại Thanh Hóa cần gần 14 ngàn tỷ đồng",
-  "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOYkZLQ3NPSkUwN3hMRUt4QXNnam9taVZhaWRUQi1Samg3TE9DN1JmS1o2UzR1WEtZZlk3MllpZ1RnV0toY2hXZ0dNcWk2dkt4LTAzdE80a3lmcC1lZzFRU2dMdnVzN21lZThyekxaR0lVYXAwenhoZU5hbnlOUGRpZ3dKMDdpLVAwamNodzk5bFlsdGFaWUNtaUo4RWFRamR2VDNSc0JQYWo1N29aZU15SGNRdE9DVnQta2h1VFhOX3MtdkJSamR3RktwR2hTdw?oc=5",
-  "source": "Vietstock",
-  "published": "2026-12-15T21:14:00+07:00",
-  "summary": "",
-  "kind": "gnews",
-  "sectors": [
-   "Cảng biển"
-  ],
-  "tickers": [],
-  "sentiment": 0,
-  "rumor": false
- },
- {
   "title": "The General Department of Logistics and Technical Services maintains ideological steadfastness and strengthens discipline.",
   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQc3ZvLWZJSVNhcklJTy1PRWpfX1pYUEQ2UW91M1IzakRxeTd5TDV0ZnZJcnA2QnV4bndGUXcyVGdXTkREZjdUN3RHVzhEaGdDdFJTTFRrbkkweDgtaHhGNGZ3UjFvYmhORlNwX2ZpNFY3YnhZYUhyTzl4c09Zb2thQ3VYRUpPNy1Zalp3dDNieG5RMGtucFdfRjBGa2ZDdw?oc=5",
   "source": "Vietnam.vn",
@@ -2592,6 +3187,20 @@
   "kind": "gnews",
   "sectors": [
    "Logistics"
+  ],
+  "tickers": [],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
+  "title": "Nhu cầu vốn đầu tư hệ thống cảng biển đến năm 2030 tại Thanh Hóa cần gần 14 ngàn tỷ đồng",
+  "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNMnFJWnowLTJmTlhVQndVSzhUNGl6RldlMXNKZTNURUIwSTdmdHpFbVVCa3ZQNE5hd0Z4ZkZBQWt1LTVLUXNHcVJPREUtWEljdjdZOEVpVzFnX3ZNLU9MV1VqNWZOZ2dtWkxyM2dNbF94S2RKcW8tRGlKNzIzVGxVTW1oT291MFc5WjgyX3dVNElmQXFDQ29FOW02d2hjR1NKOElvdVFYa1NTNzRYX2ZEM0Rjb3FxR3hiUWZFb0llWWFvT1Q4U0Zn?oc=5",
+  "source": "Fili.vn",
+  "published": "2026-12-15T20:12:00+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Cảng biển"
   ],
   "tickers": [],
   "sentiment": 0,
@@ -3442,16 +4051,16 @@
   "rumor": false
  },
  {
-  "title": "VSC chính thức trở thành cổ đông lớn của Eximbank",
-  "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxONmowbkRFQnNGakt2LVZjMlpxczNwWWhDS3F1aFVCaTR3QTBxemt5Z1RGR0RUMkZ3VE1hcDNUVFItbHNCc2c5MGZFMXFrMjRyMVZSYWZQTnVQQVMybkd1OHZvMjlKMHphMnNQWlZrdE81MkZQZFFtUUxiR0lzUV9zTlR0aTBIcmc4?oc=5",
-  "source": "tin.skydoor.net",
+  "title": "Agribank triển khai dịch vụ nộp phí hạ tầng cảng biển trên Agribank Plus",
+  "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPT3pqcXdaYzFpeEZuaWtvbEVuZGw5M3VmdHBaZ1JHa1pjMHFiNGsxZWxDOFF6OTRNU29XaW53bzNBdnk2RkVlR2NiZi1MaXF2SWlsM2ZITHRmQ096YUNoNUF1aXE5cGppZUFTSkh0Vk9MTDZJN1RTOGdQN2E0NjVZbXlXMURfVWxRWlU2Z1NYamctblRUSlphRUFhNE1FTnEyZDVrMWxlTTVjMUUzejMwd2JYWUdSRUdiek9SVHY0ZWhQZ3Fybk1FOFZZTUprdDB6bENaT255bDdabWFPblZaU3EzSnVjQmY5S1RHX2F3?oc=5",
+  "source": "Agribank",
   "published": "2026-12-15T15:00:00+07:00",
   "summary": "",
   "kind": "gnews",
-  "sectors": [],
-  "tickers": [
-   "VSC"
+  "sectors": [
+   "Cảng biển"
   ],
+  "tickers": [],
   "sentiment": 0,
   "rumor": false
  },
@@ -3481,20 +4090,6 @@
   ],
   "tickers": [],
   "sentiment": 1,
-  "rumor": false
- },
- {
-  "title": "Lạng Sơn sẵn sàng cho Diễn đàn Logistics vùng lần VIII",
-  "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNT29USGQ5clBIQ3YtN2JodmV1d2JET0JTU0JXXzlDUERUc25MOXlSa0RSWEFNa1NldkVicUF4d19BZldGaW9jRUtFUmFCYkZtQnZTWm9xOUwxLWdBV3BXOWZVcEtyWldsNTdXY2Q0bVUySW9mWDBHVks1dmhYdlEwMWxiUTY2dFNZX3lqNkl0UE0tTjJLcjE4YUtEUWU?oc=5",
-  "source": "dangcongsan.vn",
-  "published": "2026-12-15T14:40:45+07:00",
-  "summary": "",
-  "kind": "gnews",
-  "sectors": [
-   "Logistics"
-  ],
-  "tickers": [],
-  "sentiment": 0,
   "rumor": false
  },
  {
@@ -3954,9 +4549,9 @@
  },
  {
   "title": "Liên danh Vingroup làm dự án gần 8 tỷ USD tại Cái Mép Hạ, cuộc đua cảng nước sâu phía Nam thêm nóng",
-  "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNSTlXSzV5a2M3NnZTeW1fME1pR1lQLTVsOHkyUTJXNzRCN1pUWURiY2lrTXhRcXVvbUJZUnhYOUMtNlNUeC1uMTlYYUl5ZHJmaVpCVmo4anJMdFdKS281VlBQd3c0VEZ0bklHX2tncFJKdzlGMXllYTk0VnQ3aGtuUEs3X011b3dKeEtxS0FycXlHQVFjeXprQ19QX3pRYl80RU0tYV9MNDlNUmw3WFdiT01XNWowRzduc2JPQkpzT3FuZHdYWVlSMENjZ2ZMc3c?oc=5",
-  "source": "Người Quan Sát",
-  "published": "2026-12-15T10:39:01+07:00",
+  "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1zV1dnV19FZE9lQlpRMHRReHhhdlV2UmhFQThqbUR6cjc4WDFZaTVDcU1EczYtZWZndFJtUk1kVDR2OUU0OUJ0RmY1S0dNbk5wX0tXWW5aRF9aeEFtazJxWHV6NEtYeEh3a3czMmlxUQ?oc=5",
+  "source": "TradingView",
+  "published": "2026-12-15T10:39:00+07:00",
   "summary": "",
   "kind": "gnews",
   "sectors": [
@@ -4060,7 +4655,7 @@
  },
  {
   "title": "Hoàn thiện hạ tầng logistics trên Hành lang kinh tế Đông - Tây",
-  "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNZER3YUluemFKWHZ2WVlMN2hrcHhaX3hBQzdFek1zTlByNnZwYVpzNmdBS3NtT2t2Qkg1NkhuMmYyWG53eHRlWmJDMmpqU2hkenlSanBZV0F6UmZOOU90QU14REFhMTViejFTaEZ1TExoakNxQlBoeHlWUFdsMDlBWjE1N3hfV0JHRFVrOW9aTTA1ZmdFTm0xUVpn?oc=5",
+  "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOSjYycDhoTWpIVWppT0U5RVVXMFdRRXFONVJnR1IxeG1yQnhCazlxU24xODNVTUMzb3pxREczMWVHckkxZXVRZDVZZi14aVhMRU5jN0h4M3RZRmduUHdkTGJlb1Y2UnU2OUZ6VF9vLVAzN2U0cnVYakIyRWFHRzY2VWlHZ0FFYnF4dmxGSFJfMzJYd1Z0QlY0OEln?oc=5",
   "source": "Thông tấn xã Việt Nam (TTXVN)",
   "published": "2026-12-15T09:42:00+07:00",
   "summary": "",
@@ -4263,6 +4858,23 @@
   ],
   "tickers": [
    "CQN"
+  ],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
+  "title": "Vietnam Airlines phát triển đội tàu bay với tổng giá trị hơn 12 tỷ USD",
+  "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQZ2ZlR0RCSVdCZF9TbU94dWVaQUxzZTBIUDRTV25YRHFIYjBiZm1pSVZsNEpVU3dHOVBFRUtLNVM4T3ZEb0lNUnlmT3JMTVVpSks3b0tDMFV3YnE0bndtVm5NaEVmbVN2Z2dUQl9oVVlYSU1NbkU3T0hncDR4SXZvdWhKeThPX3l5Ykt6WENFOV9YdHBsWVZNSl81VVZSeTNMbHMxTVQ5clZLTm8tN1E?oc=5",
+  "source": "Tạp chí Công Thương",
+  "published": "2026-12-14T23:14:00+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Hàng không",
+   "Vận tải biển"
+  ],
+  "tickers": [
+   "HVN"
   ],
   "sentiment": 0,
   "rumor": false
@@ -4534,6 +5146,20 @@
   "rumor": false
  },
  {
+  "title": "Lạng Sơn sẵn sàng cho Diễn đàn Logistics vùng lần VIII",
+  "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPN054aWFDZzBQM1VrZVVDVF9SZXVzVkdnd0JtdS1hZnlSb19YcUkwS0dOLWFwT05HaVViRTRFNkd4S3FtZkNxcFh2QkZYVWlsb0syd3gtRFdGRFNYRWJoYWJZVnY0NXhtanJmNmxPS21vckhqbDBMYmZRbks3ZHpNYUF3dlRsTl9lMGk0NHBGeks4UTIz?oc=5",
+  "source": "Báo Nhân Dân điện tử",
+  "published": "2026-12-14T15:15:46+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Logistics"
+  ],
+  "tickers": [],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
   "title": "Vietnam Airlines và Boeing mở chương mới trong hơn 30 năm hợp tác với chương trình đội bay hơn 12 tỷ USD",
   "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNQlRjQXAxSldJUi1nak5kU1JUZVFSRC1CaWdxY1k1RU1xNDVWd2dVakRqQjdfZW81OFZaZ3FoNXQxUzQxS1VpZ0hsT1FjRlVIdTZpSmlYUWYtclZQdHI2RHNnbWF6SjlhWUN4VjN1Qmlhem1QYjZIV1Z5TDZLQXpwbUZ0SHEyaW9JVHZMc05IdnptdGVfX2x4XzE1ejhnelUxTW9Wdmhnall6dzhnenpYZk9EWDdjeXhwT3Utb09ZcGFqMU1uRzJNQU9YMmg?oc=5",
   "source": "Báo Kinh tế đô thị",
@@ -4672,6 +5298,20 @@
   "rumor": false
  },
  {
+  "title": "Sau Masan, Tiki và Coolmate, \"cá mập\" Hàn Quốc muốn chi hơn 5.000 tỷ đồng thâu tóm tập đoàn logistics có 3 công ty tại Việt Nam",
+  "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxNQnR6RDVLbUZncGwyRWp1Qjdhd1JVbmdEUG5TeURFZlJEb19NNlpKeVl0QkpVZjg0SDRqZ3d4UURMc2dxeDBYc2lGQXpfSXFPZWE1NWlMeC04cy1hS1ZBVUVJanozQmh6WDNJQ3dtS3A3am9lakdFMkNUbWZWa0huN3ZNZ19ZRExjdWE2alpyMVA5YlgxdjVaaU1JYmtuTG1nMnNUSUxYM3RjQzJoOHV0dVoxb1FRWmhibUkzaXJCcDFIWk9SdXNGVGp1WTJzY0dDclY5T3JySXloUjNUcmN5dTJ3ZWlzUVpMYjVBRXdaTU1XRXFS?oc=5",
+  "source": "CafeF",
+  "published": "2026-12-14T13:45:00+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Logistics"
+  ],
+  "tickers": [],
+  "sentiment": 0,
+  "rumor": true
+ },
+ {
   "title": "FedEx bắt tay Vietnam Airlines phát triển hạ tầng logistics hàng không",
   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPN3M2TndsZXVuTVJsRW55Y3hKRjM1eXpnc05OdGx4NHB0bUdSVlFZcTdqQVBFSFp5SDBSdFVDaExnUjJNZUFkUHUtRVFQVEFSbUxwaEgwenBaTXQzTjZmSlN6d2stdjFnc2tUSkJ4TDNRVHNSbjBoaFZ5OGdaNVN2T1JWanJRU0dGeVJUbUJQcVRQdWt5bE1RQU9BRWUtYVMwQ0FPSGlfWDNUanJSckE?oc=5",
   "source": "VietnamFinance",
@@ -4689,20 +5329,6 @@
   "rumor": false
  },
  {
-  "title": "Sau Masan, Tiki và Coolmate, \"cá mập\" Hàn Quốc muốn chi hơn 5.000 tỷ đồng thâu tóm tập đoàn logistics có 3 công ty tại Việt Nam",
-  "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxNQnR6RDVLbUZncGwyRWp1Qjdhd1JVbmdEUG5TeURFZlJEb19NNlpKeVl0QkpVZjg0SDRqZ3d4UURMc2dxeDBYc2lGQXpfSXFPZWE1NWlMeC04cy1hS1ZBVUVJanozQmh6WDNJQ3dtS3A3am9lakdFMkNUbWZWa0huN3ZNZ19ZRExjdWE2alpyMVA5YlgxdjVaaU1JYmtuTG1nMnNUSUxYM3RjQzJoOHV0dVoxb1FRWmhibUkzaXJCcDFIWk9SdXNGVGp1WTJzY0dDclY5T3JySXloUjNUcmN5dTJ3ZWlzUVpMYjVBRXdaTU1XRXFS?oc=5",
-  "source": "CafeF",
-  "published": "2026-12-14T13:45:00+07:00",
-  "summary": "",
-  "kind": "gnews",
-  "sectors": [
-   "Logistics"
-  ],
-  "tickers": [],
-  "sentiment": 0,
-  "rumor": true
- },
- {
   "title": "Doanh nghiệp Việt ký thỏa thuận tỷ USD mua, thuê máy bay Mỹ",
   "link": "https://vnexpress.net/doanh-nghiep-viet-ky-thoa-thuan-ty-usd-mua-thue-may-bay-my-5155797.html",
   "source": "VnExpress",
@@ -4715,6 +5341,20 @@
   "tickers": [
    "HVN"
   ],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
+  "title": "Đưa đón người thân tại sân bay Nội Bài cần lưu ý những gì?",
+  "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQRjRzNng1ODRJX1ZoM1E4ZUlEVE9qeWRBYWNOUW5JX0FMTWhyeEZ6bFRDb2YzUlJ6T25KaU9FemNJX0Z6NHJZbXN2UnBYRDBZM3lITkdMalF0dXgwdW80emtSZy1HV25OYTRHYVQ3QXhUNDBZbDN5bWpIN0E1OGhrZXI0N21tX0FBX1hF?oc=5",
+  "source": "Báo Văn Hóa",
+  "published": "2026-12-14T12:42:58+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Hàng không"
+  ],
+  "tickers": [],
   "sentiment": 0,
   "rumor": false
  },
@@ -5220,6 +5860,22 @@
   "rumor": false
  },
  {
+  "title": "Cảng Đà Nẵng 10 năm liên tiếp được vinh danh doanh nghiệp bền vững",
+  "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOR1dwcFRvcHFQNkpuM3FlZEVBclVDOWJudHBCMFBaNlM2QnFnSXVKVU5ReG1uWllOcmtzU1FHTTZQOER1VUNVTWxwV21NQS1EUVo5bXVnQkl2ZXgwMlFfNWpEUWV1SS1CLUs5a0I4YlVGMzN1ZWtySEY2aHVRMy1Fb0xRSU9WSmplRk9KbjlrV0pENlk?oc=5",
+  "source": "Vietnam.vn",
+  "published": "2026-12-12T18:19:13+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Cảng biển"
+  ],
+  "tickers": [
+   "CDN"
+  ],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
   "title": "Đồng Nai tìm lời giải cho bài toán logistics tỷ USD",
   "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQSXhkX0ppWGRuMmtVYXVJdFlzZzJmNUFYZ0gtSUkxZzFKNklBNmo3TjNfcVUzLWtCVFh1M0ZRN0ZCelZBOEpPaXhVSUJVSlF4RENOelRTQ2FqbTZveWFXTl9FLVhPR1NoWk9Sa19FRnpaaEhhR3RVaXlibTJBUHo2YjhSUGZ1dEViUUJfMQ?oc=5",
   "source": "Nhadautu.vn",
@@ -5231,6 +5887,20 @@
   ],
   "tickers": [],
   "sentiment": 0,
+  "rumor": false
+ },
+ {
+  "title": "Kết nối doanh nghiệp, mở rộng hành trang nghề nghiệp cho sinh viên Quản lý vận tải và Logistics",
+  "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPWnlfNll6NU5GbmNXU1MwcFVHOEQ4c0wwT1B4UFVLdTd2anZVbXRFTFhhTXN4aDVuaV9UOTgtOXNPNUl0bm5yem41RFQ4UEMtaXBzVGdCRU1uLWxya1VuNmJpNjM1RENnUEg4MS01YXllcEtWU3QwQUJmNVZxc2hoTDlaYjZuemdSM20wODFEYm5FWEF1dWNrYWVSMF9UQnZ1d3M5RkExbURZQzBMVHVVWFE1WDAya3VX?oc=5",
+  "source": "Vietnam.vn",
+  "published": "2026-12-12T15:00:00+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Logistics"
+  ],
+  "tickers": [],
+  "sentiment": 1,
   "rumor": false
  },
  {
@@ -5250,31 +5920,15 @@
   "rumor": false
  },
  {
-  "title": "Kết nối doanh nghiệp, mở rộng hành trang nghề nghiệp cho sinh viên Quản lý vận tải và Logistics",
-  "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPWnlfNll6NU5GbmNXU1MwcFVHOEQ4c0wwT1B4UFVLdTd2anZVbXRFTFhhTXN4aDVuaV9UOTgtOXNPNUl0bm5yem41RFQ4UEMtaXBzVGdCRU1uLWxya1VuNmJpNjM1RENnUEg4MS01YXllcEtWU3QwQUJmNVZxc2hoTDlaYjZuemdSM20wODFEYm5FWEF1dWNrYWVSMF9UQnZ1d3M5RkExbURZQzBMVHVVWFE1WDAya3VX?oc=5",
-  "source": "Vietnam.vn",
+  "title": "VSC chính thức trở thành cổ đông lớn của Eximbank",
+  "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxONmowbkRFQnNGakt2LVZjMlpxczNwWWhDS3F1aFVCaTR3QTBxemt5Z1RGR0RUMkZ3VE1hcDNUVFItbHNCc2c5MGZFMXFrMjRyMVZSYWZQTnVQQVMybkd1OHZvMjlKMHphMnNQWlZrdE81MkZQZFFtUUxiR0lzUV9zTlR0aTBIcmc4?oc=5",
+  "source": "tin.skydoor.net",
   "published": "2026-12-12T15:00:00+07:00",
   "summary": "",
   "kind": "gnews",
-  "sectors": [
-   "Logistics"
-  ],
-  "tickers": [],
-  "sentiment": 1,
-  "rumor": false
- },
- {
-  "title": "TP.HCM duyệt 8 gói thầu, đẩy nhanh tiến độ đường nối cảng Cát Lái",
-  "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPT09HdkN1b0E3RGhXaDJMenZTM09rSG5mUUdRUVZxU2dLZnRBNVpERnRwdGtxcEoyWGZHX0RiN1VwRXRpVVplWjZab3Y3NzNzakEwMHlwMDZWU3FxUFJHWmdlMWZIZmh5eGZFWHdZUHNLRzJZRlZjdERVYVlnQzVnU1g4bm9VeXpSWVNYRlBIUnZJU2d6dmZjZm1YM0s5eWRJOXlxcHNrUHVRN2JkcmZNWm5MaW1id0dBeU5PZw?oc=5",
-  "source": "dangcongsan.vn",
-  "published": "2026-12-12T11:54:33+07:00",
-  "summary": "",
-  "kind": "gnews",
-  "sectors": [
-   "Cảng biển"
-  ],
+  "sectors": [],
   "tickers": [
-   "CLL"
+   "VSC"
   ],
   "sentiment": 0,
   "rumor": false
@@ -5290,6 +5944,22 @@
    "Logistics"
   ],
   "tickers": [],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
+  "title": "TP.HCM duyệt 8 gói thầu, đẩy nhanh tiến độ đường nối cảng Cát Lái",
+  "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOa3NBU3dFTGRwX2FYeE5vaFJvcDJlNmI2Vy1YMUc1WGE1X0JqMWlNR2VmTXRhWlVFZ1o5czJXQnE5LThjdGFtY0EtSllWZHVDbEUzdVZlcFFick5vM0tKZEFudWlyeGY1emdKZkJwUUROVFp1T3BPdVZTbE4yTEdPZVBHYi1WNFZFTVBkSnB6Vk4zNFVXejlZejVvX1c1WVVRanBNdGdRVWYyNm4t?oc=5",
+  "source": "Báo Xây dựng",
+  "published": "2026-12-12T11:06:00+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Cảng biển"
+  ],
+  "tickers": [
+   "CLL"
+  ],
   "sentiment": 0,
   "rumor": false
  },
@@ -5310,24 +5980,8 @@
   "rumor": false
  },
  {
-  "title": "Cảng Cát Lái (CLL) bị phạt và truy thu gần 1,1 tỷ đồng do khai sai thuế",
-  "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOdkw3cWJUNjZ4a2pxRzBzbW13WHRyLThEcTN4bWNGR21JejlLNVVvaml2WTk5RDhyZTJUT3ZuZzBDX3YxVk5Yb2NIbmQwenRZajNHUTU4bXJrRzZfcWtzeDlYWWN0aE44LVJSVVBtelpnNnBsMHlKVjBDdXVnaDB4WXQzSFY2STFIOEVYZWVuTWdLb0I5MDRz?oc=5",
-  "source": "Vietnam.vn",
-  "published": "2026-12-12T01:15:55+07:00",
-  "summary": "",
-  "kind": "gnews",
-  "sectors": [
-   "Cảng biển"
-  ],
-  "tickers": [
-   "CLL"
-  ],
-  "sentiment": -1,
-  "rumor": false
- },
- {
   "title": "Cổ phiếu BSR PVD PVT PVS Theo code xanh hồng. ...",
-  "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPRElzNmZ4NmM2b0ZoajBaZ0tLcktVYnBpbHBsVkN1QWVrTnZzZktqOXgteUpNRkhTM2ZNcHZSMFNMb0tSbHNJVGM5REh6cDltV05XMEdOTUkzWEFZX3VtOE1nMTBQVTVTWnkyMHZQQ2VkNjBxUU5JQzZlX3RKNWNWY09LNHZueHNQUlVnbi1CTmNXMjZzQndGOUZ5TU1aTEsyR2d6V294U1I?oc=5",
+  "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQdXVJcmdRclNYdms2b1RBME1mUXpBb0pNZlh6YlZJVHhYckNyZGdpZC1RX0RKU0ktcEZMN0lnZ0RuRzlOM0doQnpXdnBDcUpSZTh6Vkk5LXJaMFZtV2ZCc3F6UHBvNXl2bXE5TUUzWnV4VEtaMm5UNzNNaklRU2pkRmlKMVd5SGFrYzJ0NUptWlo?oc=5",
   "source": "24HMoney",
   "published": "2026-12-12T00:57:42+07:00",
   "summary": "",
@@ -5337,6 +5991,22 @@
    "PVT"
   ],
   "sentiment": 0,
+  "rumor": false
+ },
+ {
+  "title": "Cảng Cát Lái (CLL) bị phạt và truy thu gần 1,1 tỷ đồng do khai sai thuế",
+  "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQRm41Qnk2LWpqd25Sem5OQnVMVFFFNGFzVUZ3U19XVnNkZ3dNOWlLaFdVODYyeGJTcjVnNS1nbmRGV3ByaHIxeFFLSGh0MGdJRU5jbUNfTmdobUsySGItWUlmSzRPMTlzZWdKaUVmVlBzcElmWHVXSXZIeWZPMW1mX0dkc05hODdicElhUnVwNGtCTXlEVDdQTFZrZk8xdUtqOTBORENzT2ZMU1E?oc=5",
+  "source": "Báo Pháp Luật Việt Nam",
+  "published": "2026-12-11T22:11:03+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Cảng biển"
+  ],
+  "tickers": [
+   "CLL"
+  ],
+  "sentiment": -1,
   "rumor": false
  },
  {
@@ -5484,20 +6154,6 @@
   "rumor": false
  },
  {
-  "title": "Quyết định điều chỉnh Quy hoạch tỉnh Hà Tĩnh thời kỳ 2021-2030: Định vị trung tâm công nghiệp, năng lượng và logistics Bắc Trung Bộ",
-  "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxOWGJkT1laLUVUNlpuQm95WE9PMDJEakxhdVhfR3d1YkEzdUluQW9UMEY4aDlXaDZTeDZuOG5UYTJaaWFTaG1WR3hPLVJJd29RRmh2SmpvNVl1Ql9mV3lWdnF4eTdHRExBcVBOcVdKVWxOYVhGNnZxTHhLZkdkMHRsYnkyNHUtb2M0MnM5WU9pRmg1RW5XdlhvZWduZjQ2SFV1LXNFaUdoVFdHRUdKcWRJMHFvWjFWNG40SUdEUXV0X0xVU094VmtNQnRPc2tDOXM2UXlBQXZjR0VuQ2lJZUoyZ1FzLVpxaFZQakozUGZJcUZSWlZRd0E?oc=5",
-  "source": "Cổng thông tin điện tử tỉnh Hà Tĩnh",
-  "published": "2026-12-11T15:00:00+07:00",
-  "summary": "",
-  "kind": "gnews",
-  "sectors": [
-   "Logistics"
-  ],
-  "tickers": [],
-  "sentiment": 0,
-  "rumor": false
- },
- {
   "title": "Lễ khánh thành Dự án Xây dựng Nhà ga hàng hóa – Cảng hàng không quốc tế Cát Bi",
   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNanNDbHFzLXdvLUhLamJKN2c1bU5WZkpoYU40MHR0MkpXdDktS3M0YUlRbWgzRjdvX1k0WGlPc2pySU5vWV8xelBKOU9VZk5fZEt1VE12aGJ1cmNIU3NfajVuckRGcTd0OVZwaGhxaDdnVVJqU0h2OGlaRUhjY0w0N0lRU1BIbnozbU52N3Y4X1hrcVNEYlRubjhOZG1Vdl9Z?oc=5",
   "source": "Vietnam.vn",
@@ -5550,6 +6206,20 @@
   "tickers": [
    "VOS"
   ],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
+  "title": "Quyết định điều chỉnh Quy hoạch tỉnh Hà Tĩnh thời kỳ 2021-2030: Định vị trung tâm công nghiệp, năng lượng và logistics Bắc Trung Bộ",
+  "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxOWGJkT1laLUVUNlpuQm95WE9PMDJEakxhdVhfR3d1YkEzdUluQW9UMEY4aDlXaDZTeDZuOG5UYTJaaWFTaG1WR3hPLVJJd29RRmh2SmpvNVl1Ql9mV3lWdnF4eTdHRExBcVBOcVdKVWxOYVhGNnZxTHhLZkdkMHRsYnkyNHUtb2M0MnM5WU9pRmg1RW5XdlhvZWduZjQ2SFV1LXNFaUdoVFdHRUdKcWRJMHFvWjFWNG40SUdEUXV0X0xVU094VmtNQnRPc2tDOXM2UXlBQXZjR0VuQ2lJZUoyZ1FzLVpxaFZQakozUGZJcUZSWlZRd0E?oc=5",
+  "source": "Cổng thông tin điện tử tỉnh Hà Tĩnh",
+  "published": "2026-12-11T15:00:00+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Logistics"
+  ],
+  "tickers": [],
   "sentiment": 0,
   "rumor": false
  },
@@ -5742,7 +6412,7 @@
  {
   "title": "Khánh Hòa phát triển cảng biển xanh, hướng tới trung tâm kinh tế biển của cả nước",
   "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPYXpHek5MX2hPZzVPWk52VGtQNkJvUkVRM2p4TFRpSDlPMjlTd2JXdjQwQnhpUGExRHFJOUtPOGhQRkdHd294SjJ3a3RsdnFkd3RkTVpkTzhYa0JFQm1kUDA4WXdVdXhnU3BlclFEcmZzYlNHRVUyclE1dnREelZuSG9kdU9YVXd5X0JEUTNuZnpmbDdoREZaVnR3WVdvaWU1bS1ET0ZneVAtTURpZnZXYjVFLXJObVUySkRwME81ek9Ydw?oc=5",
-  "source": "Thanh Niên",
+  "source": "Báo Thanh Niên",
   "published": "2026-12-11T08:19:00+07:00",
   "summary": "",
   "kind": "gnews",
