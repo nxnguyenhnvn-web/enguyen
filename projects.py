@@ -79,3 +79,67 @@ def tenders(news: list[dict], filings: list[dict], projects: list[dict]) -> list
                     "project": proj["id"] if proj else None, "project_name": proj["name"] if proj else ""})
     out.sort(key=lambda r: r["published"], reverse=True)
     return out
+
+
+# ------------------------------------------------------------------ AI progress estimate (optional)
+AI_MODEL = "claude-opus-5-5"
+
+
+def _jpeg_b64(img, max_px: int = 1000) -> str:
+    import base64
+    from io import BytesIO
+    from PIL import Image
+    im = Image.fromarray(img)
+    im.thumbnail((max_px, max_px))
+    buf = BytesIO()
+    im.convert("RGB").save(buf, format="JPEG", quality=85)
+    return base64.standard_b64encode(buf.getvalue()).decode("utf-8")
+
+
+def ai_progress(p: dict, source: str, before: str, after: str, img_before, img_after, api_key: str) -> dict:
+    """Ask Claude for a rough % of physical works done, from a before / after pair of site images.
+    Returns {"percent", "confidence", "stage", "evidence"} or {"error": ...}."""
+    try:
+        import anthropic
+    except ImportError:
+        return {"error": "The anthropic package is not installed."}
+    timeline = "; ".join(f"{e['date']}: {e['event']}{' (target)' if e.get('planned') else ''}"
+                         for e in p.get("timeline", []))
+    prompt = (
+        f"You are monitoring construction progress of a Vietnamese port project from satellite images.\n"
+        f"Project: {p['name']} ({p.get('name_vi', '')}), {p.get('region', '')}.\n"
+        f"Status: {p.get('status')}. Owner: {p.get('owner')}. Investment: {p.get('capex')}. "
+        f"Scale: {p.get('capacity')}.\nSummary: {p.get('summary')}\nTimeline: {timeline}\n\n"
+        f"Image 1 is from {before}, image 2 from {after}; source: {source}. Both frames are about "
+        f"{2 * p.get('half_km', 3.0):.0f} km wide, centred on the approximate site, north up. The frame may "
+        "also show neighbouring existing ports - judge only this project's works.\n\n"
+        "Estimate what share of this project's physical works (land reclamation, breakwaters, quay walls, "
+        "yards, buildings, cranes) is visibly complete in image 2. If works have not started, say 0. "
+        "Be honest about uncertainty: 10 m images cannot show detail.\n"
+        'Reply with JSON only: {"percent": <integer 0-100>, "confidence": "low"|"medium"|"high", '
+        '"stage": "<short phrase>", "evidence": ["<what you see that supports it>", ...]}')
+    content = [{"type": "text", "text": f"Image 1 ({before}):"},
+               {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": _jpeg_b64(img_before)}},
+               {"type": "text", "text": f"Image 2 ({after}):"},
+               {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": _jpeg_b64(img_after)}},
+               {"type": "text", "text": prompt}]
+    try:
+        client = anthropic.Anthropic(api_key=api_key, timeout=180.0)
+        resp = client.beta.messages.create(
+            model=AI_MODEL, max_tokens=4000, output_config={"effort": "medium"},
+            betas=["server-side-fallback-2026-07-01"], fallbacks="default",
+            messages=[{"role": "user", "content": content}])
+    except anthropic.APIError as e:
+        return {"error": f"Claude API error: {type(e).__name__}"}
+    except Exception as e:
+        return {"error": f"Could not reach Claude ({type(e).__name__})."}
+    if resp.stop_reason == "refusal":
+        return {"error": "Claude declined this request."}
+    text = " ".join(b.text for b in resp.content if b.type == "text")
+    m = re.search(r"\{.*\}", text, re.S)
+    try:
+        out = json.loads(m.group(0)) if m else None
+        out["percent"] = max(0, min(100, int(out["percent"])))
+        return out
+    except Exception:
+        return {"error": "Could not read Claude's answer."}

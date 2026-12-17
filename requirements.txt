@@ -12,6 +12,8 @@ feedparser
 requests
 # Projects tab: Sentinel-2 satellite images of project sites (satellite.py)
 rasterio
+# Optional AI progress estimate (needs ANTHROPIC_API_KEY in Streamlit secrets)
+anthropic
 # Kronos forecasting (model code in kronos_src/, weights auto-downloaded from Hugging Face)
 torch
 huggingface_hub

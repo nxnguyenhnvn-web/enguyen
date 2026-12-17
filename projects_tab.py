@@ -52,6 +52,44 @@ def _image(href: str, lat: float, lon: float, half_km: float):
     return S.image(href, lat, lon, half_km)
 
 
+@st.cache_data(ttl=7 * 86400, show_spinner=False)
+def _wayback(lat: float, lon: float) -> tuple[list[dict], str]:
+    try:
+        import satellite as S
+        return S.wayback_captures(lat, lon), ""
+    except Exception as e:
+        return [], f"{type(e).__name__}: {e}"[:200]
+
+
+@st.cache_data(ttl=30 * 86400, max_entries=80, show_spinner=False)
+def _wayback_img(url: str, lat: float, lon: float, half_km: float):
+    import satellite as S
+    return S.wayback_image(url, lat, lon, half_km)
+
+
+@st.cache_data(ttl=6 * 3600, show_spinner=False)
+def _radar(lat: float, lon: float) -> tuple[list[dict], str]:
+    try:
+        import satellite as S
+        return S.radar_scenes(lat, lon), ""
+    except Exception as e:
+        return [], f"{type(e).__name__}: {e}"[:200]
+
+
+@st.cache_data(ttl=14 * 86400, max_entries=150, show_spinner=False)
+def _radar_img(href: str, lat: float, lon: float, half_km: float):
+    import satellite as S
+    return S.radar_image(href, lat, lon, half_km)
+
+
+@st.cache_data(ttl=3 * 86400, show_spinner=False)
+def _trend(lat: float, lon: float, half_km: float) -> tuple[list[dict], str]:
+    try:
+        import satellite as S
+        return S.land_trend(lat, lon, half_km), ""
+    except Exception as e:
+        return [], f"{type(e).__name__}: {e}"[:200]
+
 def _badge(status: str) -> str:
     label, colour, _ = P.STATUS[status]
     return f"<span class='pj-badge' style='background:{colour}'>{label}</span>"
@@ -117,42 +155,163 @@ def _gantt(projects: list[dict], now: datetime):
     return fig
 
 
-def _satellite(p: dict):
+SOURCES = {
+    "s2": "Latest · Sentinel-2 (10 m, every ~5 days)",
+    "wb": "Sharp · Esri archive (~0.3–0.5 m, older photos)",
+    "s1": "Radar · Sentinel-1 (sees through cloud)",
+}
+
+
+def _dfmt(d: str) -> str:
+    return datetime.fromisoformat(d).strftime("%d %b %Y")
+
+
+def _sync(src: str, dst: str):
+    st.session_state[dst] = st.session_state[src]
+
+
+def _satellite(p: dict, ids: list[str], names: dict) -> tuple | None:
+    """Options bar (project, source, before/after dates) and the two images. Returns
+    (source, before_date, after_date, before_img, after_img) for the AI estimate, or None."""
     lat, lon, km = p["lat"], p["lon"], p.get("half_km", 3.0)
-    with st.spinner("Finding clear Sentinel-2 images of the site…"):
-        scenes, err = _scenes(lat, lon, km)
-    if not scenes:
-        st.info("No cloud-free Sentinel-2 image of this site in the last 13 months could be loaded"
-                + (f" ({err})." if err else "."))
-        return
-    dates = [s["date"] for s in scenes]                        # newest first
-    c = st.columns(2)
-    latest = c[0].selectbox("Image date", dates, index=0, key=f"pj_d1_{p['id']}",
-                            format_func=lambda d: datetime.fromisoformat(d).strftime("%d %b %Y"))
-    older = [d for d in dates if d < latest]
-    if older:
-        target = (datetime.fromisoformat(latest) - timedelta(days=365)).strftime("%Y-%m-%d")
-        default = min(range(len(older)), key=lambda i: abs((datetime.fromisoformat(older[i])
-                                                             - datetime.fromisoformat(target)).days))
-        before = c[1].selectbox("Compare with", older, index=default, key=f"pj_d0_{p['id']}",
-                                format_func=lambda d: datetime.fromisoformat(d).strftime("%d %b %Y"))
+    c = st.columns([2, 2])
+    st.session_state.setdefault("pj_sel_sat", st.session_state["pj_sel"])
+    if st.session_state["pj_sel_sat"] != st.session_state["pj_sel"]:
+        st.session_state["pj_sel_sat"] = st.session_state["pj_sel"]
+    c[0].selectbox("Project", ids, key="pj_sel_sat", format_func=lambda i: names[i],
+                   on_change=_sync, args=("pj_sel_sat", "pj_sel"))
+    src = c[1].selectbox("Image source", list(SOURCES), format_func=SOURCES.get, key="pj_src")
+
+    with st.spinner("Finding images of the site…"):
+        if src == "s2":
+            items, err = _scenes(lat, lon, km)
+        elif src == "wb":
+            items, err = _wayback(lat, lon)
+        else:
+            items, err = _radar(lat, lon)
+    if not items:
+        st.info("No image of this site could be loaded from this source" + (f" ({err})." if err else "."))
+        return None
+    dates = sorted(i["date"] for i in items)                       # oldest → newest
+    by_date = {i["date"]: i for i in items}
+    if len(dates) == 1:
+        before = after = dates[0]
     else:
-        before = None
-    by_date = {s["date"]: s for s in scenes}
-    cols = st.columns(2 if before else 1)
-    for col, d in zip(cols, [latest] + ([before] if before else [])):
+        default_before = dates[0]
+        if src != "wb":                                            # ~1 year before the newest image
+            target = (datetime.fromisoformat(dates[-1]) - timedelta(days=365)).strftime("%Y-%m-%d")
+            default_before = min(dates, key=lambda d: abs((datetime.fromisoformat(d)
+                                                          - datetime.fromisoformat(target)).days))
+        before, after = st.select_slider(
+            "Compare dates — drag the two handles", options=dates, value=(default_before, dates[-1]),
+            format_func=_dfmt, key=f"pj_rng_{p['id']}_{src}")
+        if before == after and len(dates) > 1:
+            before = dates[max(0, dates.index(after) - 1)]
+
+    imgs = []
+    cols = st.columns(2)
+    for col, d, label in ((cols[0], before, "Before"), (cols[1], after, "After")):
+        it = by_date[d]
         try:
             with st.spinner("Loading image…"):
-                img = _image(by_date[d]["visual"], lat, lon, km)
-            col.image(img, use_container_width=True,
-                      caption=f"{datetime.fromisoformat(d):%d %b %Y} · {2 * km:.0f} × {2 * km:.0f} km · "
-                              f"cloud over site {by_date[d]['site_cloud']:.0%}")
+                if src == "s2":
+                    img = _image(it["visual"], lat, lon, km)
+                    note = f"cloud over site {it['site_cloud']:.0%}"
+                elif src == "wb":
+                    img = _wayback_img(it["url"], lat, lon, km)
+                    note = f"{it.get('by') or ''} photo, {it.get('res') or '?'} m"
+                else:
+                    img = _radar_img(it["vv"], lat, lon, km)
+                    note = "radar backscatter (bright = structures / land)"
+            col.image(img, use_container_width=True, caption=f"{label}: {_dfmt(d)} · {note}")
+            imgs.append(img)
         except Exception as e:
             col.warning(f"Image could not be loaded ({type(e).__name__}).")
-    st.caption(f"Sentinel-2 L2A true colour, 10 m pixels; a new pass every ~5 days, cloudy passes skipped. "
-               f"{len(scenes)} clear images in the last 13 months. Contains modified Copernicus Sentinel data "
-               f"{datetime.fromisoformat(latest).year}. Site location is approximate.")
+    st.caption({
+        "s2": f"Sentinel-2 true colour, 10 m pixels; cloudy passes skipped. {len(dates)} clear images "
+              "(last 4 months and around one year earlier). Contains modified Copernicus Sentinel data.",
+        "wb": f"Esri World Imagery archive (Maxar / Vantor and others), {len(dates)} different photos of this "
+              "site in 6 years. The date is when the photo at the site centre was taken; edges of the frame "
+              "can come from another date. Imagery © Esri and its providers.",
+        "s1": f"Sentinel-1 radar (Microsoft Planetary Computer), {len(dates)} passes in 13 months. Not a "
+              "photo: calm water is dark, land, fill and structures are bright. Works through cloud. "
+              "Contains modified Copernicus Sentinel data.",
+    }[src] + f" Frame {2 * km:.0f} × {2 * km:.0f} km; site location is approximate.")
+    return (src, before, after, *imgs) if len(imgs) == 2 else None
 
+
+def _progress(p: dict, shot: tuple | None):
+    lat, lon, km = p["lat"], p["lon"], p.get("half_km", 3.0)
+    st.markdown("##### Progress from space")
+    left, right = st.columns([3, 2], gap="large")
+    with left:
+        with st.spinner("Measuring land change month by month (first time ~10 s)…"):
+            rows, err = _trend(lat, lon, km)
+        if len(rows) >= 3:
+            import pandas as pd
+            df = pd.DataFrame(rows)
+            df["date"] = pd.to_datetime(df["date"])
+            for k in ("built", "water", "vegetation"):            # 3-month median hides one-off misreadings
+                df[k] = df[k].rolling(3, center=True, min_periods=1).median() * 100
+            fig = go.Figure()
+            for k, name, colour in (("built", "Bare ground / built", "#f26f21"), ("water", "Water", "#1f6feb"),
+                                    ("vegetation", "Vegetation", "#00c076")):
+                fig.add_trace(go.Scatter(x=df["date"], y=df[k], name=name, mode="lines+markers",
+                                         line=dict(color=colour, width=2), marker=dict(size=4)))
+            fig.update_layout(height=260, margin=dict(l=0, r=0, t=10, b=0), yaxis_title="% of frame",
+                              plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)",
+                              legend=dict(orientation="h", y=1.15, font=dict(color="#c9ccd1")),
+                              xaxis=dict(gridcolor="#1f2430", tickfont=dict(color="#9aa0ab")),
+                              yaxis=dict(gridcolor="#1f2430", tickfont=dict(color="#9aa0ab")))
+            st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
+            first, last = df.iloc[0], df.iloc[-1]
+            st.caption(f"Share of the {2 * km:.0f} × {2 * km:.0f} km frame by land cover, one clear Sentinel-2 "
+                       f"image a month. Bare ground / built went from {first['built']:.0f}% "
+                       f"({first['date']:%b %Y}) to {last['built']:.0f}% ({last['date']:%b %Y}); water from "
+                       f"{first['water']:.0f}% to {last['water']:.0f}%. Land reclamation, clearing and new "
+                       "yards push the orange line up. A rough, automatic measure — not % complete.")
+        else:
+            st.caption("Not enough clear images to measure land change" + (f" ({err})." if err else "."))
+    with right:
+        _ai_estimate(p, shot)
+
+
+def _api_key() -> str | None:
+    import os
+    try:
+        return st.secrets.get("ANTHROPIC_API_KEY") or os.getenv("ANTHROPIC_API_KEY")
+    except Exception:
+        return os.getenv("ANTHROPIC_API_KEY")
+
+
+def _ai_estimate(p: dict, shot: tuple | None):
+    st.markdown("**AI estimate of % complete**")
+    st.caption("Claude compares the two images above with the project's scope and timeline and gives a rough "
+               "% of the physical works done, with the evidence it used. Best with the sharp Esri photos.")
+    if shot is None:
+        st.caption("Load two images above first.")
+        return
+    key = _api_key()
+    if not key:
+        st.info("Off: add an ANTHROPIC_API_KEY in the app's Streamlit secrets to turn this on.")
+        return
+    src, before, after, img0, img1 = shot
+    state_key = f"pj_ai_{p['id']}_{src}_{before}_{after}"
+    if st.button("Estimate progress", key=f"btn_{state_key}"):
+        with st.spinner("Claude is looking at the images…"):
+            st.session_state[state_key] = P.ai_progress(p, SOURCES[src], before, after, img0, img1, key)
+    res = st.session_state.get(state_key)
+    if res is None:
+        return
+    if "error" in res:
+        st.warning(res["error"])
+        return
+    st.metric("Estimated physical progress", f"{res['percent']}%", help=f"Confidence: {res.get('confidence', '?')}")
+    st.markdown(f"<div class='pj-v' style='color:#c9ccd1'><b>Stage:</b> {html.escape(str(res.get('stage', '')))}</div>"
+                + "".join(f"<div class='pj-v' style='color:#9aa0ab;font-size:.82rem'>• {html.escape(str(e))}</div>"
+                          for e in res.get("evidence", [])[:6]), unsafe_allow_html=True)
+    st.caption(f"Confidence: {res.get('confidence', '?')}. A model's visual guess from {_dfmt(before)} → "
+               f"{_dfmt(after)} images; not an official progress figure.")
 
 def _info(p: dict):
     colour = P.STATUS[p["status"]][1]
@@ -258,8 +417,11 @@ def render(symbols: list[str]):
         p = next(p for p in shown if p["id"] == st.session_state["pj_sel"])
         _info(p)
 
-    st.markdown(f"##### Site from space · {html.escape(_short(p))}")
-    _satellite(p)
+    st.markdown("---")
+    st.markdown("##### Site from space")
+    shot = _satellite(p, ids, names)
+    _progress(p, shot)
+    st.markdown("---")
     _related(p, news, filings, tenders)
 
     st.markdown("---")
