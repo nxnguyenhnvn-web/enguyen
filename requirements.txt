@@ -1,6 +1,6 @@
 # CPU-only PyTorch (keeps the Streamlit Cloud image small; no CUDA)
 --extra-index-url https://download.pytorch.org/whl/cpu
-streamlit>=1.40
+streamlit>=1.50
 plotly
 pandas
 numpy
