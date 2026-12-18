@@ -1,0 +1,1975 @@
+{
+ "_note": "Seaport master plan. Ports, zones, ship sizes, functions and relocation rules: Decision 1061/QD-BXD (29 Jun 2026) and its appendix. Zone status is not in the decision: 'checked' true = supported by projects.json or press, false = general knowledge, to confirm. Coordinates approximate.",
+ "decision": "https://moc.gov.vn/Images/FileVanBan/BXD_1061-QD-BXD_29062026.pdf",
+ "appendix": "https://moc.gov.vn/Images/FileVanBan/BXD_1061-QD-BXD_29062026_Phuluc.pdf",
+ "ports": [
+  {
+   "id": "quang-ninh",
+   "name": "Quảng Ninh",
+   "covers": "",
+   "cls": "I",
+   "potential_special": false,
+   "cargo": [
+    148.7,
+    171.7
+   ],
+   "teu": [
+    0.75,
+    1.07
+   ]
+  },
+  {
+   "id": "hai-phong",
+   "name": "Hải Phòng",
+   "covers": "incl. former Hải Dương",
+   "cls": "Special",
+   "potential_special": false,
+   "cargo": [
+    184.8,
+    228.9
+   ],
+   "teu": [
+    12.62,
+    15.73
+   ]
+  },
+  {
+   "id": "hung-yen",
+   "name": "Hưng Yên",
+   "covers": "former Thái Bình coast",
+   "cls": "II",
+   "potential_special": false,
+   "cargo": [
+    6.8,
+    7.9
+   ],
+   "teu": [
+    0.02,
+    0.02
+   ]
+  },
+  {
+   "id": "ninh-binh",
+   "name": "Ninh Bình",
+   "covers": "incl. former Nam Định",
+   "cls": "II",
+   "potential_special": false,
+   "cargo": [
+    27.3,
+    28.0
+   ],
+   "teu": null
+  },
+  {
+   "id": "thanh-hoa",
+   "name": "Thanh Hóa",
+   "covers": "",
+   "cls": "I",
+   "potential_special": true,
+   "cargo": [
+    73.7,
+    88.2
+   ],
+   "teu": [
+    0.07,
+    0.19
+   ]
+  },
+  {
+   "id": "nghe-an",
+   "name": "Nghệ An",
+   "covers": "",
+   "cls": "I",
+   "potential_special": false,
+   "cargo": [
+    23.3,
+    29.3
+   ],
+   "teu": [
+    0.24,
+    0.32
+   ]
+  },
+  {
+   "id": "ha-tinh",
+   "name": "Hà Tĩnh",
+   "covers": "",
+   "cls": "I",
+   "potential_special": false,
+   "cargo": [
+    79.3,
+    116.5
+   ],
+   "teu": [
+    0.1,
+    0.14
+   ]
+  },
+  {
+   "id": "quang-tri",
+   "name": "Quảng Trị",
+   "covers": "incl. former Quảng Bình",
+   "cls": "I",
+   "potential_special": false,
+   "cargo": [
+    28.2,
+    34.8
+   ],
+   "teu": [
+    0.01,
+    0.02
+   ]
+  },
+  {
+   "id": "hue",
+   "name": "Huế",
+   "covers": "",
+   "cls": "I",
+   "potential_special": false,
+   "cargo": [
+    13.6,
+    22.3
+   ],
+   "teu": [
+    0.03,
+    0.04
+   ]
+  },
+  {
+   "id": "da-nang",
+   "name": "Đà Nẵng",
+   "covers": "incl. former Quảng Nam",
+   "cls": "I",
+   "potential_special": true,
+   "cargo": [
+    32.0,
+    40.2
+   ],
+   "teu": [
+    1.98,
+    2.6
+   ]
+  },
+  {
+   "id": "quang-ngai",
+   "name": "Quảng Ngãi",
+   "covers": "",
+   "cls": "I",
+   "potential_special": false,
+   "cargo": [
+    59.2,
+    60.2
+   ],
+   "teu": [
+    0.17,
+    0.17
+   ]
+  },
+  {
+   "id": "gia-lai",
+   "name": "Gia Lai",
+   "covers": "former Bình Định coast",
+   "cls": "I",
+   "potential_special": false,
+   "cargo": [
+    19.7,
+    20.8
+   ],
+   "teu": [
+    0.32,
+    0.37
+   ]
+  },
+  {
+   "id": "dak-lak",
+   "name": "Đắk Lắk",
+   "covers": "former Phú Yên coast",
+   "cls": "II",
+   "potential_special": false,
+   "cargo": [
+    28.5,
+    29.0
+   ],
+   "teu": null
+  },
+  {
+   "id": "khanh-hoa",
+   "name": "Khánh Hòa",
+   "covers": "incl. former Ninh Thuận",
+   "cls": "I",
+   "potential_special": true,
+   "cargo": [
+    38.3,
+    49.4
+   ],
+   "teu": [
+    0.04,
+    0.13
+   ]
+  },
+  {
+   "id": "lam-dong",
+   "name": "Lâm Đồng",
+   "covers": "former Bình Thuận coast",
+   "cls": "I",
+   "potential_special": false,
+   "cargo": [
+    30.1,
+    35.6
+   ],
+   "teu": null
+  },
+  {
+   "id": "hcmc",
+   "name": "Hồ Chí Minh City",
+   "covers": "incl. former Bà Rịa–Vũng Tàu, Bình Dương",
+   "cls": "Special",
+   "potential_special": false,
+   "cargo": [
+    463.4,
+    512.5
+   ],
+   "teu": [
+    29.63,
+    33.16
+   ]
+  },
+  {
+   "id": "dong-nai",
+   "name": "Đồng Nai",
+   "covers": "",
+   "cls": "I",
+   "potential_special": false,
+   "cargo": [
+    39.5,
+    52.0
+   ],
+   "teu": [
+    0.96,
+    1.13
+   ]
+  },
+  {
+   "id": "tay-ninh",
+   "name": "Tây Ninh",
+   "covers": "former Long An coast",
+   "cls": "I",
+   "potential_special": false,
+   "cargo": [
+    13.3,
+    18.6
+   ],
+   "teu": [
+    0.35,
+    0.47
+   ]
+  },
+  {
+   "id": "dong-thap",
+   "name": "Đồng Tháp",
+   "covers": "incl. former Tiền Giang",
+   "cls": "II",
+   "potential_special": false,
+   "cargo": [
+    7.3,
+    9.4
+   ],
+   "teu": [
+    0.06,
+    0.07
+   ]
+  },
+  {
+   "id": "vinh-long",
+   "name": "Vĩnh Long",
+   "covers": "incl. former Bến Tre, Trà Vinh",
+   "cls": "I",
+   "potential_special": false,
+   "cargo": [
+    15.1,
+    17.8
+   ],
+   "teu": [
+    0.04,
+    0.05
+   ]
+  },
+  {
+   "id": "can-tho",
+   "name": "Cần Thơ",
+   "covers": "incl. former Sóc Trăng, Hậu Giang",
+   "cls": "I",
+   "potential_special": true,
+   "cargo": [
+    41.3,
+    51.9
+   ],
+   "teu": [
+    0.23,
+    0.34
+   ]
+  },
+  {
+   "id": "ca-mau",
+   "name": "Cà Mau",
+   "covers": "incl. former Bạc Liêu",
+   "cls": "II",
+   "potential_special": false,
+   "cargo": [
+    16.5,
+    23.3
+   ],
+   "teu": [
+    0.97,
+    1.36
+   ]
+  },
+  {
+   "id": "an-giang",
+   "name": "An Giang",
+   "covers": "incl. former Kiên Giang",
+   "cls": "II",
+   "potential_special": false,
+   "cargo": [
+    6.6,
+    7.9
+   ],
+   "teu": [
+    0.03,
+    0.04
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "port": "quang-ninh",
+   "name": "Cái Lân",
+   "status": "operating",
+   "checked": false,
+   "lat": 20.975,
+   "lon": 107.045,
+   "ship": "50,000 DWT · 4,000 TEU",
+   "role": "Container, general, bulk, liquid, cruise",
+   "tickers": [
+    "CQN"
+   ],
+   "projects": []
+  },
+  {
+   "port": "quang-ninh",
+   "name": "Cẩm Phả",
+   "status": "operating",
+   "checked": false,
+   "lat": 21.02,
+   "lon": 107.36,
+   "ship": "200,000 DWT",
+   "role": "Industry and energy; takes over Hòn Gai transshipment",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "quang-ninh",
+   "name": "Yên Hưng (Sông Chanh, Bạch Đằng)",
+   "status": "construction",
+   "checked": true,
+   "lat": 20.862,
+   "lon": 106.858,
+   "ship": "50,000 DWT",
+   "role": "Quảng Yên economic zone; general, container, liquid, shipyards",
+   "tickers": [],
+   "projects": [
+    "song-chanh-3",
+    "bac-tien-phong-ports"
+   ]
+  },
+  {
+   "port": "quang-ninh",
+   "name": "Hải Hà",
+   "status": "planned",
+   "checked": false,
+   "lat": 21.4,
+   "lon": 107.75,
+   "ship": "80,000 DWT",
+   "role": "Hải Hà industrial park and border gates",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "quang-ninh",
+   "name": "Vạn Ninh, Vạn Gia",
+   "status": "planned",
+   "checked": false,
+   "lat": 21.46,
+   "lon": 107.95,
+   "ship": "20,000 DWT",
+   "role": "Móng Cái border cargo",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "quang-ninh",
+   "name": "Vân Đồn (NE Cái Bầu)",
+   "status": "planned",
+   "checked": false,
+   "lat": 21.2,
+   "lon": 107.53,
+   "ship": "10,000 DWT",
+   "role": "General cargo and cruise, when demand appears",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "hai-phong",
+   "name": "Lạch Huyện",
+   "status": "construction",
+   "checked": true,
+   "lat": 20.79,
+   "lon": 106.91,
+   "ship": "18,000 TEU",
+   "role": "International gateway and transshipment",
+   "tickers": [
+    "PHP"
+   ],
+   "projects": [
+    "lach-huyen-3-4",
+    "lach-huyen-9-12"
+   ]
+  },
+  {
+   "port": "hai-phong",
+   "name": "Đình Vũ",
+   "status": "operating",
+   "checked": true,
+   "lat": 20.835,
+   "lon": 106.81,
+   "ship": "45,000 DWT (part load)",
+   "role": "Container, general, liquid for the whole country",
+   "tickers": [
+    "PHP",
+    "GMD",
+    "VSC",
+    "DVP",
+    "PSP",
+    "VGR"
+   ],
+   "projects": [
+    "nam-dinh-vu-3",
+    "hai-phong-lng"
+   ]
+  },
+  {
+   "port": "hai-phong",
+   "name": "Sông Cấm – Phà Rừng",
+   "status": "relocate",
+   "checked": true,
+   "lat": 20.868,
+   "lon": 106.7,
+   "ship": "10,000 DWT",
+   "role": "No expansion; existing terminals move out or change use",
+   "tickers": [
+    "PHP",
+    "DXP",
+    "VSC",
+    "HAH"
+   ],
+   "projects": []
+  },
+  {
+   "port": "hai-phong",
+   "name": "Nam Đồ Sơn",
+   "status": "planned",
+   "checked": true,
+   "lat": 20.665,
+   "lon": 106.77,
+   "ship": "18,000 TEU · 200,000 DWT",
+   "role": "International gateway and transshipment, gas power hub",
+   "tickers": [],
+   "projects": [
+    "nam-do-son"
+   ]
+  },
+  {
+   "port": "hai-phong",
+   "name": "Văn Úc",
+   "status": "planned",
+   "checked": false,
+   "lat": 20.7,
+   "lon": 106.68,
+   "ship": "10,000 DWT",
+   "role": "Receives terminals moved from the Cấm river; shipbuilding zone",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "hung-yen",
+   "name": "Diêm Điền",
+   "status": "operating",
+   "checked": false,
+   "lat": 20.555,
+   "lon": 106.575,
+   "ship": "3,000–5,000 DWT (50,000 seaward later)",
+   "role": "Thái Bình economic zone",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "hung-yen",
+   "name": "Trà Lý",
+   "status": "planned",
+   "checked": false,
+   "lat": 20.47,
+   "lon": 106.6,
+   "ship": "5,000 DWT · 150,000 DWT LNG",
+   "role": "Serves the Thái Bình LNG power centre",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "hung-yen",
+   "name": "Ba Lạt",
+   "status": "planned",
+   "checked": false,
+   "lat": 20.31,
+   "lon": 106.57,
+   "ship": "5,000 DWT",
+   "role": "Industrial parks behind the port",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "ninh-binh",
+   "name": "Hải Thịnh",
+   "status": "operating",
+   "checked": false,
+   "lat": 20.03,
+   "lon": 106.21,
+   "ship": "3,000 DWT",
+   "role": "Local cargo, shipyards",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "ninh-binh",
+   "name": "Cửa Đáy",
+   "status": "planned",
+   "checked": false,
+   "lat": 19.95,
+   "lon": 106.12,
+   "ship": "300,000 DWT bulk · 150,000 DWT liquid",
+   "role": "Steel and energy zone",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "thanh-hoa",
+   "name": "Nam Nghi Sơn",
+   "status": "operating",
+   "checked": false,
+   "lat": 19.305,
+   "lon": 105.815,
+   "ship": "100,000 DWT",
+   "role": "General, container, bulk; potential gateway",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "thanh-hoa",
+   "name": "Bắc Nghi Sơn",
+   "status": "operating",
+   "checked": false,
+   "lat": 19.36,
+   "lon": 105.8,
+   "ship": "100,000 DWT",
+   "role": "Refinery, cement, power plants",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "thanh-hoa",
+   "name": "Hòn Mê",
+   "status": "operating",
+   "checked": false,
+   "lat": 19.37,
+   "lon": 105.93,
+   "ship": "400,000 DWT",
+   "role": "Crude oil buoy and offshore transshipment",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "thanh-hoa",
+   "name": "Lệ Môn, Quảng Châu",
+   "status": "operating",
+   "checked": false,
+   "lat": 19.78,
+   "lon": 105.85,
+   "ship": "2,000 DWT",
+   "role": "Satellite river port",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "thanh-hoa",
+   "name": "Quảng Nham, Lạch Sung",
+   "status": "planned",
+   "checked": false,
+   "lat": 19.6,
+   "lon": 105.83,
+   "ship": "7,000 DWT",
+   "role": "Conditional on dredging",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "nghe-an",
+   "name": "Nam Cửa Lò",
+   "status": "operating",
+   "checked": false,
+   "lat": 18.825,
+   "lon": 105.705,
+   "ship": "30,000 DWT",
+   "role": "General, container; transit cargo for Laos and Thailand",
+   "tickers": [
+    "NAP"
+   ],
+   "projects": []
+  },
+  {
+   "port": "nghe-an",
+   "name": "Bắc Cửa Lò",
+   "status": "construction",
+   "checked": true,
+   "lat": 18.87,
+   "lon": 105.72,
+   "ship": "100,000 DWT · 225,000 GT cruise",
+   "role": "Cửa Lò deep-water port (about VND 7,400 bn, started Dec 2025)",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "nghe-an",
+   "name": "Đông Hồi",
+   "status": "planned",
+   "checked": true,
+   "lat": 19.28,
+   "lon": 105.77,
+   "ship": "70,000 DWT · 150,000 DWT liquid",
+   "role": "Industry; cluster with Nghi Sơn",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "nghe-an",
+   "name": "Bến Thủy, Cửa Hội",
+   "status": "relocate",
+   "checked": true,
+   "lat": 18.65,
+   "lon": 105.7,
+   "ship": "2,000 DWT",
+   "role": "Runs as is; change to services and tourism under study",
+   "tickers": [
+    "NAP"
+   ],
+   "projects": []
+  },
+  {
+   "port": "ha-tinh",
+   "name": "Vũng Áng",
+   "status": "operating",
+   "checked": false,
+   "lat": 18.105,
+   "lon": 106.385,
+   "ship": "100,000 DWT · 4,000 TEU",
+   "role": "General, container, bulk; transit cargo for Laos",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "ha-tinh",
+   "name": "Sơn Dương",
+   "status": "operating",
+   "checked": false,
+   "lat": 18.07,
+   "lon": 106.45,
+   "ship": "300,000 DWT",
+   "role": "Steel complex",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "ha-tinh",
+   "name": "Xuân Hải, Xuân Phổ",
+   "status": "operating",
+   "checked": false,
+   "lat": 18.68,
+   "lon": 105.75,
+   "ship": "2,000 DWT",
+   "role": "River port on the Lam",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "quang-tri",
+   "name": "Hòn La",
+   "status": "operating",
+   "checked": false,
+   "lat": 17.94,
+   "lon": 106.52,
+   "ship": "70,000 DWT · 225,000 GT cruise",
+   "role": "Hòn La economic zone",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "quang-tri",
+   "name": "Mũi Độc",
+   "status": "planned",
+   "checked": false,
+   "lat": 17.92,
+   "lon": 106.5,
+   "ship": "100,000 DWT · 150,000 DWT liquid",
+   "role": "Coal and gas for Quảng Trạch power centre",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "quang-tri",
+   "name": "Sông Gianh",
+   "status": "operating",
+   "checked": false,
+   "lat": 17.7,
+   "lon": 106.46,
+   "ship": "5,000 DWT",
+   "role": "Satellite river port",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "quang-tri",
+   "name": "Cửa Việt",
+   "status": "operating",
+   "checked": false,
+   "lat": 16.9,
+   "lon": 107.18,
+   "ship": "5,000 DWT",
+   "role": "Local cargo and passengers",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "quang-tri",
+   "name": "Mỹ Thủy",
+   "status": "construction",
+   "checked": true,
+   "lat": 16.8,
+   "lon": 107.42,
+   "ship": "100,000 DWT · 150,000 DWT liquid",
+   "role": "First ship 15 Jul 2026; rest of phase 1 still being built",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "hue",
+   "name": "Chân Mây",
+   "status": "operating",
+   "checked": true,
+   "lat": 16.335,
+   "lon": 108.01,
+   "ship": "70,000 DWT · 4,000 TEU · 225,000 GT cruise",
+   "role": "Economic zone, cruise, transit cargo",
+   "tickers": [],
+   "projects": [
+    "chan-may"
+   ]
+  },
+  {
+   "port": "hue",
+   "name": "Thuận An",
+   "status": "relocate",
+   "checked": true,
+   "lat": 16.555,
+   "lon": 107.64,
+   "ship": "5,000 DWT",
+   "role": "Becomes a tourism port from before 2030",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "hue",
+   "name": "Phong Điền",
+   "status": "planned",
+   "checked": false,
+   "lat": 16.66,
+   "lon": 107.5,
+   "ship": "50,000 DWT · 150,000 DWT liquid",
+   "role": "Takes the cargo from Thuận An",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "da-nang",
+   "name": "Tiên Sa",
+   "status": "relocate",
+   "checked": true,
+   "lat": 16.122,
+   "lon": 108.213,
+   "ship": "4,000 TEU · 225,000 GT cruise",
+   "role": "Becomes a tourism port step by step from 2030",
+   "tickers": [
+    "CDN"
+   ],
+   "projects": []
+  },
+  {
+   "port": "da-nang",
+   "name": "Liên Chiểu",
+   "status": "construction",
+   "checked": true,
+   "lat": 16.148,
+   "lon": 108.139,
+   "ship": "100,000 DWT",
+   "role": "Potential international gateway; takes the cargo from Tiên Sa",
+   "tickers": [
+    "CDN"
+   ],
+   "projects": [
+    "lien-chieu-cdn",
+    "lien-chieu-container"
+   ]
+  },
+  {
+   "port": "da-nang",
+   "name": "Thọ Quang",
+   "status": "operating",
+   "checked": false,
+   "lat": 16.1,
+   "lon": 108.245,
+   "ship": "20,000 DWT",
+   "role": "General, container, liquid",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "da-nang",
+   "name": "Tam Hiệp, Tam Hòa (Chu Lai)",
+   "status": "operating",
+   "checked": false,
+   "lat": 15.48,
+   "lon": 108.64,
+   "ship": "50,000 DWT",
+   "role": "Chu Lai open economic zone",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "da-nang",
+   "name": "Kỳ Hà, Tam Giang",
+   "status": "relocate",
+   "checked": true,
+   "lat": 15.475,
+   "lon": 108.69,
+   "ship": "20,000 DWT",
+   "role": "Changes step by step to serve the Cá Voi Xanh gas project",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "da-nang",
+   "name": "Hoàng Sa special zone",
+   "status": "planned",
+   "checked": false,
+   "lat": 16.53,
+   "lon": 111.61,
+   "ship": "—",
+   "role": "Socio-economic and defence use",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "quang-ngai",
+   "name": "Dung Quất",
+   "status": "operating",
+   "checked": false,
+   "lat": 15.395,
+   "lon": 108.785,
+   "ship": "200,000 DWT · 400,000 DWT crude buoy",
+   "role": "Refinery, steel, gas power",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "quang-ngai",
+   "name": "Sa Kỳ, Lý Sơn",
+   "status": "operating",
+   "checked": false,
+   "lat": 15.21,
+   "lon": 108.92,
+   "ship": "2,000–5,000 DWT",
+   "role": "Link to Lý Sơn island",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "gia-lai",
+   "name": "Quy Nhơn – Thị Nại – Đống Đa",
+   "status": "operating",
+   "checked": true,
+   "lat": 13.775,
+   "lon": 109.245,
+   "ship": "50,000 DWT",
+   "role": "Container and general for the Central Highlands; buoys move out",
+   "tickers": [
+    "QNP"
+   ],
+   "projects": []
+  },
+  {
+   "port": "gia-lai",
+   "name": "Nhơn Hội",
+   "status": "planned",
+   "checked": false,
+   "lat": 13.8,
+   "lon": 109.28,
+   "ship": "By demand",
+   "role": "Nhơn Hội economic zone",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "gia-lai",
+   "name": "Phù Mỹ",
+   "status": "planned",
+   "checked": false,
+   "lat": 14.2,
+   "lon": 109.17,
+   "ship": "150,000 DWT",
+   "role": "On the plan's priority list",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "gia-lai",
+   "name": "Hoài Nhơn",
+   "status": "planned",
+   "checked": false,
+   "lat": 14.5,
+   "lon": 109.09,
+   "ship": "150,000 DWT",
+   "role": "Steel and energy",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "dak-lak",
+   "name": "Vũng Rô",
+   "status": "operating",
+   "checked": false,
+   "lat": 12.87,
+   "lon": 109.42,
+   "ship": "20,000 DWT · 100,000 DWT bulk/liquid",
+   "role": "General and liquid",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "dak-lak",
+   "name": "Bãi Gốc",
+   "status": "planned",
+   "checked": false,
+   "lat": 12.94,
+   "lon": 109.42,
+   "ship": "220,000 DWT",
+   "role": "Refining, steel, energy; on the priority list",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "dak-lak",
+   "name": "Xuân Đài",
+   "status": "planned",
+   "checked": false,
+   "lat": 13.42,
+   "lon": 109.26,
+   "ship": "By demand",
+   "role": "General, container, passengers",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "khanh-hoa",
+   "name": "Bắc Vân Phong",
+   "status": "planned",
+   "checked": false,
+   "lat": 12.65,
+   "lon": 109.39,
+   "ship": "24,000 TEU",
+   "role": "Potential international transshipment port",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "khanh-hoa",
+   "name": "Nam Vân Phong",
+   "status": "operating",
+   "checked": false,
+   "lat": 12.49,
+   "lon": 109.28,
+   "ship": "300,000 DWT",
+   "role": "Liquid and bulk, shipyards",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "khanh-hoa",
+   "name": "Nha Trang",
+   "status": "relocate",
+   "checked": true,
+   "lat": 12.205,
+   "lon": 109.215,
+   "ship": "225,000 GT cruise",
+   "role": "International passenger port and marinas only",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "khanh-hoa",
+   "name": "Cam Ranh",
+   "status": "operating",
+   "checked": false,
+   "lat": 11.89,
+   "lon": 109.14,
+   "ship": "70,000 DWT",
+   "role": "General, container; cruise",
+   "tickers": [
+    "CCR"
+   ],
+   "projects": []
+  },
+  {
+   "port": "khanh-hoa",
+   "name": "Cà Ná",
+   "status": "operating",
+   "checked": false,
+   "lat": 11.335,
+   "lon": 108.83,
+   "ship": "100,000 DWT",
+   "role": "Cà Ná industrial park, LNG",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "khanh-hoa",
+   "name": "Ninh Chữ",
+   "status": "operating",
+   "checked": false,
+   "lat": 11.59,
+   "lon": 109.04,
+   "ship": "10,000 DWT",
+   "role": "Local cargo and passengers",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "khanh-hoa",
+   "name": "Ninh Thuận 1 & 2 nuclear plants",
+   "status": "planned",
+   "checked": false,
+   "lat": 11.43,
+   "lon": 109.0,
+   "ship": "By project",
+   "role": "Serves the two nuclear power plants",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "khanh-hoa",
+   "name": "Trường Sa special zone",
+   "status": "operating",
+   "checked": false,
+   "lat": 8.645,
+   "lon": 111.92,
+   "ship": "—",
+   "role": "Link with the mainland; socio-economic and defence use",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "lam-dong",
+   "name": "Vĩnh Tân",
+   "status": "operating",
+   "checked": false,
+   "lat": 11.31,
+   "lon": 108.8,
+   "ship": "100,000 DWT",
+   "role": "Power centre and general cargo",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "lam-dong",
+   "name": "Sơn Mỹ",
+   "status": "planned",
+   "checked": false,
+   "lat": 10.62,
+   "lon": 107.75,
+   "ship": "150,000 DWT liquid",
+   "role": "LNG depot and power centre",
+   "tickers": [
+    "GAS"
+   ],
+   "projects": []
+  },
+  {
+   "port": "lam-dong",
+   "name": "Kê Gà",
+   "status": "planned",
+   "checked": false,
+   "lat": 10.69,
+   "lon": 107.99,
+   "ship": "By demand",
+   "role": "LNG power plant",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "lam-dong",
+   "name": "Phan Thiết, Phú Quý",
+   "status": "operating",
+   "checked": false,
+   "lat": 10.92,
+   "lon": 108.1,
+   "ship": "5,000 DWT",
+   "role": "Local cargo and island link",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "hcmc",
+   "name": "Cái Mép",
+   "status": "construction",
+   "checked": true,
+   "lat": 10.525,
+   "lon": 107.025,
+   "ship": "24,000 TEU · 250,000 DWT",
+   "role": "International gateway and transshipment",
+   "tickers": [
+    "GMD",
+    "SGP"
+   ],
+   "projects": [
+    "gemalink-2",
+    "cai-mep-ha"
+   ]
+  },
+  {
+   "port": "hcmc",
+   "name": "Thị Vải",
+   "status": "operating",
+   "checked": false,
+   "lat": 10.6,
+   "lon": 107.025,
+   "ship": "100,000 DWT",
+   "role": "General, container, bulk, liquid",
+   "tickers": [
+    "SGP"
+   ],
+   "projects": []
+  },
+  {
+   "port": "hcmc",
+   "name": "Cần Giờ transshipment port",
+   "status": "planned",
+   "checked": true,
+   "lat": 10.468,
+   "lon": 106.975,
+   "ship": "24,000 TEU",
+   "role": "International container transshipment; top of the priority list",
+   "tickers": [
+    "MVN",
+    "SGP"
+   ],
+   "projects": [
+    "can-gio"
+   ]
+  },
+  {
+   "port": "hcmc",
+   "name": "Long Sơn",
+   "status": "planned",
+   "checked": true,
+   "lat": 10.445,
+   "lon": 107.08,
+   "ship": "100,000 DWT · 300,000 DWT crude",
+   "role": "Petrochemicals, general cargo",
+   "tickers": [
+    "VSC",
+    "PXL",
+    "GEX"
+   ],
+   "projects": [
+    "long-son-port"
+   ]
+  },
+  {
+   "port": "hcmc",
+   "name": "Sao Mai – Bến Đình, sông Dinh",
+   "status": "operating",
+   "checked": false,
+   "lat": 10.39,
+   "lon": 107.08,
+   "ship": "100,000 DWT",
+   "role": "Oil and gas services, wind power",
+   "tickers": [
+    "PVS"
+   ],
+   "projects": []
+  },
+  {
+   "port": "hcmc",
+   "name": "Cát Lái – Phú Hữu",
+   "status": "operating",
+   "checked": true,
+   "lat": 10.765,
+   "lon": 106.79,
+   "ship": "30,000 DWT",
+   "role": "Runs at today's size: no expansion, no upgrade",
+   "tickers": [
+    "CLL",
+    "TCL"
+   ],
+   "projects": []
+  },
+  {
+   "port": "hcmc",
+   "name": "Sài Gòn river",
+   "status": "relocate",
+   "checked": true,
+   "lat": 10.755,
+   "lon": 106.725,
+   "ship": "30,000 DWT",
+   "role": "Terminals move out or change use",
+   "tickers": [
+    "SGP"
+   ],
+   "projects": []
+  },
+  {
+   "port": "hcmc",
+   "name": "Nhà Bè",
+   "status": "operating",
+   "checked": false,
+   "lat": 10.69,
+   "lon": 106.76,
+   "ship": "45,000 DWT",
+   "role": "Petroleum and passengers",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "hcmc",
+   "name": "Hiệp Phước",
+   "status": "operating",
+   "checked": true,
+   "lat": 10.63,
+   "lon": 106.765,
+   "ship": "70,000 DWT",
+   "role": "Receives the Sài Gòn river terminals; shipbuilding zone",
+   "tickers": [
+    "SGP"
+   ],
+   "projects": []
+  },
+  {
+   "port": "hcmc",
+   "name": "Long Bình, Bình Dương",
+   "status": "operating",
+   "checked": false,
+   "lat": 10.895,
+   "lon": 106.84,
+   "ship": "5,000 DWT",
+   "role": "Barge feeder, inland-port role",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "hcmc",
+   "name": "Passenger port at Bãi Trước",
+   "status": "planned",
+   "checked": false,
+   "lat": 10.345,
+   "lon": 107.07,
+   "ship": "225,000 GT cruise",
+   "role": "International cruise terminal",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "hcmc",
+   "name": "Côn Đảo",
+   "status": "operating",
+   "checked": false,
+   "lat": 8.66,
+   "lon": 106.58,
+   "ship": "5,000 DWT",
+   "role": "Island link, tourism",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "dong-nai",
+   "name": "Phước An",
+   "status": "operating",
+   "checked": false,
+   "lat": 10.635,
+   "lon": 107.005,
+   "ship": "60,000–100,000 DWT",
+   "role": "Container, general, bulk",
+   "tickers": [
+    "PAP"
+   ],
+   "projects": []
+  },
+  {
+   "port": "dong-nai",
+   "name": "Gò Dầu, Phước Thái",
+   "status": "operating",
+   "checked": false,
+   "lat": 10.655,
+   "lon": 107.03,
+   "ship": "30,000 DWT",
+   "role": "General, bulk, liquid",
+   "tickers": [
+    "PDN"
+   ],
+   "projects": []
+  },
+  {
+   "port": "dong-nai",
+   "name": "Nhơn Trạch",
+   "status": "operating",
+   "checked": false,
+   "lat": 10.7,
+   "lon": 106.79,
+   "ship": "45,000 DWT",
+   "role": "General, container, liquid; shipbuilding zone",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "dong-nai",
+   "name": "Long Bình Tân",
+   "status": "operating",
+   "checked": false,
+   "lat": 10.905,
+   "lon": 106.845,
+   "ship": "5,000 DWT",
+   "role": "Barge feeder for the region",
+   "tickers": [
+    "PDN"
+   ],
+   "projects": []
+  },
+  {
+   "port": "tay-ninh",
+   "name": "Cần Giuộc",
+   "status": "operating",
+   "checked": false,
+   "lat": 10.545,
+   "lon": 106.73,
+   "ship": "70,000 DWT",
+   "role": "General, container, bulk, liquid",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "tay-ninh",
+   "name": "Vàm Cỏ",
+   "status": "operating",
+   "checked": false,
+   "lat": 10.5,
+   "lon": 106.66,
+   "ship": "20,000 DWT",
+   "role": "Industrial parks on the river",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "dong-thap",
+   "name": "Gò Công",
+   "status": "planned",
+   "checked": false,
+   "lat": 10.42,
+   "lon": 106.75,
+   "ship": "70,000 DWT",
+   "role": "General, container, liquid, passengers",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "dong-thap",
+   "name": "Mỹ Tho",
+   "status": "operating",
+   "checked": false,
+   "lat": 10.35,
+   "lon": 106.34,
+   "ship": "5,000 DWT",
+   "role": "General, container",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "dong-thap",
+   "name": "Sa Đéc, Cao Lãnh, Thường Phước",
+   "status": "operating",
+   "checked": false,
+   "lat": 10.31,
+   "lon": 105.76,
+   "ship": "5,000 DWT",
+   "role": "River ports; Cambodia transit",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "dong-thap",
+   "name": "Lấp Vò",
+   "status": "operating",
+   "checked": false,
+   "lat": 10.36,
+   "lon": 105.52,
+   "ship": "10,000 DWT",
+   "role": "General, bulk, liquid",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "vinh-long",
+   "name": "Giao Long, Hàm Luông",
+   "status": "operating",
+   "checked": false,
+   "lat": 10.3,
+   "lon": 106.36,
+   "ship": "5,000 DWT",
+   "role": "General, container",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "vinh-long",
+   "name": "Bình Đại",
+   "status": "planned",
+   "checked": false,
+   "lat": 10.13,
+   "lon": 106.75,
+   "ship": "50,000 DWT",
+   "role": "Coastal economic zone",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "vinh-long",
+   "name": "Thạnh Phú",
+   "status": "planned",
+   "checked": false,
+   "lat": 9.8,
+   "lon": 106.65,
+   "ship": "By project",
+   "role": "Liquid berth for Bến Tre gas power",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "vinh-long",
+   "name": "Duyên Hải – Định An",
+   "status": "operating",
+   "checked": false,
+   "lat": 9.57,
+   "lon": 106.53,
+   "ship": "50,000 DWT",
+   "role": "Power centre, general, container",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "vinh-long",
+   "name": "Trà Cú – Kim Sơn",
+   "status": "planned",
+   "checked": false,
+   "lat": 9.68,
+   "lon": 106.23,
+   "ship": "20,000 DWT",
+   "role": "General, liquid",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "vinh-long",
+   "name": "Vĩnh Thái",
+   "status": "relocate",
+   "checked": true,
+   "lat": 10.245,
+   "lon": 105.985,
+   "ship": "5,000 DWT",
+   "role": "Moves step by step to the old Mỹ Thuận ferry site",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "vinh-long",
+   "name": "Bình Minh",
+   "status": "operating",
+   "checked": false,
+   "lat": 10.045,
+   "lon": 105.83,
+   "ship": "20,000 DWT",
+   "role": "General cargo",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "can-tho",
+   "name": "Trần Đề (offshore)",
+   "status": "planned",
+   "checked": false,
+   "lat": 9.4,
+   "lon": 106.28,
+   "ship": "100,000 DWT · 160,000 DWT bulk",
+   "role": "Studied as the Mekong Delta's gateway port",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "can-tho",
+   "name": "Đại Ngãi",
+   "status": "planned",
+   "checked": false,
+   "lat": 9.73,
+   "lon": 106.08,
+   "ship": "20,000 DWT",
+   "role": "Long Phú power centre",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "can-tho",
+   "name": "Kế Sách",
+   "status": "planned",
+   "checked": false,
+   "lat": 9.83,
+   "lon": 105.97,
+   "ship": "20,000 DWT",
+   "role": "General, liquid",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "can-tho",
+   "name": "Hậu Giang",
+   "status": "operating",
+   "checked": false,
+   "lat": 9.96,
+   "lon": 105.86,
+   "ship": "20,000 DWT",
+   "role": "General, container; Cambodia transit",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "can-tho",
+   "name": "Cái Cui",
+   "status": "operating",
+   "checked": false,
+   "lat": 9.985,
+   "lon": 105.835,
+   "ship": "20,000 DWT",
+   "role": "Container hub of the Mekong Delta",
+   "tickers": [
+    "MVN"
+   ],
+   "projects": []
+  },
+  {
+   "port": "can-tho",
+   "name": "Hoàng Diệu, Bình Thủy",
+   "status": "relocate",
+   "checked": true,
+   "lat": 10.075,
+   "lon": 105.755,
+   "ship": "20,000 DWT",
+   "role": "Hoàng Diệu stays, no expansion; Bình Thủy terminals move out",
+   "tickers": [
+    "MVN"
+   ],
+   "projects": []
+  },
+  {
+   "port": "can-tho",
+   "name": "Trà Nóc, Ô Môn, Thốt Nốt",
+   "status": "operating",
+   "checked": false,
+   "lat": 10.12,
+   "lon": 105.7,
+   "ship": "20,000 DWT",
+   "role": "Industrial parks and power plants",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "an-giang",
+   "name": "Mỹ Thới, Bình Long",
+   "status": "operating",
+   "checked": false,
+   "lat": 10.335,
+   "lon": 105.47,
+   "ship": "10,000 DWT",
+   "role": "General, container",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "an-giang",
+   "name": "Rạch Giá",
+   "status": "operating",
+   "checked": false,
+   "lat": 10.01,
+   "lon": 105.07,
+   "ship": "3,000 DWT",
+   "role": "Ferries to Phú Quốc",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "an-giang",
+   "name": "Hòn Chông, Bình Trị, Bãi Nò",
+   "status": "operating",
+   "checked": false,
+   "lat": 10.16,
+   "lon": 104.6,
+   "ship": "15,000 DWT",
+   "role": "Cement, general, passengers",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "an-giang",
+   "name": "Phú Quốc",
+   "status": "operating",
+   "checked": false,
+   "lat": 10.22,
+   "lon": 103.95,
+   "ship": "225,000 GT cruise · 30,000 DWT",
+   "role": "Cruise, ferries, general",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "ca-mau",
+   "name": "Năm Căn",
+   "status": "operating",
+   "checked": false,
+   "lat": 8.76,
+   "lon": 105.0,
+   "ship": "5,000 DWT",
+   "role": "General, bulk, liquid",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "ca-mau",
+   "name": "Sông Đốc, Gành Hào",
+   "status": "planned",
+   "checked": false,
+   "lat": 9.04,
+   "lon": 104.82,
+   "ship": "3,000–5,000 DWT",
+   "role": "Local cargo and passengers",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "ca-mau",
+   "name": "Hòn Khoai",
+   "status": "construction",
+   "checked": false,
+   "lat": 8.43,
+   "lon": 104.83,
+   "ship": "250,000 DWT",
+   "role": "Dual-use port: defence and commerce",
+   "tickers": [],
+   "projects": []
+  },
+  {
+   "port": "ca-mau",
+   "name": "Vĩnh Hậu, biển Tây (LNG)",
+   "status": "planned",
+   "checked": false,
+   "lat": 9.1,
+   "lon": 105.8,
+   "ship": "150,000 DWT liquid",
+   "role": "Berths for Bạc Liêu and Cà Mau LNG power",
+   "tickers": [],
+   "projects": []
+  }
+ ],
+ "moves": [
+  {
+   "id": "hoang-dieu",
+   "name": "Hoàng Diệu terminal (Cấm river)",
+   "port": "hai-phong",
+   "kind": "Move out",
+   "certainty": "Under way",
+   "lat": 20.8665,
+   "lon": 106.688,
+   "when": "Final stage in late 2026; all 6 warehouses handed over by Oct 2026",
+   "to": "Chùa Vẽ, Tân Vũ, Lạch Huyện",
+   "to_ll": [
+    20.838,
+    106.8
+   ],
+   "tickers": [
+    "PHP"
+   ],
+   "detail": "Land goes to the Nguyễn Trãi bridge and a riverside city area. Rail line and customs code closed; only some cranes left to dismantle.",
+   "sources": [
+    "https://mekongasean.vn/di-doi-ben-hoang-dieu-tai-hai-phong-bai-toan-mat-bang-tai-san-va-di-san-61647.html"
+   ]
+  },
+  {
+   "id": "cam",
+   "name": "Other terminals on the Cấm river (Bạch Đằng bridge to Vật Cách)",
+   "port": "hai-phong",
+   "kind": "Move out",
+   "certainty": "In the plan, no date",
+   "lat": 20.868,
+   "lon": 106.715,
+   "when": "Step by step, following Hải Phòng's city plan",
+   "to": "Văn Úc zone",
+   "to_ll": [
+    20.7,
+    106.68
+   ],
+   "tickers": [
+    "PHP",
+    "DXP",
+    "VSC",
+    "HAH"
+   ],
+   "detail": "No expansion allowed. The decision names the river stretch, not companies; the tickers are listed companies with a terminal there (Chùa Vẽ, Đoạn Xá, Green Port, Hải An).",
+   "quote": "không phát triển mở rộng, từng bước di dời, chuyển đổi công năng"
+  },
+  {
+   "id": "sai-gon",
+   "name": "Sài Gòn river terminals (Tân Thuận and others)",
+   "port": "hcmc",
+   "kind": "Move out",
+   "certainty": "In the plan, no date",
+   "lat": 10.755,
+   "lon": 106.725,
+   "when": "City told the Construction department in Jul 2026 to draft the route; no date yet",
+   "to": "Hiệp Phước, Cát Lái – Phú Hữu, Cái Mép – Thị Vải",
+   "to_ll": [
+    10.63,
+    106.765
+   ],
+   "tickers": [
+    "SGP"
+   ],
+   "detail": "Tân Thuận is first in line because its land is needed for the Thủ Thiêm 4 bridge. Nhà Rồng – Khánh Hội has already been converted.",
+   "quote": "thực hiện di dời, chuyển đổi công năng",
+   "sources": [
+    "https://thanhnien.vn/tphcm-len-lo-trinh-di-doi-cang-bien-khoi-trung-tam-185260722094438925.htm",
+    "https://voh.com.vn/giao-thong/cang-tan-thuan-nam-trong-lo-trinh-di-doi-khoi-trung-tam-tp-ho-chi-minh-660826.html"
+   ]
+  },
+  {
+   "id": "tien-sa",
+   "name": "Tiên Sa",
+   "port": "da-nang",
+   "kind": "Convert",
+   "certainty": "Dated in the plan",
+   "lat": 16.122,
+   "lon": 108.213,
+   "when": "Starts 2030, step by step with Liên Chiểu",
+   "to": "Liên Chiểu",
+   "to_ll": [
+    16.148,
+    108.139
+   ],
+   "tickers": [
+    "CDN"
+   ],
+   "detail": "Becomes a tourism port; container and general cargo shifts to Liên Chiểu, where Da Nang Port has its own berth project.",
+   "quote": "Bắt đầu từ năm 2030, chuyển đổi công năng từng bước"
+  },
+  {
+   "id": "thuan-an",
+   "name": "Thuận An",
+   "port": "hue",
+   "kind": "Convert",
+   "certainty": "Dated in the plan",
+   "lat": 16.555,
+   "lon": 107.64,
+   "when": "Starts before 2030",
+   "to": "Phong Điền",
+   "to_ll": [
+    16.66,
+    107.5
+   ],
+   "tickers": [],
+   "detail": "Becomes a tourism port, in step with new berths at Phong Điền.",
+   "quote": "chuyển đổi công năng thành bến cảng du lịch từ trước năm 2030"
+  },
+  {
+   "id": "b12",
+   "name": "B12 petroleum terminal (Cái Lân)",
+   "port": "quang-ninh",
+   "kind": "Move out",
+   "certainty": "In the plan, no date",
+   "lat": 20.965,
+   "lon": 107.05,
+   "when": "Relocation plan still to be drawn up",
+   "to": "Not decided",
+   "to_ll": null,
+   "tickers": [
+    "PLX"
+   ],
+   "detail": "Petrolimex's terminal next to Hạ Long Bay. Earlier orders to move it were not carried out.",
+   "quote": "không phát triển mở rộng, xây dựng kế hoạch di dời",
+   "sources": [
+    "https://theleader.vn/vi-sao-petrolimex-van-chua-di-doi-cang-xang-dau-b12-d18368.html"
+   ]
+  },
+  {
+   "id": "ha-long-plants",
+   "name": "Cement and coal-power plant berths (Cái Lân)",
+   "port": "quang-ninh",
+   "kind": "Move out",
+   "certainty": "In the plan, no date",
+   "lat": 21.02,
+   "lon": 107.02,
+   "when": "Together with the plants",
+   "to": "Follows the plants",
+   "to_ll": null,
+   "tickers": [],
+   "detail": "Kept at today's size, then moved or given a new use when the plants move.",
+   "quote": "di dời hoặc chuyển đổi công năng cùng với lộ trình di dời các nhà máy"
+  },
+  {
+   "id": "nha-trang",
+   "name": "Nha Trang",
+   "port": "khanh-hoa",
+   "kind": "Convert",
+   "certainty": "In the plan, no date",
+   "lat": 12.205,
+   "lon": 109.215,
+   "when": "Province approved its green-port scheme in Nov 2026",
+   "to": "Passenger port on the same site",
+   "to_ll": null,
+   "tickers": [],
+   "detail": "The plan keeps only international passengers and marinas here. The province's scheme also moves the Mũi Chụt petroleum buoy out of the city centre.",
+   "sources": [
+    "https://thanhnien.vn/ben-cang-nha-trang-se-chuyen-thanh-cang-hanh-khach-quoc-te-chuyen-dung-theo-huong-xanh-18526110511035765.htm",
+    "https://www.tinnhanhchungkhoan.vn/khanh-hoa-phe-duyet-de-an-chuyen-doi-va-phat-trien-cang-xanh-post401086.html"
+   ]
+  },
+  {
+   "id": "binh-thuy",
+   "name": "Bình Thủy terminals",
+   "port": "can-tho",
+   "kind": "Move out",
+   "certainty": "In the plan, no date",
+   "lat": 10.085,
+   "lon": 105.745,
+   "when": "Step by step",
+   "to": "Not stated",
+   "to_ll": null,
+   "tickers": [],
+   "detail": "Only a berth combined with defence use stays. The neighbouring Hoàng Diệu port is kept and improved, without expansion.",
+   "quote": "từng bước di dời các bến cảng tại khu Bình Thủy"
+  },
+  {
+   "id": "vinh-thai",
+   "name": "Vĩnh Thái",
+   "port": "vinh-long",
+   "kind": "Move out",
+   "certainty": "In the plan, no date",
+   "lat": 10.25,
+   "lon": 105.975,
+   "when": "Step by step",
+   "to": "Old Mỹ Thuận ferry site (Tân Ngãi)",
+   "to_ll": [
+    10.275,
+    105.905
+   ],
+   "tickers": [],
+   "detail": "Same role at the new site: general, container, bulk, passengers.",
+   "quote": "từng bước di dời về vị trí phà Mỹ Thuận cũ"
+  },
+  {
+   "id": "ky-ha",
+   "name": "Kỳ Hà, Tam Giang",
+   "port": "da-nang",
+   "kind": "Convert",
+   "certainty": "In the plan, no date",
+   "lat": 15.475,
+   "lon": 108.69,
+   "when": "Step by step, with the gas project",
+   "to": "Gas-to-power port on the same site",
+   "to_ll": null,
+   "tickers": [],
+   "detail": "Becomes the port for the Cá Voi Xanh (Blue Whale) gas and power chain.",
+   "quote": "từng bước chuyển đổi công năng"
+  },
+  {
+   "id": "ben-thuy",
+   "name": "Bến Thủy, Cửa Hội",
+   "port": "nghe-an",
+   "kind": "Convert",
+   "certainty": "Under study",
+   "lat": 18.65,
+   "lon": 105.7,
+   "when": "Runs as is for now",
+   "to": "Local service and tourism port",
+   "to_ll": null,
+   "tickers": [
+    "NAP"
+   ],
+   "detail": "The plan only asks to study the change.",
+   "quote": "nghiên cứu chuyển đổi công năng thành bến dịch vụ, du lịch"
+  },
+  {
+   "id": "buoys",
+   "name": "Mooring buoys: HCMC rivers, Quy Nhơn, Liên Chiểu",
+   "port": "hcmc",
+   "kind": "Move out",
+   "certainty": "In the plan, no date",
+   "lat": 10.72,
+   "lon": 106.755,
+   "when": "As fixed berths are built",
+   "to": "Fixed berths nearby",
+   "to_ll": null,
+   "tickers": [
+    "QNP"
+   ],
+   "detail": "Buoy berths and transshipment areas are phased out as quays are built in the same area. At Quy Nhơn this goes with the port's expansion.",
+   "quote": "từng bước di dời theo lộ trình đầu tư xây dựng các bến cảng cứng"
+  },
+  {
+   "id": "cat-lai",
+   "name": "Cát Lái – Phú Hữu",
+   "port": "hcmc",
+   "kind": "Frozen",
+   "certainty": "In force",
+   "lat": 10.765,
+   "lon": 106.79,
+   "when": "Now",
+   "to": "Stays",
+   "to_ll": null,
+   "tickers": [
+    "CLL",
+    "TCL"
+   ],
+   "detail": "Not a relocation: the terminals stay, but the plan allows no expansion and no upgrade, so growth has to come from elsewhere.",
+   "quote": "khai thác với quy mô hiện hữu, không mở rộng, nâng cấp"
+  }
+ ]
+}
