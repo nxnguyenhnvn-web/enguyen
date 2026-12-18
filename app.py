@@ -417,19 +417,12 @@ with tab_stock:
         col.metric(f"{k} (w={weights[k]})", f"{sc:.0f}/100")
         with col.expander("Why", expanded=True):
             st.markdown(reasons_md(r["why"][k]))
-    allwhy = [w for k in r["why"] for w in r["why"][k]]
-    pos, neg = [t for s_, t in allwhy if s_ == "+"][:5], [t for s_, t in allwhy if s_ == "-"][:5]
-    st.info(f"**Verdict: {r['rating']} ({r['total']:.1f}/100).** "
-            f"Main supports: {'; '.join(pos) or 'none'}. Main risks: {'; '.join(neg) or 'none'}.")
-
     # --- fundamentals
     st.markdown(f"### Key ratios (TTM, {fa.get('period', 'n/a')})")
     if fa:
-        labels = {"pe": "P/E", "pb": "P/B", "ps": "P/S", "ev_ebitda": "EV/EBITDA", "roe": "ROE", "roa": "ROA",
-                  "roic": "ROIC", "gross_margin": "Gross margin", "net_margin": "Net margin", "de": "Debt/Equity",
+        labels = {"pe": "P/E", "pb": "P/B", "ps": "P/S", "ev_ebitda": "EV/EBITDA", "gross_margin": "Gross margin", "net_margin": "Net margin", "de": "Debt/Equity",
                   "current_ratio": "Current ratio", "quick_ratio": "Quick ratio", "cash_cycle": "Cash cycle (days)",
-                  "asset_turnover": "Asset turnover", "rev_growth": "Revenue growth YoY (TTM)",
-                  "eps_growth": "Earnings growth YoY (TTM)", "div_yield": "Dividend yield"}
+                  "asset_turnover": "Asset turnover", "div_yield": "Dividend yield"}
         pct_keys = A.PCT_KEYS | {"roic"}
         grid = st.columns(6)
         for i, (k, lb) in enumerate(labels.items()):
@@ -522,9 +515,8 @@ with tab_fc:
 - The model sees the last {lookback} candles: the stock is in a **{trend}** (price {s['close']:.2f} vs MA50 {s['ma50']:.2f}),
   3-month return {s['ret_3m']:+.1%}, annualised volatility {s['volatility']:.0%} → the P10–P90 band spans
   {(fc['high'][-1] - fc['low'][-1]) / last:.0%} of price.
-- Mean path ends at **{fc['mean'][-1]:.2f}** ({fc['exp_ret']:+.1%}); {sum(p[-1] > last for p in fc['paths'])}/{len(fc['paths'])} sampled paths finish above today's close.
-- Backtest: {'the model **beat** the random-walk benchmark' if beats else 'the model did **not** beat a random-walk benchmark'}
-  {'' if not summ else f"(MAPE {summ['mape']:.1%} vs {summ['naive_mape']:.1%}), direction right {summ['hit_rate']:.0%} of the time"} —
+- {sum(p[-1] > last for p in fc['paths'])}/{len(fc['paths'])} sampled paths finish above today's close.
+- Backtest: {'the model **beat** the random-walk benchmark' if beats else 'the model did **not** beat a random-walk benchmark'} —
   {'its signal gets more weight in the Forecast score.' if summ and summ['hit_rate'] >= .55 else 'so its signal is down-weighted in the Forecast score.'}
 """)
         if not bt.empty:

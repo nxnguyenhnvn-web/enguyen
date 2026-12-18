@@ -72,7 +72,9 @@ button.on{background:#2a1d14}
 #stats th{border:1px solid #05070b;padding:4px 9px;color:#fff;background:#1d2130;font-weight:700}
 #stats td{border:1px solid #05070b;padding:4px 9px;text-align:center;color:#fff;font-weight:600;background:#1a1d2b}
 #stats td.good{background:#1d5c4a} #stats td.bad{background:#5c1a22}
-@media(max-width:700px){#stats{display:none}}
+@media(max-width:700px){#stats{position:static;display:block;background:none} #stats tbody{display:flex;flex-wrap:wrap}
+  #stats tr{flex:1 1 45%;display:flex;border:1px solid #05070b;background:#1a1d2b} #stats tr:first-child,#stats .st{display:none}
+  #stats td{border:0;flex:1;text-align:left;padding:4px 8px} #stats td:last-child{text-align:right;flex:none}}
 </style></head><body>
 <div id="bar">
   <div class="grp" id="ranges"></div>
@@ -148,7 +150,7 @@ function build(keepRange){
   const el=document.getElementById("chart"), w=el.clientWidth;
   if(w<50){chart=null;return}  // hidden Streamlit tab: wait until visible (see ResizeObserver below)
   const nSub=SUBS.filter(s=>S.subs[s[0]]).length;
-  const barH=document.getElementById("bar").offsetHeight, total=Math.max(300,H-barH-4);
+  const barH=document.getElementById("bar").offsetHeight, under=TEST&&innerWidth<=700?document.getElementById("stats").offsetHeight:0, total=Math.max(300,H-barH-under-4);
   const subH=nSub?Math.max(60,Math.min(130,Math.floor(total*0.45/nSub))):0;  // price pane keeps >= 55%
   el.style.height=total+"px";
   chart=LC.createChart(el,{width:w,height:total,layout:{background:{color:TEST?"#131620":"#11141c"},textColor:"#9aa0ab",fontSize:11,
@@ -220,7 +222,7 @@ function build(keepRange){
   if(prev) chart.timeScale().setVisibleLogicalRange(prev); else setRange(curRange);
   draw(bars.length-1); setTimeout(()=>draw(bars.length-1),50);  // again once panes have their heights
 }
-document.getElementById("stats").innerHTML=(TEST?"<tr><th>Metric</th><th>Status</th><th>Value</th></tr>":"")+D.table.map(([k,s,v,c])=>`<tr><td>${k}</td><td class="${c}">${s}</td><td>${v}</td></tr>`).join("");
+document.getElementById("stats").innerHTML=(TEST?"<tr><th>Metric</th><th>Status</th><th>Value</th></tr>":"")+D.table.map(([k,s,v,c])=>`<tr><td>${k}</td><td class="st ${c}">${s}</td><td>${v}</td></tr>`).join("");
 let lastW=0;
 new ResizeObserver(()=>{const w=document.getElementById("chart").clientWidth;
   if(w<50||w==lastW)return; lastW=w;

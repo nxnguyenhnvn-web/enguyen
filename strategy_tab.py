@@ -179,13 +179,10 @@ def render(sym: str, res: dict, bench: pd.DataFrame | None = None):
     label, text = _today(sym, bt["state"], days)
     colour = {"ENTER": "#00a862", "HOLD": "#1f6feb", "EXIT": "#d81222", "WAIT": "#4a5060"}[label]
     st.markdown(f"<span style='background:{colour};color:#fff;padding:2px 10px;font-weight:700'>{label}</span> "
-                f"<b>{sym}</b> after the close of {days[-1]}: {text}.<br><span style='color:#9aa0ab'>{S.describe(p)}</span>",
+                f"<b>{sym}</b> after the close of {days[-1]}: {text}.",
                 unsafe_allow_html=True)
     _score_panel(sym, sig, p)
 
-    figures = [("Net profit", _num(m["net"], "{:+.1%}")), ("Buy and hold", _num(hm["net"], "{:+.1%}")), ("Profit factor", _num(m["pf"])),
-             ("Win rate", _num(m["win"], "{:.0%}")), ("Max drawdown", _num(m["dd"], "{:.1%}")), ("Sharpe", _num(m["sharpe"])),
-             ("Sortino", _num(m["sortino"])), ("Trades", str(m["trades"]))]
     warn = "Few trades" if m["trades"] < 10 else "None"
     table = [("Trades", "ON", str(m["trades"]), "good"), ("Longs", "READY", "Enabled", "good"), ("Shorts", "OFF", "Not allowed", "bad"),
              ("Warnings", "CHECK" if warn != "None" else "OK", warn, "bad" if warn != "None" else "good")]
@@ -195,8 +192,6 @@ def render(sym: str, res: dict, bench: pd.DataFrame | None = None):
     score = sig.score().iloc[start:end]
     C.render(sig.d.iloc[start:], sym, height=640, default_range="1Y", key="strategy", markers=_markers(bt, days), table=table,
              colors=[BULL if x >= p["score_in"] else BEAR if x <= p["score_out"] else FLAT for x in score])
-    for c, (n, v) in zip(st.columns(8), figures):
-        c.metric(n, v)
     st.caption("Orders fill at the next open, shares can be sold from T+3, fees and the 0.1% sale tax are included, long only. "
                "Blue arrow = buy with the price, purple arrow = sell with the result. The reason for each sale is under Trades. "
                f"Candle colour follows the indicator score: green {p['score_in']} or more, red {p['score_out']} or less, grey between. Drag or scroll the chart to zoom.")
