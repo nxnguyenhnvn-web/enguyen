@@ -21,7 +21,7 @@ NUMBERS = {"fast": ("Fast MA", 2, 200, 1), "slow": ("Slow MA", 5, 300, 1), "long
            "st_k": ("Supertrend factor", 1.0, 10.0, .5), "bb_n": ("Bollinger length", 5, 100, 1), "bb_k": ("Bollinger width", 1.0, 4.0, .1),
            "window": ("Rules may be N sessions apart", 1, 20, 1), "score_in": ("Score to buy", 10, 100, 5), "score_out": ("Score to sell", 0, 90, 5), "atr": ("Trailing stop, × ATR", 0.0, 15.0, .5),
            "fee": ("Brokerage fee, % a side", 0.0, 1.0, .05)}
-CUSTOM = "Custom"
+CUSTOM, MODES = "Custom", ["Buy / Sell", "Long / Short"]
 BULL, BEAR, FLAT = "#3fdca0", "#f23645", "#6b7080"
 # Fixed test, 18 Dec 2021 to 18 Dec 2026, 20 transport and port stocks with enough history, costs included; medians per stock:
 # total return, largest fall, profit factor, win rate of all trades, stocks that made money, stocks that beat buy and hold
@@ -34,6 +34,8 @@ RECORD = [("Trend following", .241, .366, 1.77, .397, 14, 11), ("Buy the dip in 
 def _put(p: dict):
     """Write a rule set into the widgets (call before they are drawn)."""
     for k, v in p.items():
+        if k == "short":                       # the mode is the user's choice, not part of a rule set
+            continue
         if k == "all":
             v = "All" if v else "Any"
         elif k in NUMBERS:
@@ -63,12 +65,15 @@ def _use(p: dict):
 def _controls() -> dict:
     if "sb_entry" not in st.session_state:
         st.session_state["sb_preset"] = next(iter(S.PRESETS))
+        st.session_state["sb_mode"] = MODES[0]
         _preset()
     # widgets that were off screen lose their value; write it back so that it survives
-    for k in ("preset", "all", "entry", "exit", *LIMITS, *NUMBERS):
+    for k in ("preset", "mode", "all", "entry", "exit", *LIMITS, *NUMBERS):
         st.session_state[f"sb_{k}"] = st.session_state[f"sb_{k}"]
     a, b, c = st.columns([2, 3, 3])
     a.selectbox("Strategy", [*S.PRESETS, CUSTOM], key="sb_preset", on_change=_preset)
+    a.segmented_control("Mode", MODES, key="sb_mode", help="Buy / Sell: buy shares, then sell them, as on the Vietnamese market. "
+                        "Long / Short: also bets on falling prices")
     a.segmented_control("Entry needs", ["All", "Any"], key="sb_all", on_change=_custom, help="All = every entry rule, Any = one is enough")
     b.multiselect("Entry rules", list(S.ENTRY), format_func=S.ENTRY.get, key="sb_entry", on_change=_custom)
     c.multiselect("Exit rules (any one)", list(S.EXIT), format_func=S.EXIT.get, key="sb_exit", on_change=_custom)
@@ -79,34 +84,46 @@ def _controls() -> dict:
         for i, (k, (label, lo, hi, step)) in enumerate(NUMBERS.items()):
             cols[i % 5].number_input(label, lo, hi, step=step, key=f"sb_{k}", on_change=_custom)
     g = lambda k: st.session_state[f"sb_{k}"]
-    return {k: (g("all") != "Any") if k == "all" else g(k) for k in S.config()}
+    return {k: g("all") != "Any" if k == "all" else g("mode") == MODES[1] if k == "short" else g(k) for k in S.config()}
 
 
 def _num(v, f="{:.2f}"):
     return "–" if v is None or math.isnan(v) else f.format(v)
 
 
-def _markers(bt: dict, days: list[str]) -> list[dict]:
-    out = []
+def _markers(bt: dict, days: list[str], short: bool) -> list[dict]:
+    """Arrow with a word, and next to it the price (opening) or the result (closing)."""
+    out, blue, violet = [], "#3f7fff", "#c71fff"
+
+    def add(i, below, colour, word, note, tone):
+        pos = "belowBar" if below else "aboveBar"
+        out.append({"time": days[i], "position": pos, "color": colour, "shape": "arrowUp" if below else "arrowDown", "text": word})
+        out.append({"time": days[i], "position": pos, "color": tone, "shape": "circle", "size": 0, "text": note})
+
     for t in bt["trades"]:
-        out.append({"time": days[t["in"]], "position": "belowBar", "color": "#3f6fff", "shape": "arrowUp", "text": "long"})
-        out.append({"time": days[t["in"]], "position": "belowBar", "color": "#b2b5be", "shape": "circle", "size": 0, "text": f"{t['buy']:.2f}"})
+        up, tone = t["side"] > 0, BULL if t["ret"] > 0 else BEAR
+        add(t["in"], up, blue if up else BEAR, ("long" if up else "short") if short else "Buy", f"{t['buy']:.2f}", "#b2b5be")
         if not t["open"]:
-            out.append({"time": days[t["out"]], "position": "aboveBar", "color": "#c71fff", "shape": "arrowDown", "text": "exit long"})
-            out.append({"time": days[t["out"]], "position": "aboveBar", "color": BULL if t["ret"] > 0 else BEAR, "shape": "circle", "size": 0,
-                        "text": f"{t['ret']:+.1%}"})
+            add(t["out"], not up, violet if short else tone, ("exit long" if up else "exit short") if short else "Sell", f"{t['ret']:+.1%}", tone)
     return sorted(out, key=lambda m: m["time"])
 
 
-def _today(sym: str, state: dict, days: list[str]) -> tuple[str, str]:
+def _today(sym: str, state: dict, days: list[str], short: bool) -> tuple[str, str]:
     """(label, explanation) of what the rules say after the latest close."""
-    if state["pos"] == "in":
-        s = f"in since {days[state['since']]} at {state['price']:.2f}"
+    if state["pos"] != "out":
+        up = state["pos"] == "in"
+        s = f"{'bought' if up else 'sold short'} on {days[state['since']]} at {state['price']:.2f}"
         if state["sell_next"]:
-            return "EXIT", f"{s}; exit condition met ({state['why'].lower()}), sale at the next open the shares can be sold"
+            turn = ", then the other way round" if state["buy_next"] or state["short_next"] else ""
+            when = "at the first open the shares can be sold" if up else "at the next open"
+            return ("EXIT LONG" if up else "EXIT SHORT") if short else "SELL", f"{s}; {state['why'].lower()} met, close {when}{turn}"
         s += "".join(f", {n} {state[k]:.2f}" for k, n in (("stop", "stop now"), ("target", "target")) if state.get(k))
-        return "HOLD", s
-    return ("ENTER", "entry rules met on the last close, purchase at the next open") if state["buy_next"] else ("WAIT", "no position, entry rules not met")
+        return ("HOLD LONG" if up else "HOLD SHORT") if short else "HOLD", s
+    if state["buy_next"]:
+        return "LONG" if short else "BUY", "entry rules met on the last close, buy at the next open"
+    if state["short_next"]:
+        return "SHORT", "exit rules met on the last close, sell short at the next open"
+    return "WAIT", "no position, entry rules not met"
 
 
 def _legal(p: dict) -> str | None:
@@ -114,6 +131,8 @@ def _legal(p: dict) -> str | None:
         return "Choose at least one entry rule."
     if not p["exit"] and not p["atr"] and not any(p[k] for k in LIMITS):
         return "Choose an exit rule, or set a stop, a target or a longest hold."
+    if p["short"] and not p["exit"]:
+        return "Long / Short needs an exit rule: it also opens the shorts."
     if p["fast"] >= p["slow"]:
         return "The fast MA must be shorter than the slow MA."
     if "score" in p["entry"] and "score" in p["exit"] and p["score_out"] >= p["score_in"]:
@@ -145,7 +164,7 @@ def _record():
     n = lambda v: "–" if pd.isna(v) else f"{v:.0f} of 20"
     st.dataframe(o.style.format({"Return": "{:+.0%}", "Largest fall": "{:.0%}", "Profit factor": "{:.2f}", "Win rate": "{:.0%}", "Made money": n,
                                  "Beat buy and hold": n}, na_rep="–"), hide_index=True, use_container_width=True)
-    st.caption("December 2021 to December 2026, 20 transport and port stocks, middle stock of each test, costs included. The settings of the score were "
+    st.caption("December 2021 to December 2026, 20 transport and port stocks, middle stock of each test, Buy / Sell mode, costs included. The settings of the score were "
                "chosen on other stocks and earlier years, so this is a fair test, and it did not pass: more indicators did not give better "
                "trades. Trend following earned about the same as buy and hold with smaller falls. On 88 stocks outside the sector it lost 5%, "
                "the same as buy and hold. Past results do not promise future ones.")
@@ -176,25 +195,34 @@ def render(sym: str, res: dict, bench: pd.DataFrame | None = None):
     m, hv = S.stats(bt), S.hold(sig, start, end, p["fee"])
     hm = S._risk(hv)
 
-    label, text = _today(sym, bt["state"], days)
-    colour = {"ENTER": "#00a862", "HOLD": "#1f6feb", "EXIT": "#d81222", "WAIT": "#4a5060"}[label]
+    short = p["short"]
+    label, text = _today(sym, bt["state"], days, short)
+    colour = ("#00a862" if label in ("BUY", "LONG") else "#4a5060" if label == "WAIT" else "#1f6feb" if label.startswith("HOLD") else "#d81222")
     st.markdown(f"<span style='background:{colour};color:#fff;padding:2px 10px;font-weight:700'>{label}</span> "
                 f"<b>{sym}</b> after the close of {days[-1]}: {text}.",
                 unsafe_allow_html=True)
     _score_panel(sym, sig, p)
 
     warn = "Few trades" if m["trades"] < 10 else "None"
-    table = [("Trades", "ON", str(m["trades"]), "good"), ("Longs", "READY", "Enabled", "good"), ("Shorts", "OFF", "Not allowed", "bad"),
-             ("Warnings", "CHECK" if warn != "None" else "OK", warn, "bad" if warn != "None" else "good")]
+    table = [("Trades", "ON", str(m["trades"]), "good")]
+    if short:
+        n_up = sum(t["side"] > 0 for t in bt["trades"])
+        table += [("Longs", "READY", str(n_up), "good"), ("Shorts", "READY", str(len(bt["trades"]) - n_up), "bad")]
+    else:
+        last = bt["state"].get("price")
+        table += [("Signal", label, f"from {last:.2f}" if last else "None", "good" if label in ("BUY", "HOLD") else "bad" if label == "SELL" else "")]
+    table += [("Warnings", "CHECK" if warn != "None" else "OK", warn, "bad" if warn != "None" else "good")]
     pct = lambda v: _num(v * 100)
     table += [(n, "", v, "") for n, v in (("Net Profit %", pct(m["net"])), ("Buy and Hold %", pct(hm["net"])), ("Profit Factor", _num(m["pf"])),
               ("Win Rate %", pct(m["win"])), ("Max Drawdown %", pct(m["dd"])), ("Sharpe", _num(m["sharpe"])), ("Sortino", _num(m["sortino"])))]
     score = sig.score().iloc[start:end]
-    C.render(sig.d.iloc[start:], sym, height=640, default_range="1Y", key="strategy", markers=_markers(bt, days), table=table,
+    C.render(sig.d.iloc[start:], sym, height=640, default_range="1Y", key="strategy", markers=_markers(bt, days, short), table=table,
              colors=[BULL if x >= p["score_in"] else BEAR if x <= p["score_out"] else FLAT for x in score])
-    st.caption("Orders fill at the next open, shares can be sold from T+3, fees and the 0.1% sale tax are included, long only. "
-               "Blue arrow = buy with the price, purple arrow = sell with the result. The reason for each sale is under Trades. "
-               f"Candle colour follows the indicator score: green {p['score_in']} or more, red {p['score_out']} or less, grey between. Drag or scroll the chart to zoom.")
+    st.caption("Orders fill at the next open, shares can be sold from T+3, fees and the 0.1% sale tax are included. "
+               + ("**Shorts are a what-if:** ordinary investors in Vietnam generally cannot sell borrowed shares, and the cost of borrowing is "
+                  "not included. A short opens when an exit rule is met and closes when the entry rules are met. " if short else
+                  "The reason for each sale is under Trades. ")
+               + f"Candle colour follows the indicator score: green {p['score_in']} or more, red {p['score_out']} or less, grey between.")
 
     idx = pd.to_datetime(sig.d["time"].iloc[start:end]).values
     eq, ho = pd.Series(bt["equity"], index=idx), pd.Series(hv, index=idx)
@@ -211,10 +239,12 @@ def render(sym: str, res: dict, bench: pd.DataFrame | None = None):
     with t1:
         _finder(sym, sig, days, PERIODS[span], p["fee"], end)
     with t2:
+        a1, a2, b1, b2 = ("Opened", "Open price", "Closed", "Close price") if short else ("Buy date", "Buy", "Sell date", "Sell")
         if bt["trades"]:
-            td = pd.DataFrame([{"Buy date": days[t["in"]], "Buy": t["buy"], "Sell date": "" if t["open"] else days[t["out"]], "Sell": t["sell"],
+            td = pd.DataFrame([{**({"Side": "Long" if t["side"] > 0 else "Short"} if short else {}), a1: days[t["in"]], a2: t["buy"],
+                                b1: "" if t["open"] else days[t["out"]], b2: t["sell"],
                                 "Result": t["ret"], "Sessions": t["out"] - t["in"], "Reason": t["why"]} for t in reversed(bt["trades"])])
-            st.dataframe(td.style.format({"Buy": "{:.2f}", "Sell": "{:.2f}", "Result": "{:+.1%}"}).map(
+            st.dataframe(td.style.format({a2: "{:.2f}", b2: "{:.2f}", "Result": "{:+.1%}"}).map(
                 lambda v: f"color:{'#00c076' if v > 0 else '#ff3b4e'}", subset=["Result"]), hide_index=True, use_container_width=True)
             st.download_button("Download trades", td.to_csv(index=False).encode("utf-8-sig"), f"trades_{sym}.csv", "text/csv", key="sb_csv")
         else:
@@ -228,7 +258,7 @@ def render(sym: str, res: dict, bench: pd.DataFrame | None = None):
             a0 = max(0, len(g.c) - PERIODS[span])
             x = S.run(g, p, a0)
             y, ds = S.stats(x), pd.to_datetime(g.d["time"]).dt.strftime("%Y-%m-%d").tolist()
-            rows.append({"Ticker": s, "Now": _today(s, x["state"], ds)[0], "Score": g.score().iloc[-1], "Net profit": y["net"], "Buy and hold": S._risk(S.hold(g, a0, len(g.c), p["fee"]))["net"],
+            rows.append({"Ticker": s, "Now": _today(s, x["state"], ds, short)[0], "Score": g.score().iloc[-1], "Net profit": y["net"], "Buy and hold": S._risk(S.hold(g, a0, len(g.c), p["fee"]))["net"],
                          "Max drawdown": y["dd"], "Sharpe": y["sharpe"], "Win rate": y["win"], "Trades": y["trades"]})
         o = pd.DataFrame(rows).sort_values("Sharpe", ascending=False, na_position="last")
         st.dataframe(o.style.format({"Score": "{:.0f}", "Net profit": "{:+.0%}", "Buy and hold": "{:+.0%}", "Max drawdown": "{:.0%}", "Sharpe": "{:.2f}", "Win rate": "{:.0%}"},
@@ -238,7 +268,7 @@ def render(sym: str, res: dict, bench: pd.DataFrame | None = None):
 
 
 def _finder(sym: str, sig, days: list[str], n: int, fee: float, end: int):
-    st.caption("Tries several hundred rule sets. They are ranked on the first 70% of the period only; the last 30% was not used for "
+    st.caption("Tries several hundred rule sets in Buy / Sell mode. They are ranked on the first 70% of the period only; the last 30% was not used for "
                "the choice, so the “unseen” columns are the ones to judge by.")
     if st.button(f"Find the best entry and exit for {sym}", type="primary", key="sb_find"):
         st.session_state["sb_found"] = (sym, n)

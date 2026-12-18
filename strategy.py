@@ -1,4 +1,4 @@
-"""Entry / exit rule tester for Vietnamese stocks (daily bars, long only). No Streamlit code in here.
+"""Entry / exit rule tester for Vietnamese stocks (daily bars). No Streamlit code in here.
 
 How a trade is simulated
   * A rule is checked on the close; the order is filled at the NEXT session's open, so nothing looks ahead.
@@ -6,6 +6,8 @@ How a trade is simulated
   * Stop, target and trailing stop work inside the day once the shares can be sold; a gap through the level fills at the open.
     If stop and target are both touched on one day, the stop is taken.
   * A day locked at the price limit (one price all day) or without volume cannot be traded.
+  * With short=True the exit rules also open a short position and the entry rules close it. Stops mirror those of a purchase. A short
+    can be closed from the next session; the cost of borrowing the shares is not included.
   * Costs: brokerage fee on both sides and the 0.1% tax on every sale.
 """
 from __future__ import annotations
@@ -53,7 +55,7 @@ PRESETS = {
 
 def config(**kw) -> dict:
     """Complete rule set. stop, target, trail in %, 0 = off; days = longest holding time, 0 = off."""
-    c = {"entry": [], "exit": [], "all": True, "window": 3, "stop": 0, "target": 0, "trail": 0, "days": 0, "atr": 0.0, "fee": .15, **PARAMS}
+    c = {"entry": [], "exit": [], "all": True, "window": 3, "stop": 0, "target": 0, "trail": 0, "days": 0, "atr": 0.0, "fee": .15, "short": False, **PARAMS}
     c.update(kw)
     return c
 
@@ -223,48 +225,66 @@ def run(sig: Signals, p: dict, start: int = 0, end: int | None = None) -> dict:
     o, h, l, c = (sig.d[x].tolist() for x in ("open", "high", "low", "close"))
     v, ka, atr = sig.d["volume"].tolist(), p["atr"], sig.atr().tolist()
     buy, sell = sig.entries(p), sig.exits(p)
+    fresh = sell & ~np.r_[True, sell[:-1]]                       # a short opens only on the day the exit rules are first met
     fee, stop, target, trail, limit = p["fee"] / 100, p["stop"] / 100, p["target"] / 100, p["trail"] / 100, int(p["days"])
-    cash, shares, trades, eq = 1.0, 0.0, [], []
-    want_in = want_out = False
+    cash, n, side, trades, eq = 1.0, 0.0, 0, [], []              # n shares, side +1 bought, -1 sold short, 0 none
+    want, want_out = 0, False                                    # position to open / to close at the next open
     why, ei, ep, peak, spent = "", 0, 0.0, 0.0, 0.0
+
+    def worth(px, close=False):
+        if side > 0:
+            return n * px * ((1 - fee - TAX) if close else 1)
+        return max(spent + n * ep * (1 - fee - TAX) - n * px * ((1 + fee) if close else 1), 1e-9)
+
+    def levels(i):
+        """(stop, target) prices in force; None = not set."""
+        s = ([ep * (1 - side * stop)] if stop else []) + ([peak * (1 - side * trail)] if trail else []) + ([peak - side * ka * atr[i]] if ka else [])
+        return (max(s) if side > 0 else min(s)) if s else None, ep * (1 + side * target) if target else None
+
     for i in range(start, end):
         pc = c[i - 1] if i else o[i]
         locked = not v[i] or (h[i] == l[i] and abs(c[i] / pc - 1) > .04)
-        if shares and i - ei >= SETTLE and not locked:
+        if side and not locked and i - ei >= (SETTLE if side > 0 else 1):
             px = 0.0
             if want_out:
                 px = o[i]
             else:
-                low = max(ep * (1 - stop) if stop else 0, peak * (1 - trail) if trail else 0, peak - ka * atr[i - 1] if ka else 0)
-                high = ep * (1 + target) if target else math.inf
-                if low and l[i] <= low:
-                    px = min(o[i], low)
-                    why = "Stop" if stop and low == ep * (1 - stop) else "Trailing stop"
-                elif h[i] >= high:
-                    px, why = max(o[i], high), "Target"
+                st, tg = levels(i - 1)
+                if st and (l[i] <= st if side > 0 else h[i] >= st):
+                    px = min(o[i], st) if side > 0 else max(o[i], st)
+                    why = "Stop" if stop and st == ep * (1 - side * stop) else "Trailing stop"
+                elif tg and (h[i] >= tg if side > 0 else l[i] <= tg):
+                    px, why = max(o[i], tg) if side > 0 else min(o[i], tg), "Target"
+                want = 0 if px else want
             if px:
-                cash = shares * px * (1 - fee - TAX)
-                trades.append({"in": ei, "out": i, "buy": ep, "sell": px, "ret": cash / spent - 1, "why": why, "open": False})
-                shares, want_out, want_in = 0.0, False, False
-        elif want_in and not shares and not locked:
-            ep, ei, peak, spent = o[i], i, o[i], cash
-            shares, cash, want_in = cash * (1 - fee) / ep, 0.0, False
-        if shares:
-            peak = max(peak, c[i])
+                cash = worth(px, True)
+                trades.append({"in": ei, "out": i, "buy": ep, "sell": px, "ret": cash / spent - 1, "why": why, "open": False, "side": side})
+                side, want_out = 0, False
+                if not p["short"]:
+                    want = 0
+                elif want:                                       # turn round at the same open
+                    side, ep, ei, peak, spent = want, o[i], i, o[i], cash
+                    n, want = cash * (1 - fee) / ep if side > 0 else cash / ep, 0
+        elif want and not side and not locked:
+            side, ep, ei, peak, spent = want, o[i], i, o[i], cash
+            n, want = cash * (1 - fee) / ep if side > 0 else cash / ep, 0
+        if side:
+            peak = max(peak, c[i]) if side > 0 else min(peak, c[i])
             if not want_out:
-                if sell[i]:
-                    want_out, why = True, "Exit rule"
+                if sell[i] if side > 0 else buy[i] and not sell[i]:
+                    want_out, why = True, "Exit rule" if side > 0 else "Entry rule"
+                    want = -side if p["short"] else 0
                 elif limit and i - ei + 1 >= limit:
                     want_out, why = True, "Time limit"
         else:
-            want_in = bool(buy[i]) and not sell[i]
-        eq.append(cash + shares * c[i])
-    state = {"pos": "in" if shares else "out", "buy_next": want_in, "sell_next": want_out, "why": why if want_out else ""}
-    if shares:
-        low = max(ep * (1 - stop) if stop else 0, peak * (1 - trail) if trail else 0, peak - ka * atr[end - 1] if ka else 0)
-        state |= {"since": ei, "price": ep, "stop": low or None, "target": ep * (1 + target) if target else None}
-        trades.append({"in": ei, "out": end - 1, "buy": ep, "sell": c[end - 1], "ret": shares * c[end - 1] / spent - 1,
-                       "why": "Still open", "open": True})
+            want = 1 if buy[i] and not sell[i] else -1 if p["short"] and fresh[i] else 0
+        eq.append(worth(c[i]) if side else cash)
+    state = {"pos": {1: "in", 0: "out", -1: "short"}[side], "buy_next": want > 0, "short_next": want < 0, "sell_next": want_out, "why": why if want_out else ""}
+    if side:
+        st, tg = levels(end - 1)
+        state |= {"since": ei, "price": ep, "stop": st, "target": tg}
+        trades.append({"in": ei, "out": end - 1, "buy": ep, "sell": c[end - 1], "ret": worth(c[end - 1]) / spent - 1,
+                       "why": "Still open", "open": True, "side": side})
     return {"trades": trades, "equity": np.array(eq), "state": state, "start": start, "end": end}
 
 
