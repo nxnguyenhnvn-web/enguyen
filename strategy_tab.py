@@ -22,7 +22,7 @@ NUMBERS = {"fast": ("Fast MA", 2, 200, 1), "slow": ("Slow MA", 5, 300, 1), "long
            "window": ("Rules may be N sessions apart", 1, 20, 1), "score_in": ("Score to buy", 10, 100, 5), "score_out": ("Score to sell", 0, 90, 5), "atr": ("Trailing stop, × ATR", 0.0, 15.0, .5),
            "fee": ("Brokerage fee, % a side", 0.0, 1.0, .05)}
 CUSTOM, MODES = "Custom", ["Buy / Sell", "Long / Short"]
-BULL, BEAR = "#3fdca0", "#f23645"
+BULL, BEAR, FLAT = "#3fdca0", "#f23645", "#9a9ea8"
 # Fixed test, 18 Dec 2021 to 18 Dec 2026, 20 transport and port stocks with enough history, costs included; medians per stock:
 # total return, largest fall, profit factor, win rate of all trades, stocks that made money, stocks that beat buy and hold
 RECORD = [("Trend following", .241, .366, 1.77, .397, 14, 11), ("Buy the dip in an uptrend", .009, .186, 1.17, .454, 12, 7),
@@ -201,8 +201,13 @@ def render(sym: str, res: dict, bench: pd.DataFrame | None = None):
     short = p["short"]
     label, text = _today(sym, bt["state"], days, short)
     colour = ("#00a862" if label in ("BUY", "LONG") else "#4a5060" if label == "WAIT" else "#1f6feb" if label.startswith("HOLD") else "#d81222")
+    now = pd.Timestamp.now(tz="Asia/Ho_Chi_Minh")             # prices are kept for up to an hour, so the 15:00 close is certain from 16:00
+    early = days[-1] == f"{now:%Y-%m-%d}" and now.hour < 16
+    if early:
+        text = text.replace("on the last close", "on the latest price")
     st.markdown(f"<span style='background:{colour};color:#fff;padding:2px 10px;font-weight:700'>{label}</span> "
-                f"<b>{sym}</b> after the close of {days[-1]}: {text}.",
+                f"<b>{sym}</b> {'so far on' if early else 'after the close of'} {days[-1]}: {text}."
+                + (" <span style='color:#e9e337'>Not final: check again after 16:00.</span>" if early else ""),
                 unsafe_allow_html=True)
     _score_panel(sym, sig, p)
 
@@ -218,10 +223,13 @@ def render(sym: str, res: dict, bench: pd.DataFrame | None = None):
     pct = lambda v: _num(v * 100)
     table += [(n, "", v, "") for n, v in (("Net Profit %", pct(m["net"])), ("Buy and Hold %", pct(hm["net"])), ("Profit Factor", _num(m["pf"])),
               ("Win Rate %", pct(m["win"])), ("Max Drawdown %", pct(m["dd"])), ("Sharpe", _num(m["sharpe"])), ("Sortino", _num(m["sortino"])))]
-    C.render(sig.d.iloc[start:], sym, height=640, default_range="1Y", key="strategy", markers=_markers(bt, days, short), table=table)
+    # Long / Short: candles show the indicator score; Buy / Sell keeps the usual green up, red down
+    tint = [BULL if x >= p["score_in"] else BEAR if x <= p["score_out"] else FLAT for x in sig.score().iloc[start:end]] if short else None
+    C.render(sig.d.iloc[start:], sym, height=640, default_range="1Y", key="strategy", markers=_markers(bt, days, short), table=table, colors=tint)
     st.caption("Orders fill at the next open, shares can be sold from T+3, fees and the 0.1% sale tax are included. "
                + ("**Shorts are a what-if:** ordinary investors in Vietnam generally cannot sell borrowed shares, and the cost of borrowing is "
-                  "not included. A short opens when an exit rule is met and closes when the entry rules are met. " if short else
+                  "not included. A short opens when an exit rule is met and closes when the entry rules are met. "
+                  f"Candle colour is the indicator score: green {p['score_in']} or more, red {p['score_out']} or less, grey between." if short else
                   "The reason for each sale is under Trades."))
 
     idx = pd.to_datetime(sig.d["time"].iloc[start:end]).values
