@@ -24,7 +24,7 @@ import strategy_tab as SB
 import thesis as TH
 import volume_tab as VT
 
-st.set_page_config(page_title="enguyen · VN Transport & Ports", page_icon="⚓", layout="wide")
+st.set_page_config(page_title="enguyen · VN Transport & Ports", page_icon=os.path.join(os.path.dirname(os.path.abspath(__file__)), "bull.png"), layout="wide")
 # FireAnt / HOSE board convention: green up, red down, yellow reference, purple ceiling, cyan floor
 UP, DOWN, NEUTRAL, REF, CEIL, FLOOR = "#00c076", "#ff3b4e", "#787b86", "#f0b90b", "#d05cf2", "#1fc8e6"
 BAND = {"hose": .07, "hnx": .10, "upcom": .15}  # daily price limits
@@ -486,9 +486,10 @@ with tab_stock:
 
 # ------------------------------------------------------------------ forecast & backtest
 with tab_fc:
-    sym_f = st.selectbox("Ticker", list(res), key="fc_sym")
+    traded = {s: float((r["d"]["close"] * r["d"]["volume"]).tail(60).mean()) for s, r in res.items()}
+    sym_f = st.selectbox("Ticker", list(res), index=list(res).index(max(traded, key=traded.get)), key="fc_sym")
     rf = res[sym_f]
-    SB.render(sym_f, res)
+    SB.render(sym_f, res, load_index())
     st.markdown("### Price forecast")
     st.caption(f"Horizon {horizon} sessions · lookback {lookback} · {paths} paths · {windows} backtest windows. "
                "The model samples possible future price paths from the recent candles.")

@@ -18,19 +18,31 @@ import pandas as pd
 
 SETTLE, TAX, YEAR = 3, .001, 250
 PARAMS = {"fast": 20, "slow": 50, "long": 200, "rsi_n": 14, "rsi_lo": 35, "rsi_hi": 70, "high_n": 20, "low_n": 10,
-          "vol_x": 1.5, "st_n": 10, "st_k": 3.0, "bb_n": 20, "bb_k": 2.0}
+          "vol_x": 1.5, "st_n": 10, "st_k": 3.0, "bb_n": 20, "bb_k": 2.0, "score_in": 65, "score_out": 30}
+
+# The score: ten readings from six families of indicators, 100 points in all. Lengths are the usual textbook ones, not tuned.
+SCORE = {
+    "Close above MA50": ("Trend", 10), "MA20 above MA50": ("Trend", 10), "Close above MA200": ("Trend", 10),
+    "Supertrend up": ("Trend strength", 10), "ADX above 20, buyers lead": ("Trend strength", 10),
+    "MACD above signal": ("Momentum", 10), "RSI between 50 and 80": ("Momentum", 10),
+    "Money flow positive (CMF)": ("Volume", 10), "On-balance volume rising": ("Volume", 5),
+    "Stronger than VN-Index": ("Market", 10), "VN-Index above its MA50": ("Market", 5)}
 
 ENTRY = {
+    "score": "Score is high enough, market not falling, price not overstretched",
     "cross": "Fast MA crosses above slow MA", "above": "Fast MA is above slow MA", "long": "Close is above long MA",
     "macd": "MACD crosses above its signal", "rsi_dip": "RSI climbs back above the oversold level", "rsi_50": "RSI is above 50",
     "high": "Close at a new N-day high", "bb": "Close climbs back above the lower Bollinger band",
     "st": "Supertrend turns up", "vol": "Volume is well above its 20-day average"}
 EXIT = {
+    "score": "Score is low",
     "cross": "Fast MA is below slow MA", "fast": "Close is below fast MA", "macd": "MACD crosses below its signal",
     "rsi_hot": "RSI falls back below the overbought level", "low": "Close at a new N-day low", "st": "Supertrend turns down"}
 
 PRESETS = {
     "Trend following": {"entry": ["cross"], "exit": ["cross"], "trail": 15},
+    # settings chosen on 82 stocks outside this sector, before December 2021
+    "All-indicator score": {"entry": ["score"], "exit": ["score"], "score_in": 65, "score_out": 30, "atr": 5.0},
     "Breakout": {"entry": ["high", "vol"], "exit": ["low"], "stop": 7},
     "Buy the dip in an uptrend": {"entry": ["rsi_dip", "long"], "exit": ["rsi_hot"], "stop": 7, "target": 15},
     "Supertrend": {"entry": ["st"], "exit": ["st"]},
@@ -41,7 +53,7 @@ PRESETS = {
 
 def config(**kw) -> dict:
     """Complete rule set. stop, target, trail in %, 0 = off; days = longest holding time, 0 = off."""
-    c = {"entry": [], "exit": [], "all": True, "window": 3, "stop": 0, "target": 0, "trail": 0, "days": 0, "fee": .15, **PARAMS}
+    c = {"entry": [], "exit": [], "all": True, "window": 3, "stop": 0, "target": 0, "trail": 0, "days": 0, "atr": 0.0, "fee": .15, **PARAMS}
     c.update(kw)
     return c
 
@@ -50,8 +62,14 @@ def config(**kw) -> dict:
 class Signals:
     """Rules on one price history; each indicator is worked out once per setting."""
 
-    def __init__(self, d: pd.DataFrame):
+    def __init__(self, d: pd.DataFrame, bench: pd.DataFrame | None = None):
+        """bench: VN-Index history; without it the two market readings count as met."""
         d = d.dropna(subset=["open", "high", "low", "close"]).reset_index(drop=True)
+        self.b = None
+        if bench is not None and len(bench):
+            x = bench.drop_duplicates("time").set_index("time")["close"]
+            t = pd.DatetimeIndex(d["time"])
+            self.b = pd.DataFrame({"c": x, "ma": x.rolling(50).mean()}).reindex(x.index.union(t)).ffill().reindex(t).reset_index(drop=True)
         self.d, self.c, self.h, self.l = d, d["close"], d["high"], d["low"]
         self._m: dict = {}
 
@@ -75,6 +93,38 @@ class Signals:
             m = self.c.ewm(span=12, adjust=False).mean() - self.c.ewm(span=26, adjust=False).mean()
             return (m - m.ewm(span=9, adjust=False).mean()).where(self.c.index >= 34)
         return self._get("macd", f)
+
+    def atr(self, n=14):
+        def f():
+            pc = self.c.shift().fillna(self.c)
+            tr = pd.concat([self.h - self.l, (self.h - pc).abs(), (self.l - pc).abs()], axis=1).max(axis=1)
+            return tr.ewm(alpha=1 / n, adjust=False).mean()
+        return self._get(("atr", n), f)
+
+    def readings(self) -> pd.DataFrame:
+        """One True / False column for each line of SCORE."""
+        def f():
+            c, v, n = self.c, self.d["volume"], 14
+            up, dn = self.h.diff(), -self.l.diff()
+            w = lambda x: x.ewm(alpha=1 / n, adjust=False).mean()
+            pdi, mdi = w(up.where((up > dn) & (up > 0), 0.0)), w(dn.where((dn > up) & (dn > 0), 0.0))
+            adx = w(((pdi - mdi).abs() / (pdi + mdi).replace(0, np.nan)).fillna(0)) * 100
+            span = (self.h - self.l).replace(0, np.nan)
+            flow = (((c - self.l) - (self.h - c)) / span).fillna(0) * v
+            obv = (np.sign(c.diff()).fillna(0) * v).cumsum()
+            rsi, t = self.rsi(14), pd.Series(True, index=c.index)
+            rs = c / self.b["c"] if self.b is not None else None
+            cols = [c > self.ma(50), self.ma(20) > self.ma(50), c > self.ma(200), self.supertrend(10, 3.0) > 0, (adx > 20) & (pdi > mdi),
+                    self.macd() > 0, (rsi > 50) & (rsi < 80), flow.rolling(20).sum() > 0, obv > obv.ewm(span=20, adjust=False).mean(),
+                    rs > rs.rolling(50).mean() if rs is not None else t, self.b["c"] > self.b["ma"] if self.b is not None else t]
+            return pd.DataFrame(dict(zip(SCORE, cols)))
+        return self._get("readings", f)
+
+    def score(self) -> pd.Series:
+        def f():
+            x = sum(self.readings()[k] * w for k, (_, w) in SCORE.items()).astype(float)
+            return x.where(self.c.index >= 200)                       # needs the 200-day average
+        return self._get("score", f)
 
     def supertrend(self, n, k):
         """+1 / -1 for each bar."""
@@ -100,6 +150,9 @@ class Signals:
 
     def entry(self, k: str, p: dict) -> np.ndarray:
         def f():
+            if k == "score":
+                calm = self.c < self.ma(20) + 3 * self.atr()
+                return (self.score() >= p["score_in"]) & self.readings()["VN-Index above its MA50"] & calm
             if k == "cross":
                 return self._up(self.ma(p["fast"]), self.ma(p["slow"]))
             if k == "above":
@@ -128,6 +181,8 @@ class Signals:
 
     def exit(self, k: str, p: dict) -> np.ndarray:
         def f():
+            if k == "score":
+                return self.score() <= p["score_out"]
             if k == "cross":
                 return self.ma(p["fast"]) < self.ma(p["slow"])
             if k == "fast":
@@ -166,7 +221,7 @@ def run(sig: Signals, p: dict, start: int = 0, end: int | None = None) -> dict:
     """Trade the rules on bars start..end-1 with all the money in each trade."""
     end = len(sig.c) if end is None else end
     o, h, l, c = (sig.d[x].tolist() for x in ("open", "high", "low", "close"))
-    v = sig.d["volume"].tolist()
+    v, ka, atr = sig.d["volume"].tolist(), p["atr"], sig.atr().tolist()
     buy, sell = sig.entries(p), sig.exits(p)
     fee, stop, target, trail, limit = p["fee"] / 100, p["stop"] / 100, p["target"] / 100, p["trail"] / 100, int(p["days"])
     cash, shares, trades, eq = 1.0, 0.0, [], []
@@ -180,7 +235,7 @@ def run(sig: Signals, p: dict, start: int = 0, end: int | None = None) -> dict:
             if want_out:
                 px = o[i]
             else:
-                low = max(ep * (1 - stop) if stop else 0, peak * (1 - trail) if trail else 0)
+                low = max(ep * (1 - stop) if stop else 0, peak * (1 - trail) if trail else 0, peak - ka * atr[i - 1] if ka else 0)
                 high = ep * (1 + target) if target else math.inf
                 if low and l[i] <= low:
                     px = min(o[i], low)
@@ -206,7 +261,7 @@ def run(sig: Signals, p: dict, start: int = 0, end: int | None = None) -> dict:
         eq.append(cash + shares * c[i])
     state = {"pos": "in" if shares else "out", "buy_next": want_in, "sell_next": want_out, "why": why if want_out else ""}
     if shares:
-        low = max(ep * (1 - stop) if stop else 0, peak * (1 - trail) if trail else 0)
+        low = max(ep * (1 - stop) if stop else 0, peak * (1 - trail) if trail else 0, peak - ka * atr[end - 1] if ka else 0)
         state |= {"since": ei, "price": ep, "stop": low or None, "target": ep * (1 + target) if target else None}
         trades.append({"in": ei, "out": end - 1, "buy": ep, "sell": c[end - 1], "ret": shares * c[end - 1] / spent - 1,
                        "why": "Still open", "open": True})
@@ -284,11 +339,12 @@ def search(sig: Signals, start: int, end: int, fee: float, top: int = 8, split: 
 
 def describe(p: dict) -> str:
     """Short text for a rule set."""
-    i = {"cross": f"MA{p['fast']} crosses above MA{p['slow']}", "above": f"MA{p['fast']} above MA{p['slow']}", "long": f"close above MA{p['long']}",
+    i = {"score": f"score {p['score_in']} or more with VN-Index above its MA50, price not overstretched", "cross": f"MA{p['fast']} crosses above MA{p['slow']}", "above": f"MA{p['fast']} above MA{p['slow']}", "long": f"close above MA{p['long']}",
          "macd": "MACD crosses up", "rsi_dip": f"RSI back above {p['rsi_lo']}", "rsi_50": "RSI above 50", "high": f"new {p['high_n']}-day high",
          "bb": "back above lower Bollinger band", "st": f"Supertrend({p['st_n']}, {p['st_k']:g}) turns up", "vol": f"volume above {p['vol_x']:g}× average"}
-    x = {"cross": f"MA{p['fast']} below MA{p['slow']}", "fast": f"close below MA{p['fast']}", "macd": "MACD crosses down",
+    x = {"score": f"score {p['score_out']} or less", "cross": f"MA{p['fast']} below MA{p['slow']}", "fast": f"close below MA{p['fast']}", "macd": "MACD crosses down",
          "rsi_hot": f"RSI back below {p['rsi_hi']}", "low": f"new {p['low_n']}-day low", "st": "Supertrend turns down"}
     out = [x[k] for k in p["exit"]] + [f"{n} {p[k]:g}%" for k, n in (("stop", "stop"), ("trail", "trailing stop"), ("target", "target")) if p[k]]
+    out += [f"trailing stop {p['atr']:g} × ATR"] if p["atr"] else []
     out += [f"after {p['days']} sessions"] if p["days"] else []
     return f"Buy: {(' + ' if p['all'] else ' or ').join(i[k] for k in p['entry']) or '–'} · Sell: {' or '.join(out) or '–'}"

@@ -32,10 +32,14 @@ def _fc(fc, paths: bool) -> dict | None:
 
 def render(df: pd.DataFrame, symbol: str, fc: dict | None = None, paths: bool = False, height: int = 720,
            default_range: str = "1Y", key: str = "main",
-           markers: list | None = None, table: list | None = None):
-    """markers: Lightweight Charts series markers (trades). table: [(name, value)] shown at the top right."""
+           markers: list | None = None, table: list | None = None, colors: list | None = None):
+    """Trading-test look when markers / table / colors are given: plain dark chart, indicators off until switched on.
+    markers: Lightweight Charts series markers (trades). table: [(metric, status, value, "good" | "bad" | "")], top right.
+    colors: one candle colour for each row of df."""
     payload = {"bars": _bars(df), "fc": _fc(fc, paths), "symbol": symbol, "range": default_range, "key": key,
                "markers": markers or [], "table": table or []}
+    for b, c in zip(payload["bars"], colors or []):
+        b.update(color=c, borderColor=c, wickColor=c)
     html = TEMPLATE.replace("__LWC__", LWC).replace("__DATA__", json.dumps(payload)).replace("__H__", str(height))
     components.html(html, height=height, scrolling=False)
 
@@ -64,8 +68,10 @@ button.on{background:#2a1d14}
 #legend{position:absolute;left:8px;top:6px;z-index:5;pointer-events:none;line-height:1.55;font-variant-numeric:tabular-nums}
 #legend .sym{color:#e8eaed;font-weight:700;margin-right:6px} #legend span{margin-right:8px}
 .sub{position:absolute;left:8px;z-index:5;pointer-events:none;font-variant-numeric:tabular-nums}
-#stats{position:absolute;right:74px;top:8px;z-index:6;border-collapse:collapse;background:#0b0d12e6;pointer-events:none;font-size:11px}
-#stats td{border:1px solid #2f3442;padding:3px 9px} #stats td:last-child{text-align:right;color:#fff;font-weight:700}
+#stats{position:absolute;right:74px;top:8px;z-index:6;border-collapse:collapse;background:#131722;pointer-events:none;font-size:11px}
+#stats th{border:1px solid #05070b;padding:4px 9px;color:#fff;background:#1d2130;font-weight:700}
+#stats td{border:1px solid #05070b;padding:4px 9px;text-align:center;color:#fff;font-weight:600;background:#1a1d2b}
+#stats td.good{background:#1d5c4a} #stats td.bad{background:#5c1a22}
 @media(max-width:700px){#stats{display:none}}
 </style></head><body>
 <div id="bar">
@@ -86,9 +92,10 @@ button.on{background:#2a1d14}
 <div id="wrap"><div id="chart"></div><div id="legend"></div><table id="stats"></table></div>
 <script>
 const D = __DATA__, H = __H__, LC = LightweightCharts;
-const STORE = "enguyen-chart-v1";
+const TEST = D.table.length>0, STORE = TEST ? "enguyen-test-v1" : "enguyen-chart-v1";
 const DEF = {type:"candle", ovl:{MA:true, EMA:false, BOLL:false, VOL:true, FC:true}, subs:{MACD:true, RSI:true, STOCH:false},
              ma:"20,50,200", ema:"12,26", bb:"20,2", rsi:"14", macd:"12,26,9", stoch:"14,3,3"};
+if(TEST){DEF.ovl={MA:false,EMA:false,BOLL:false,VOL:false,FC:false};DEF.subs={MACD:false,RSI:false,STOCH:false}}
 let S; try { S = Object.assign({}, DEF, JSON.parse(localStorage.getItem(STORE) || "{}")); } catch(e) { S = {...DEF}; }
 S.ovl = Object.assign({}, DEF.ovl, S.ovl); S.subs = Object.assign({}, DEF.subs, S.subs);
 const save = () => { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch(e) {} };
@@ -110,7 +117,7 @@ function smaN(a,n){return a.map((_,i)=>{if(i<n-1)return null;const s=a.slice(i-n
 const ser=a=>a.map((v,i)=>v==null?{time:times[i]}:{time:times[i],value:+v.toFixed(4)});
 
 // ---------- toolbar
-const RANGES={"1M":21,"3M":63,"6M":126,"1Y":250,"3Y":750,"All":1e9};
+const RANGES={"1M":21,"3M":63,"6M":126,"1Y":250,"3Y":750,"5Y":1250,"All":1e9};
 const rg=document.getElementById("ranges");
 Object.keys(RANGES).forEach(r=>{const b=document.createElement("button");b.textContent=r;b.onclick=()=>{setRange(r)};b.dataset.r=r;rg.appendChild(b)});
 const OVL=[["MA","MA"],["EMA","EMA"],["BOLL","BOLL"],["VOL","Volume"]].concat(D.fc?[["FC","Forecast"]]:[]);
@@ -132,7 +139,7 @@ const fmt=v=>v==null?"–":(+v).toLocaleString("en-US",{minimumFractionDigits:2,
 const fvol=v=>v>=1e6?(v/1e6).toFixed(2)+"M":v>=1e3?(v/1e3).toFixed(1)+"K":String(v);
 function setRange(r){curRange=r;if(!chart)return;document.querySelectorAll("#ranges button").forEach(b=>b.className=b.dataset.r==r?"on":"");
   const n=Math.min(RANGES[r],bars.length), W=document.getElementById("chart").clientWidth,
-    extra=D.table.length&&W>700?Math.round(n*200/(W-260)):(S.ovl.FC&&D.fc)?D.fc.mean.length+2:3;  // room for the table
+    extra=D.table.length&&W>700?Math.round(n*235/(W-295)):(S.ovl.FC&&D.fc)?D.fc.mean.length+2:3;  // room for the table
   chart.timeScale().setVisibleLogicalRange({from:bars.length-n,to:bars.length-1+extra})}
 
 function build(keepRange){
@@ -144,21 +151,21 @@ function build(keepRange){
   const barH=document.getElementById("bar").offsetHeight, total=Math.max(300,H-barH-4);
   const subH=nSub?Math.max(60,Math.min(130,Math.floor(total*0.45/nSub))):0;  // price pane keeps >= 55%
   el.style.height=total+"px";
-  chart=LC.createChart(el,{width:w,height:total,layout:{background:{color:"#11141c"},textColor:"#9aa0ab",fontSize:11,
+  chart=LC.createChart(el,{width:w,height:total,layout:{background:{color:TEST?"#131620":"#11141c"},textColor:"#9aa0ab",fontSize:11,
       panes:{separatorColor:"#262b38",separatorHoverColor:"#3a4050"}},
-    grid:{vertLines:{color:"#1a1e28"},horzLines:{color:"#1a1e28"}},
+    grid:{vertLines:{color:"#1a1e28",visible:!TEST},horzLines:{color:"#1a1e28",visible:!TEST}},
     crosshair:{mode:LC.CrosshairMode.Normal,vertLine:{color:"#4a5060",labelBackgroundColor:"#2a2f3c"},horzLine:{color:"#4a5060",labelBackgroundColor:"#2a2f3c"}},
     rightPriceScale:{borderColor:"#262b38"},timeScale:{borderColor:"#262b38",rightOffset:4},
     localization:{dateFormat:"dd/MM/yyyy",priceFormatter:p=>p.toFixed(2)}});
   legendFns=[];
   // price
   const main=S.type=="candle"
-    ? chart.addSeries(LC.CandlestickSeries,{upColor:UP,downColor:DOWN,borderUpColor:UP,borderDownColor:DOWN,wickUpColor:UP,wickDownColor:DOWN})
+    ? chart.addSeries(LC.CandlestickSeries,{upColor:UP,downColor:DOWN,borderUpColor:UP,borderDownColor:DOWN,wickUpColor:UP,wickDownColor:DOWN,...(TEST?{priceLineColor:"#787b86",priceLineVisible:false}:{})})
     : chart.addSeries(LC.AreaSeries,{lineColor:"#f26f21",topColor:"rgba(242,111,33,.25)",bottomColor:"rgba(242,111,33,0)",lineWidth:2});
   main.setData(S.type=="candle"?bars:bars.map(b=>({time:b.time,value:b.close})));
   if(D.markers.length){  // arrows always, their text only when there is room for it
-    const bare=D.markers.map(m=>({...m,text:""})), mk=LC.createSeriesMarkers(main,bare); let full=false;
-    chart.timeScale().subscribeVisibleLogicalRangeChange(v=>{if(!v)return;const f=w/(v.to-v.from)>3.2;if(f!=full){full=f;mk.setMarkers(f?D.markers:bare)}})}
+    const bare=D.markers.filter(m=>m.size!==0).map(m=>({...m,text:""})), mk=LC.createSeriesMarkers(main,bare); let full=false;
+    chart.timeScale().subscribeVisibleLogicalRangeChange(v=>{if(!v)return;const f=w/(v.to-v.from)>2.4;if(f!=full){full=f;mk.setMarkers(f?D.markers:bare)}})}
   const over=[];
   if(S.ovl.MA) nums(S.ma).forEach((n,i)=>over.push(["MA"+n,sma(closes,n),PAL[i%PAL.length]]));
   if(S.ovl.EMA) nums(S.ema).forEach((n,i)=>over.push(["EMA"+n,ema(closes,n),PAL[(i+3)%PAL.length]]));
@@ -213,7 +220,7 @@ function build(keepRange){
   if(prev) chart.timeScale().setVisibleLogicalRange(prev); else setRange(curRange);
   draw(bars.length-1); setTimeout(()=>draw(bars.length-1),50);  // again once panes have their heights
 }
-document.getElementById("stats").innerHTML=D.table.map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join("");
+document.getElementById("stats").innerHTML=(TEST?"<tr><th>Metric</th><th>Status</th><th>Value</th></tr>":"")+D.table.map(([k,s,v,c])=>`<tr><td>${k}</td><td class="${c}">${s}</td><td>${v}</td></tr>`).join("");
 let lastW=0;
 new ResizeObserver(()=>{const w=document.getElementById("chart").clientWidth;
   if(w<50||w==lastW)return; lastW=w;

@@ -13,14 +13,22 @@ import chart as C
 import ib_charts as IB
 import strategy as S
 
-PERIODS = {"1Y": 250, "2Y": 500, "3Y": 750, "All": 10 ** 6}
+PERIODS = {"1Y": 250, "2Y": 500, "3Y": 750, "5Y": 1250, "All": 10 ** 6}
 LIMITS = {"stop": ("Stop loss, %", 50), "trail": ("Trailing stop, %", 50), "target": ("Take profit, %", 200), "days": ("Longest hold, sessions", 500)}
 NUMBERS = {"fast": ("Fast MA", 2, 200, 1), "slow": ("Slow MA", 5, 300, 1), "long": ("Long MA", 20, 300, 10), "rsi_n": ("RSI length", 2, 50, 1),
            "rsi_lo": ("RSI oversold", 5, 50, 1), "rsi_hi": ("RSI overbought", 50, 95, 1), "high_n": ("N for new high", 5, 250, 5),
            "low_n": ("N for new low", 3, 250, 1), "vol_x": ("Volume × average", 1.0, 10.0, .1), "st_n": ("Supertrend length", 3, 50, 1),
            "st_k": ("Supertrend factor", 1.0, 10.0, .5), "bb_n": ("Bollinger length", 5, 100, 1), "bb_k": ("Bollinger width", 1.0, 4.0, .1),
-           "window": ("Rules may be N sessions apart", 1, 20, 1), "fee": ("Brokerage fee, % a side", 0.0, 1.0, .05)}
+           "window": ("Rules may be N sessions apart", 1, 20, 1), "score_in": ("Score to buy", 10, 100, 5), "score_out": ("Score to sell", 0, 90, 5), "atr": ("Trailing stop, × ATR", 0.0, 15.0, .5),
+           "fee": ("Brokerage fee, % a side", 0.0, 1.0, .05)}
 CUSTOM = "Custom"
+BULL, BEAR, FLAT = "#3fdca0", "#f23645", "#6b7080"
+# Fixed test, 18 Dec 2021 to 18 Dec 2026, 20 transport and port stocks with enough history, costs included; medians per stock:
+# total return, largest fall, profit factor, win rate of all trades, stocks that made money, stocks that beat buy and hold
+RECORD = [("Trend following", .241, .366, 1.77, .397, 14, 11), ("Buy the dip in an uptrend", .009, .186, 1.17, .454, 12, 7),
+          ("Supertrend", .008, .426, 1.30, .370, 11, 6), ("Bollinger rebound", -.012, .384, 1.05, .453, 10, 6),
+          ("Breakout", -.166, .460, .88, .284, 8, 3), ("All-indicator score", -.167, .413, .91, .291, 8, 6),
+          ("MACD momentum", -.227, .426, .79, .332, 5, 4), ("Buy and hold", .222, .550, None, None, 12, None)]
 
 
 def _put(p: dict):
@@ -81,10 +89,12 @@ def _num(v, f="{:.2f}"):
 def _markers(bt: dict, days: list[str]) -> list[dict]:
     out = []
     for t in bt["trades"]:
-        out.append({"time": days[t["in"]], "position": "belowBar", "color": "#3f7fff", "shape": "arrowUp", "text": f"Buy {t['buy']:.2f}"})
+        out.append({"time": days[t["in"]], "position": "belowBar", "color": "#3f6fff", "shape": "arrowUp", "text": "long"})
+        out.append({"time": days[t["in"]], "position": "belowBar", "color": "#b2b5be", "shape": "circle", "size": 0, "text": f"{t['buy']:.2f}"})
         if not t["open"]:
-            out.append({"time": days[t["out"]], "position": "aboveBar", "color": "#00c076" if t["ret"] > 0 else "#ff3b4e",
-                        "shape": "arrowDown", "text": f"{t['why']} {t['ret']:+.1%}"})
+            out.append({"time": days[t["out"]], "position": "aboveBar", "color": "#c71fff", "shape": "arrowDown", "text": "exit long"})
+            out.append({"time": days[t["out"]], "position": "aboveBar", "color": BULL if t["ret"] > 0 else BEAR, "shape": "circle", "size": 0,
+                        "text": f"{t['ret']:+.1%}"})
     return sorted(out, key=lambda m: m["time"])
 
 
@@ -102,11 +112,43 @@ def _today(sym: str, state: dict, days: list[str]) -> tuple[str, str]:
 def _legal(p: dict) -> str | None:
     if not p["entry"]:
         return "Choose at least one entry rule."
-    if not p["exit"] and not any(p[k] for k in LIMITS):
+    if not p["exit"] and not p["atr"] and not any(p[k] for k in LIMITS):
         return "Choose an exit rule, or set a stop, a target or a longest hold."
     if p["fast"] >= p["slow"]:
         return "The fast MA must be shorter than the slow MA."
+    if "score" in p["entry"] and "score" in p["exit"] and p["score_out"] >= p["score_in"]:
+        return "The score to sell must be below the score to buy."
     return None
+
+
+def _score_panel(sym: str, sig, p: dict):
+    """The indicator score of the last close, line by line."""
+    sc = sig.score().iloc[-1]
+    if math.isnan(sc):
+        return
+    last, fam = sig.readings().iloc[-1], {}
+    for k, (f, w) in S.SCORE.items():
+        fam.setdefault(f, []).append((k, w, bool(last[k])))
+    colour = BULL if sc >= p["score_in"] else BEAR if sc <= p["score_out"] else "#c9ccd1"
+    cells = "".join(
+        f"<div style='flex:1 1 170px;border:1px solid #23272e;background:#0d0f12;padding:6px 10px'><div style='color:#8a919c;font-size:.72rem;"
+        f"font-weight:700;text-transform:uppercase'>{f} {sum(w for _, w, ok in rows if ok)}/{sum(w for _, w, _ in rows)}</div>"
+        + "".join(f"<div style='font-size:.82rem;color:{'#e6e8eb' if ok else '#8a919c'}'><b style='color:{BULL if ok else BEAR}'>{'✓' if ok else '✗'}</b> {k}</div>"
+                  for k, _, ok in rows) + "</div>" for f, rows in fam.items())
+    st.markdown(f"<div style='display:flex;flex-wrap:wrap;gap:6px;margin:6px 0'><div style='flex:0 0 120px;border:1px solid #23272e;background:#0d0f12;"
+                f"padding:6px 10px'><div style='color:#8a919c;font-size:.72rem;font-weight:700'>{sym} SCORE</div><div style='font-size:1.9rem;"
+                f"font-weight:700;color:{colour}'>{sc:.0f}<span style='font-size:.9rem;color:#8a919c'>/100</span></div></div>{cells}</div>", unsafe_allow_html=True)
+
+
+def _record():
+    o = pd.DataFrame(RECORD, columns=["Strategy", "Return", "Largest fall", "Profit factor", "Win rate", "Made money", "Beat buy and hold"])
+    n = lambda v: "–" if pd.isna(v) else f"{v:.0f} of 20"
+    st.dataframe(o.style.format({"Return": "{:+.0%}", "Largest fall": "{:.0%}", "Profit factor": "{:.2f}", "Win rate": "{:.0%}", "Made money": n,
+                                 "Beat buy and hold": n}, na_rep="–"), hide_index=True, use_container_width=True)
+    st.caption("December 2021 to December 2026, 20 transport and port stocks, middle stock of each test, costs included. The settings of the score were "
+               "chosen on other stocks and earlier years, so this is a fair test, and it did not pass: more indicators did not give better "
+               "trades. Trend following earned about the same as buy and hold with smaller falls. On 88 stocks outside the sector it lost 5%, "
+               "the same as buy and hold. Past results do not promise future ones.")
 
 
 @st.cache_data(ttl=6 * 3600, show_spinner=False, max_entries=60)
@@ -116,14 +158,14 @@ def _search(sym: str, last: str, n: int, fee: float, _sig) -> dict | None:
 
 
 @st.fragment
-def render(sym: str, res: dict):
+def render(sym: str, res: dict, bench: pd.DataFrame | None = None):
     st.markdown("### Strategy builder")
     p = _controls()
-    span = st.segmented_control("Test period", list(PERIODS), default="3Y", key="sb_period") or "3Y"
+    span = st.segmented_control("Test period", list(PERIODS), default="5Y", key="sb_period") or "5Y"
     if msg := _legal(p):
         st.info(msg)
         return
-    sig = S.Signals(res[sym]["d"])
+    sig = S.Signals(res[sym]["d"], bench)
     end = len(sig.c)
     if end < 80:
         st.info("Not enough price history for a test.")
@@ -139,16 +181,25 @@ def render(sym: str, res: dict):
     st.markdown(f"<span style='background:{colour};color:#fff;padding:2px 10px;font-weight:700'>{label}</span> "
                 f"<b>{sym}</b> after the close of {days[-1]}: {text}.<br><span style='color:#9aa0ab'>{S.describe(p)}</span>",
                 unsafe_allow_html=True)
+    _score_panel(sym, sig, p)
 
-    table = [("Net profit", _num(m["net"], "{:+.1%}")), ("Buy and hold", _num(hm["net"], "{:+.1%}")), ("Profit factor", _num(m["pf"])),
+    figures = [("Net profit", _num(m["net"], "{:+.1%}")), ("Buy and hold", _num(hm["net"], "{:+.1%}")), ("Profit factor", _num(m["pf"])),
              ("Win rate", _num(m["win"], "{:.0%}")), ("Max drawdown", _num(m["dd"], "{:.1%}")), ("Sharpe", _num(m["sharpe"])),
              ("Sortino", _num(m["sortino"])), ("Trades", str(m["trades"]))]
-    C.render(sig.d.iloc[start:], sym, height=620, default_range="1Y", key="strategy",
-             markers=_markers(bt, days), table=table)
-    for i, (c, (n, v)) in enumerate(zip(st.columns(8), table)):
+    warn = "Few trades" if m["trades"] < 10 else "None"
+    table = [("Trades", "ON", str(m["trades"]), "good"), ("Longs", "READY", "Enabled", "good"), ("Shorts", "OFF", "Not allowed", "bad"),
+             ("Warnings", "CHECK" if warn != "None" else "OK", warn, "bad" if warn != "None" else "good")]
+    pct = lambda v: _num(v * 100)
+    table += [(n, "", v, "") for n, v in (("Net Profit %", pct(m["net"])), ("Buy and Hold %", pct(hm["net"])), ("Profit Factor", _num(m["pf"])),
+              ("Win Rate %", pct(m["win"])), ("Max Drawdown %", pct(m["dd"])), ("Sharpe", _num(m["sharpe"])), ("Sortino", _num(m["sortino"])))]
+    score = sig.score().iloc[start:end]
+    C.render(sig.d.iloc[start:], sym, height=640, default_range="1Y", key="strategy", markers=_markers(bt, days), table=table,
+             colors=[BULL if x >= p["score_in"] else BEAR if x <= p["score_out"] else FLAT for x in score])
+    for c, (n, v) in zip(st.columns(8), figures):
         c.metric(n, v)
     st.caption("Orders fill at the next open, shares can be sold from T+3, fees and the 0.1% sale tax are included, long only. "
-               "Arrow up = buy, arrow down = sell with the result of the trade.")
+               "Blue arrow = buy with the price, purple arrow = sell with the result. The reason for each sale is under Trades. "
+               f"Candle colour follows the indicator score: green {p['score_in']} or more, red {p['score_out']} or less, grey between. Drag or scroll the chart to zoom.")
 
     idx = pd.to_datetime(sig.d["time"].iloc[start:end]).values
     eq, ho = pd.Series(bt["equity"], index=idx), pd.Series(hv, index=idx)
@@ -159,7 +210,9 @@ def render(sym: str, res: dict):
         IB.card("Drawdown", {"From peak": {"series": {
             "Strategy": eq / eq.cummax().clip(lower=1) - 1, "Buy and hold": ho / ho.cummax().clip(lower=1) - 1}, "fmt": IB.signed}}, "sbdd", height=230)
 
-    t1, t2, t3 = st.tabs(["Find better rules", f"Trades  {len(bt['trades'])}", "Same rules, other stocks"])
+    t0, t1, t2, t3 = st.tabs(["5-year record", "Find better rules", f"Trades  {len(bt['trades'])}", "Same rules, other stocks"])
+    with t0:
+        _record()
     with t1:
         _finder(sym, sig, days, PERIODS[span], p["fee"], end)
     with t2:
@@ -174,16 +227,16 @@ def render(sym: str, res: dict):
     with t3:
         rows = []
         for s, r in res.items():
-            g = S.Signals(r["d"])
+            g = S.Signals(r["d"], bench)
             if len(g.c) < 80:
                 continue
             a0 = max(0, len(g.c) - PERIODS[span])
             x = S.run(g, p, a0)
             y, ds = S.stats(x), pd.to_datetime(g.d["time"]).dt.strftime("%Y-%m-%d").tolist()
-            rows.append({"Ticker": s, "Now": _today(s, x["state"], ds)[0], "Net profit": y["net"], "Buy and hold": S._risk(S.hold(g, a0, len(g.c), p["fee"]))["net"],
+            rows.append({"Ticker": s, "Now": _today(s, x["state"], ds)[0], "Score": g.score().iloc[-1], "Net profit": y["net"], "Buy and hold": S._risk(S.hold(g, a0, len(g.c), p["fee"]))["net"],
                          "Max drawdown": y["dd"], "Sharpe": y["sharpe"], "Win rate": y["win"], "Trades": y["trades"]})
         o = pd.DataFrame(rows).sort_values("Sharpe", ascending=False, na_position="last")
-        st.dataframe(o.style.format({"Net profit": "{:+.0%}", "Buy and hold": "{:+.0%}", "Max drawdown": "{:.0%}", "Sharpe": "{:.2f}", "Win rate": "{:.0%}"},
+        st.dataframe(o.style.format({"Score": "{:.0f}", "Net profit": "{:+.0%}", "Buy and hold": "{:+.0%}", "Max drawdown": "{:.0%}", "Sharpe": "{:.2f}", "Win rate": "{:.0%}"},
                                     na_rep="–"), hide_index=True, use_container_width=True, height=38 + 35 * len(o))
         st.caption(f"Beats buy and hold on {int((o['Net profit'] > o['Buy and hold']).sum())} of {len(o)} stocks. "
                    "Rules that work on one stock only are more likely to be luck.")
