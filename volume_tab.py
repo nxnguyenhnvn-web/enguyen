@@ -10,8 +10,9 @@ from __future__ import annotations
 from pathlib import Path
 
 import pandas as pd
-import plotly.graph_objects as go
 import streamlit as st
+
+import ib_charts as IB
 
 DIR = Path(__file__).parent / "data"
 PORTS, REGIONS = DIR / "container_volume.csv", DIR / "container_region.csv"
@@ -19,7 +20,6 @@ UNLISTED = {"SNP": "Saigon Newport", "FLDC": "FLDC", "ITC": "ITC", "Hateco": "Ha
 # Small Sài Gòn river terminals start here, so totals that include them start here too.
 FULL_FROM = "2023-01"
 LATE = {"VICT", "Bến Nghé", "Sài Gòn", "Lotus"}
-BLUE, GREY = "#338ced", "#4a5060"
 
 
 @st.cache_data(show_spinner=False)
@@ -196,21 +196,36 @@ def _table(d: pd.DataFrame):
     st.caption(note)
 
 
-def _bars(s: pd.Series):
-    old = s.reindex([_prev_year(m) for m in s.index])
-    yoy = [_growth(a, b) for a, b in zip(s.values, old.values)]
-    tip = [f"<b>{_label(m)}</b><br>{v:,.0f} TEU" + (f"<br>{g:+.1f}% on a year earlier" if g is not None else "")
-           for m, v, g in zip(s.index, s.values, yoy)]
-    year = s.index[-1][:4]
-    fig = go.Figure(go.Bar(x=[m + "-01" for m in s.index], y=s.values, customdata=tip,
-                           hovertemplate="%{customdata}<extra></extra>",
-                           marker=dict(color=[BLUE if m[:4] == year else GREY for m in s.index], cornerradius=3)))
-    fig.update_layout(height=340, margin=dict(l=0, r=0, t=8, b=0), bargap=.22, showlegend=False,
-                      paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-                      font=dict(color="#9aa0ab", size=11), hoverlabel=dict(bgcolor="#1b1f2a", font_color="#e8eaed"),
-                      xaxis=dict(showgrid=False, tickformat="%Y", dtick="M12", type="date"),
-                      yaxis=dict(gridcolor="#1f2430", zeroline=False, tickformat="~s", rangemode="tozero"))
-    return fig
+def _history(d: pd.DataFrame, s: pd.Series, pick: str):
+    """Four cards for the chosen terminal, stock or cluster."""
+    last = d.month.max()
+    s = s.reindex([p.strftime("%Y-%m") for p in pd.period_range(s.index.min(), s.index.max(), freq="M")])
+    t = s.copy()
+    t.index = pd.to_datetime(t.index + "-01")
+    years = sorted({m[:4] for m in s.index}, reverse=True)[:4]
+    by_year = {y: pd.Series([s.get(m) for m in _months(y)], index=MONTHS, dtype=float) for y in years}
+    quarter = t.rolling(3).sum()
+    rng = dict(ranges={"1Y": 12, "2Y": 24, "3Y": 36, "All": None}, day="%b %Y")
+    a, b = st.columns(2)
+    with a:
+        IB.card("Monthly Volume, TEU", {"Monthly": {"series": {pick: t}, "fmt": IB.short, "bars": True}}, "vm", default="3Y", **rng)
+    with b:
+        IB.card("Year by Year, TEU", {"Monthly": {"series": by_year, "fmt": IB.short}}, "vy", at=MONTHS[int(s.index.max()[5:]) - 1],
+                height=234)
+    a, b = st.columns(2)
+    with a:
+        IB.card("Growth on a Year Earlier", {"YoY": {"series": {
+            "Month": t / t.shift(12) - 1, "Last 3 months": quarter / quarter.shift(12) - 1}, "fmt": IB.signed}}, "vg", default="2Y",
+            height=250, **rng)
+    with b:
+        ms = _months(last[:4], int(last[5:]))
+        p = d.pivot(index="port", columns="month", values="teu")
+        new, old = (p.reindex(columns=c).sum(axis=1) for c in (ms, [_prev_year(m) for m in ms]))
+        top = new.sort_values(ascending=False).head(14).index
+        y, span = last[:4], f"Jan–{MONTHS[len(ms) - 1]}"
+        IB.figure_card("Largest Terminals, TEU", IB.butterfly(
+            list(top), list(old[top]), list(new[top]), str(int(y) - 1), y, height=314), "vb",
+            items=[(f"{span} {int(y) - 1}", IB.GREEN, IB.short(old.sum())), (f"{span} {y}", IB.BLUE, IB.short(new.sum()))])
 
 
 def render():
@@ -243,8 +258,8 @@ def render():
     if kind != "Terminal" and set(g.port) & LATE:
         g = g[g.month >= FULL_FROM]
     s = g.groupby("month").teu.sum().sort_index()
-    st.plotly_chart(_bars(s), use_container_width=True, key=f"vt_chart_{kind}_{pick}", config={"displayModeBar": False})
-    note = "Blue = current year. Gaps are months with no figure."
+    _history(d, s, pick)
+    note = "Gaps are months with no figure."
     if kind != "Terminal":
         note += " Adds up, at 100%: " + ", ".join(sorted(g[g.month >= _prev_year(last)].port.unique())) + "."
     if pick in ("GMD", "VSC", "Nam Hải Đình Vũ"):

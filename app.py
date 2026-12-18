@@ -10,13 +10,13 @@ import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
-from plotly.subplots import make_subplots
 
 import analysis as A
 import chart as C
 import data as D
 import features as FE
 import forecast as F
+import ib_charts as IB
 import news_tab as NT
 import port_plan_tab as PP
 import projects_tab as PT
@@ -98,6 +98,8 @@ div[data-testid="stExpander"] summary {font-size: .82rem; text-transform: upperc
              background: #15181d; font-size: .75rem; text-transform: uppercase; letter-spacing: .04em;}
 .pill {color: white; padding: 2px 8px; border-radius: 2px; font-weight: 700; font-size: .8rem;}
 </style>""", unsafe_allow_html=True)
+
+IB.css()
 
 
 def tick(price, exch):
@@ -357,10 +359,13 @@ with tab_rank:
                .map(lambda v: f"background-color:{rating_color(v)};color:white;font-weight:600", subset=["Rating"]))
         st.dataframe(sty, use_container_width=True, hide_index=True, height=35 * len(tbl) + 38, row_height=35)
 
-        fig = go.Figure(go.Bar(x=tbl["Ticker"], y=tbl["SCORE"], marker_color=[rating_color(x) for x in tbl["Rating"]],
-                               text=tbl["Rating"], textposition="outside"))
-        fig.update_layout(height=320, margin=dict(t=20, b=10), yaxis=dict(range=[0, 100], title="Composite score"))
-        st.plotly_chart(fig, use_container_width=True)
+        fig = go.Figure(go.Bar(x=tbl["Ticker"], y=tbl["SCORE"], text=[f"{v:.0f}" for v in tbl["SCORE"]], textposition="outside",
+                               marker=dict(color=[rating_color(x) for x in tbl["Rating"]], line_width=0), customdata=tbl["Rating"],
+                               textfont=dict(color=IB.TEXT), hovertemplate="%{x}: %{y:.1f} · %{customdata}<extra></extra>"))
+        IB.style(fig, 250, right=36, bargap=.55)
+        fig.update_yaxes(side="right", range=[0, 105], tickvals=[0, 25, 50, 75, 100])
+        IB.figure_card("Composite score", fig, "rank",
+                       items=[(x, rating_color(x), str(n)) for x, n in tbl["Rating"].value_counts(sort=False).items()])
         st.caption("Forecast column is a quick screening estimate until you run the full forecast "
                    "(button below or per stock in the Forecast tab). Prices in 1,000 VND.")
 
@@ -429,17 +434,36 @@ with tab_stock:
         for i, (k, lb) in enumerate(labels.items()):
             val = fa.get(k)
             grid[i % 6].metric(lb, "n/a" if val is None or pd.isna(val) else f"{val:.1%}" if k in pct_keys else f"{val:.2f}")
-        rat = r["rat"].tail(20)
-        f2 = make_subplots(rows=1, cols=3, subplot_titles=("ROE / ROA / Net margin", "P/E & P/B", "TTM revenue & earnings (bn)"))
-        for c_, nm in (("roe", "ROE"), ("roa", "ROA"), ("afterTaxProfitMargin", "Net margin")):
-            f2.add_scatter(x=rat["period"], y=rat[c_], name=nm, row=1, col=1)
-        f2.add_scatter(x=rat["period"], y=rat["pe"], name="P/E", row=1, col=2)
-        f2.add_scatter(x=rat["period"], y=rat["pb"], name="P/B", row=1, col=2)
-        f2.add_bar(x=rat["period"], y=rat["ttm_revenue"] / 1e9, name="Revenue", row=1, col=3)
-        f2.add_bar(x=rat["period"], y=rat["ttm_earnings"] / 1e9, name="Earnings", row=1, col=3)
-        f2.update_yaxes(tickformat=".0%", row=1, col=1)
-        f2.update_layout(height=340, margin=dict(t=40, b=10), legend=dict(orientation="h"))
-        st.plotly_chart(f2, use_container_width=True)
+        rat = r["rat"].copy()
+        rat.index = pd.PeriodIndex(rat["period"].str.replace("-", ""), freq="Q").to_timestamp()
+        rat = rat[~rat.index.duplicated(keep="last")].sort_index()
+        qtr = lambda x: f"Q{x.quarter} {x.year}"
+        opt = dict(ranges={"1Y": 12, "3Y": 36, "5Y": 60, "All": None}, default="5Y", day=qtr, tick=lambda x: f"Q{x.quarter} {x:%y}")
+        pos = lambda k: rat[k].where(rat[k] > 0)
+        vol = np.log(d.set_index("time")["close"]).diff()
+        vol = {f"{n} Day": vol.rolling(n).std() * np.sqrt(252) for n in (30, 50, 100)}
+        g1, g2 = st.columns(3), st.columns(3)
+        with g1[0]:
+            IB.card("Profitability", {
+                "Returns": {"series": {"ROE": rat["roe"], "ROA": rat["roa"], "ROIC": rat["roic"]}, "fmt": IB.pct},
+                "Margins": {"series": {"Gross": rat["grossMargin"], "EBIT": rat["ebitMargin"],
+                                       "Net": rat["afterTaxProfitMargin"]}, "fmt": IB.pct}}, "prof", **opt)
+        with g1[1]:
+            IB.card("Valuation", {n: {"series": {n: pos(k)}} for n, k in (
+                ("P/E", "pe"), ("P/B", "pb"), ("P/S", "ps"), ("EV/EBITDA", "evToEbitda"))}, "val", **opt)
+        with g1[2]:
+            IB.card("Revenue & Earnings", {"TTM, bn VND": {"series": {
+                "Revenue": rat["ttm_revenue"] / 1e9, "Earnings": rat["ttm_earnings"] / 1e9}, "fmt": IB.whole, "bars": True}}, "rev", **opt)
+        with g2[0]:
+            IB.card("Growth, TTM YoY", {"YoY": {"series": {"Revenue": rat["rev_growth"], "Earnings": rat["eps_growth"]},
+                                                "fmt": IB.signed}}, "gro", **opt)
+        with g2[1]:
+            IB.card("Balance Sheet", {
+                "Debt / Equity": {"series": {"Debt / Equity": rat["debtToEquity"]}},
+                "Liquidity": {"series": {"Current ratio": rat["currentRatio"], "Quick ratio": rat["quickRatio"]}}}, "bal", **opt)
+        with g2[2]:
+            IB.card("Historical Volatility", {"Daily": {"series": vol, "fmt": IB.pct}}, "hv",
+                    ranges={"3M": 3, "6M": 6, "1Y": 12, "3Y": 36, "All": None}, default="1Y")
     else:
         st.warning("No fundamental data for this ticker.")
 
@@ -556,24 +580,20 @@ published. Score = % of the universe the stock is predicted to beat.""")
                    "Top-quintile excess = return of the top 20% picks minus the average stock.")
 
         c1, c2 = st.columns(2)
-        fig = go.Figure()
-        colors = {"ml": "#f26f21", "momentum": "#787b86", "kronos": "#1fc8e6"}
+        ser = {}
         for mth in ("ml", "momentum", "kronos"):
             for window in ("full", "kronos_window"):
                 v = bt["results"].get(f"all|{mth}|{window}")
                 if v and v["series"] and (window == "full" or mth == "kronos"):
                     sr = pd.DataFrame(v["series"])
-                    fig.add_scatter(x=sr["date"], y=sr["cum_top_excess"], name=names[mth],
-                                    line=dict(color=colors[mth], width=2.5 if mth == "ml" else 1.5))
-        fig.update_layout(title="Cumulative excess return of top-quintile picks", height=340,
-                          yaxis_tickformat=".0%", margin=dict(t=40, b=10), legend=dict(orientation="h"))
-        c1.plotly_chart(fig, use_container_width=True)
-        imp = pd.Series(bt.get("importance", {})).head(12)[::-1]
-        fig2 = go.Figure(go.Bar(x=imp.values, y=[FE.FEATURES.get(k, k) for k in imp.index], orientation="h",
-                                marker_color="#f26f21"))
-        fig2.update_layout(title="What the model relies on (gain share)", height=340, xaxis_tickformat=".0%",
-                           margin=dict(t=40, b=10))
-        c2.plotly_chart(fig2, use_container_width=True)
+                    ser[names[mth]] = pd.Series(sr["cum_top_excess"].values, index=pd.to_datetime(sr["date"]))
+        with c1:
+            IB.card("Cumulative Excess Return, Top Quintile", {"All": {"series": ser, "fmt": IB.signed}}, "mlbt",
+                    height=290, day="%b %Y")
+        imp = pd.Series(bt.get("importance", {})).head(12)
+        with c2:
+            IB.figure_card("What the Model Relies On", IB.hbars([FE.FEATURES.get(k, k) for k in imp.index], list(imp.values), IB.pct,
+                                                                height=330), "mlimp", items=[("Share of gain", IB.BLUE, "")])
         st.caption("Retrain locally with `python train_ranker.py --kronos 24`, then push models/ to GitHub.")
 
 with tab_macro:
@@ -582,13 +602,16 @@ with tab_macro:
     st.dataframe(sens.style.background_gradient(cmap="RdYlGn", vmin=-1, vmax=1).format("{:+.1f}"),
                  use_container_width=True)
     if not idx.empty:
-        iv = idx.tail(500).copy()
-        iv["ma200"] = idx["close"].rolling(200).mean().tail(500)
-        g = go.Figure()
-        g.add_scatter(x=iv["time"], y=iv["close"], name="VN-Index")
-        g.add_scatter(x=iv["time"], y=iv["ma200"], name="MA200", line=dict(dash="dash"))
-        g.update_layout(height=360, margin=dict(t=10, b=10))
-        st.plotly_chart(g, use_container_width=True)
+        px_ = idx.set_index("time")["close"]
+        lr = np.log(px_).diff()
+        c1, c2 = st.columns(2)
+        rng = dict(ranges={"3M": 3, "6M": 6, "1Y": 12, "3Y": 36, "All": None}, default="1Y", height=230)
+        with c1:
+            IB.card("VN-Index", {"Level": {"series": {"VN-Index": px_, "50 Day": px_.rolling(50).mean(),
+                                                      "200 Day": px_.rolling(200).mean()}, "fmt": IB.whole}}, "vni", **rng)
+        with c2:
+            IB.card("VN-Index Historical Volatility", {"Daily": {"series": {
+                f"{n} Day": lr.rolling(n).std() * np.sqrt(252) for n in (30, 50, 100)}, "fmt": IB.pct}}, "vnihv", **rng)
     st.markdown("""**Macro checklist for Vietnamese ports & shipping**
 - **Trade volumes** – monthly GSO export/import data; container throughput at Hai Phong / Cai Mep.
 - **Freight rates** – Drewry WCI / SCFI (container), Baltic Dirty/Clean Tanker (PVT, VTO, VIP, PJT).

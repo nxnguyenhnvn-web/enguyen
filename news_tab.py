@@ -13,6 +13,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
+import ib_charts as IB
 import analysis as A
 import company_sites as CS
 import filings as FL
@@ -193,18 +194,14 @@ def render(symbols: list[str]):
                            "and press articles about them, each with a 1–2 sentence summary.")
                 render_filings(fil, now, 60)
         with right:
-            st.markdown("##### Most mentioned")
             top = mentions.most_common(12)
             if top:
                 sent = {t: sum(a["sentiment"] for a in items if t in a["tickers"]) for t, _ in top}
-                fig = go.Figure(go.Bar(
-                    x=[n for _, n in top][::-1], y=[t for t, _ in top][::-1], orientation="h",
-                    marker_color=[UP if sent[t] > 0 else DOWN if sent[t] < 0 else REF for t, _ in top][::-1],
-                    text=[str(n) for _, n in top][::-1], textposition="outside", cliponaxis=False))
-                fig.update_layout(height=26 * len(top) + 40, margin=dict(t=0, b=0, l=0, r=30),
-                                  xaxis=dict(visible=False), yaxis=dict(tickfont=dict(color="#9aa0ab")),
-                                  plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)", bargap=.35)
-                st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
+                tone = {"Positive": IB.GREEN, "Mixed": IB.YELLOW, "Negative": IB.RED}
+                IB.figure_card("Most Mentioned", IB.hbars(
+                    [t for t, _ in top], [n for _, n in top],
+                    color=[tone["Positive" if sent[t] > 0 else "Negative" if sent[t] < 0 else "Mixed"] for t, _ in top]),
+                    "newsm", items=[(k, c, "") for k, c in tone.items()])
                 st.caption("Bar colour = tone of the coverage (keyword-based, rough).")
             st.markdown("##### By sector")
             by_sector = Counter(SECTOR_EN.get(s, s) for a in items for s in a["sectors"])

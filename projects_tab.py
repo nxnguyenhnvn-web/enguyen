@@ -10,6 +10,7 @@ from datetime import datetime, timedelta
 import plotly.graph_objects as go
 import streamlit as st
 
+import ib_charts as IB
 import analysis as A
 import news_feed as NF
 import news_tab as NT
@@ -148,10 +149,9 @@ def _gantt(projects: list[dict], now: datetime):
                     text=[f"{_fmt_date(e)}: {html.escape(e['event'])}{_target(e)}" for e in ev],
                     hovertemplate="%{text}<extra></extra>"))
     fig.add_vline(x=now.strftime("%Y-%m-%d"), line=dict(color="#6b7280", dash="dot", width=1))
-    fig.update_layout(height=30 * len(ps) + 60, margin=dict(l=0, r=10, t=10, b=0),
-                      plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)",
-                      xaxis=dict(gridcolor="#1f2430", tickfont=dict(color="#9aa0ab")),
-                      yaxis=dict(autorange="reversed", tickfont=dict(color="#c9ccd1", size=11)))
+    IB.style(fig, 30 * len(ps) + 40, right=10)
+    fig.update_xaxes(tickangle=0, nticks=5)
+    fig.update_yaxes(autorange="reversed", showgrid=False, tickfont=dict(color=IB.TEXT, size=11))
     return fig
 
 
@@ -253,23 +253,16 @@ def _progress(p: dict, shot: tuple | None):
             df["date"] = pd.to_datetime(df["date"])
             for k in ("built", "water", "vegetation"):            # 3-month median hides one-off misreadings
                 df[k] = df[k].rolling(3, center=True, min_periods=1).median() * 100
-            fig = go.Figure()
-            for k, name, colour in (("built", "Bare ground / built", "#f26f21"), ("water", "Water", "#1f6feb"),
-                                    ("vegetation", "Vegetation", "#00c076")):
-                fig.add_trace(go.Scatter(x=df["date"], y=df[k], name=name, mode="lines+markers",
-                                         line=dict(color=colour, width=2), marker=dict(size=4)))
-            fig.update_layout(height=260, margin=dict(l=0, r=0, t=10, b=0), yaxis_title="% of frame",
-                              plot_bgcolor="rgba(0,0,0,0)", paper_bgcolor="rgba(0,0,0,0)",
-                              legend=dict(orientation="h", y=1.15, font=dict(color="#c9ccd1")),
-                              xaxis=dict(gridcolor="#1f2430", tickfont=dict(color="#9aa0ab")),
-                              yaxis=dict(gridcolor="#1f2430", tickfont=dict(color="#9aa0ab")))
-            st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
+            by = df.set_index("date")
+            IB.card("Land Cover, % of Frame", {"Monthly": {"series": {
+                "Bare ground / built": by["built"], "Water": by["water"], "Vegetation": by["vegetation"]},
+                "fmt": lambda v: f"{v:.0f}%", "colors": [IB.YELLOW, IB.BLUE, IB.GREEN]}}, "land", height=210)
             first, last = df.iloc[0], df.iloc[-1]
             st.caption(f"Share of the {2 * km:.0f} × {2 * km:.0f} km frame by land cover, one clear Sentinel-2 "
                        f"image a month. Bare ground / built went from {first['built']:.0f}% "
                        f"({first['date']:%b %Y}) to {last['built']:.0f}% ({last['date']:%b %Y}); water from "
                        f"{first['water']:.0f}% to {last['water']:.0f}%. Land reclamation, clearing and new "
-                       "yards push the orange line up. A rough, automatic measure — not % complete.")
+                       "yards push the yellow line up. A rough, automatic measure — not % complete.")
         else:
             st.caption("Not enough clear images to measure land change" + (f" ({err})." if err else "."))
     with right:
@@ -464,7 +457,9 @@ def render(symbols: list[str]):
 
     st.markdown("---")
     st.markdown("##### All projects – timeline")
-    st.plotly_chart(_gantt(shown, now), use_container_width=True, config={"displayModeBar": False})
+    IB.figure_card("Project Timeline", _gantt(shown, now), "gantt", items=[
+        (P.STATUS[s][0], P.STATUS[s][1], str(sum(p["status"] == s for p in shown)))
+        for s in sorted({p["status"] for p in shown}, key=lambda s: P.STATUS[s][2])])
     st.caption("● done · ○ target date · dotted line = today. Hover a dot for the milestone.")
 
     st.markdown("---")
