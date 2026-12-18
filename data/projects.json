@@ -569,6 +569,112 @@
         "https://cafef.vn/viconship-bat-tay-doanh-nghiep-nha-gelex-muon-lam-cang-bien-12000-ty-dong-don-tau-100000-tan-tai-tphcm-188261215083135566.chn",
         "https://danviet.vn/long-son-hut-viconship-va-doi-tac-lap-lien-danh-lam-cang-tong-hop-12000-ti-dong-d1483110.html"
       ]
+    },
+    {
+      "id": "song-chanh-3",
+      "short": "Song Chanh 3 port",
+      "name": "Song Chanh 3 port",
+      "name_vi": "Bến cảng Sông Chanh 3",
+      "region": "Quang Ninh",
+      "lat": 20.862,
+      "lon": 106.858,
+      "half_km": 3.0,
+      "status": "construction",
+      "tickers": [],
+      "watch": [
+        "PHP",
+        "VSC",
+        "GMD"
+      ],
+      "owner": "JV of Hateco Group, Bac Tien Phong Industrial Zone JSC (DEEP C) and Infra Asia Investment (Hong Kong)",
+      "capex": "≈ VND 3,823 bn (≈ USD 150 m)",
+      "capacity": "6 berths, ≈ 1,560 m quay, ≈ 125 ha, ≈ 12 Mt/yr, ships up to 50,000 DWT",
+      "summary": "Groundbreaking on 18 December 2026 in Lien Hoa ward, Quang Yen coastal economic zone. Phase 1 is 3 berths (780 m, about 6 Mt/yr) from Q1 2028; later phases from Q1 2030 and Q1 2035. The city told the investors to build only once detailed planning, land, environment and construction permits are complete. Serves the nearby industrial zones; new competition for Hai Phong's ports. Map location is approximate.",
+      "start": "2026-12-18",
+      "finish": "2035-03-31",
+      "timeline": [
+        {
+          "date": "2025-10-23",
+          "approx": true,
+          "event": "Investment policy and investors approved (press)"
+        },
+        {
+          "date": "2026-12-18",
+          "event": "Groundbreaking",
+          "source": "https://tienphong.vn/khoi-cong-cang-bien-hon-3800-ty-tai-quang-ninh-post1904136.tpo"
+        },
+        {
+          "date": "2028-03-31",
+          "approx": true,
+          "event": "Phase 1 opens: 3 berths, ≈ 6 Mt/yr",
+          "planned": true
+        },
+        {
+          "date": "2030-03-31",
+          "approx": true,
+          "event": "Phase 2 opens",
+          "planned": true
+        },
+        {
+          "date": "2035-03-31",
+          "approx": true,
+          "event": "Phase 3 opens: ≈ 12 Mt/yr in total",
+          "planned": true
+        }
+      ],
+      "keywords": [
+        "cảng sông chanh",
+        "song chanh 3",
+        "cảng biển hơn 3.800 tỷ",
+        "bến cảng hơn 3.800 tỷ",
+        "bến cảng 3.800 tỷ",
+        "cảng gần 3.900 tỷ"
+      ],
+      "sources": [
+        "https://tienphong.vn/khoi-cong-cang-bien-hon-3800-ty-tai-quang-ninh-post1904136.tpo",
+        "https://vnexpress.net/quang-ninh-khoi-cong-cang-gan-3-900-ty-dong-5157474.html",
+        "https://bnews.vn/khoi-cong-du-an-ben-cang-hon-3-800-ty-dong-tai-khu-kinh-te-ven-bien-quang-yen/467619.html"
+      ]
+    },
+    {
+      "id": "bac-tien-phong-ports",
+      "short": "Bac Tien Phong IZ ports",
+      "name": "Bac Tien Phong industrial zone port system (DEEP C)",
+      "name_vi": "Hệ thống cảng Khu công nghiệp Bắc Tiền Phong",
+      "region": "Quang Ninh",
+      "lat": 20.85,
+      "lon": 106.862,
+      "half_km": 3.0,
+      "status": "proposed",
+      "tickers": [],
+      "watch": [
+        "PHP",
+        "VSC",
+        "GMD"
+      ],
+      "owner": "DEEP C industrial zones with Hateco Group",
+      "capex": "Not announced",
+      "capacity": "Liquid berth 350 m (≈ 2.5 Mt/yr: LPG, LNG, fuel, chemicals); 3 general / container berths 860 m (≈ 7.5 Mt/yr); ships up to 50,000 DWT",
+      "summary": "Separate port cluster next to Song Chanh 3, launched at the same ceremony on 18 December 2026. The press gives planned capacity but no investment figure, construction start or opening date, so it is listed as planned. Map location is approximate.",
+      "start": null,
+      "finish": null,
+      "timeline": [
+        {
+          "date": "2026-12-18",
+          "event": "Roll-out of the port system announced with the Song Chanh 3 groundbreaking",
+          "source": "https://vnexpress.net/quang-ninh-khoi-cong-cang-gan-3-900-ty-dong-5157474.html"
+        }
+      ],
+      "keywords": [
+        "cảng bắc tiền phong",
+        "cảng khu công nghiệp bắc tiền phong",
+        "cảng kcn bắc tiền phong"
+      ],
+      "sources": [
+        "https://vnexpress.net/quang-ninh-khoi-cong-cang-gan-3-900-ty-dong-5157474.html",
+        "https://bnews.vn/khoi-cong-du-an-ben-cang-hon-3-800-ty-dong-tai-khu-kinh-te-ven-bien-quang-yen/467619.html",
+        "https://tienphong.vn/khoi-cong-cang-bien-hon-3800-ty-tai-quang-ninh-post1904136.tpo"
+      ]
     }
   ]
 }
