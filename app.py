@@ -20,6 +20,7 @@ import ib_charts as IB
 import news_tab as NT
 import port_plan_tab as PP
 import projects_tab as PT
+import strategy_tab as SB
 import thesis as TH
 import volume_tab as VT
 
@@ -487,6 +488,8 @@ with tab_stock:
 with tab_fc:
     sym_f = st.selectbox("Ticker", list(res), key="fc_sym")
     rf = res[sym_f]
+    SB.render(sym_f, res)
+    st.markdown("### Price forecast")
     st.caption(f"Horizon {horizon} sessions · lookback {lookback} · {paths} paths · {windows} backtest windows. "
                "The model samples possible future price paths from the recent candles.")
     if st.button(f"Run forecast + backtest for {sym_f}", type="primary"):

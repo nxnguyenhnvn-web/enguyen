@@ -1,0 +1,294 @@
+"""Entry / exit rule tester for Vietnamese stocks (daily bars, long only). No Streamlit code in here.
+
+How a trade is simulated
+  * A rule is checked on the close; the order is filled at the NEXT session's open, so nothing looks ahead.
+  * Shares bought on day T can be sold from T+3 (they settle in the afternoon of T+2).
+  * Stop, target and trailing stop work inside the day once the shares can be sold; a gap through the level fills at the open.
+    If stop and target are both touched on one day, the stop is taken.
+  * A day locked at the price limit (one price all day) or without volume cannot be traded.
+  * Costs: brokerage fee on both sides and the 0.1% tax on every sale.
+"""
+from __future__ import annotations
+
+import itertools
+import math
+
+import numpy as np
+import pandas as pd
+
+SETTLE, TAX, YEAR = 3, .001, 250
+PARAMS = {"fast": 20, "slow": 50, "long": 200, "rsi_n": 14, "rsi_lo": 35, "rsi_hi": 70, "high_n": 20, "low_n": 10,
+          "vol_x": 1.5, "st_n": 10, "st_k": 3.0, "bb_n": 20, "bb_k": 2.0}
+
+ENTRY = {
+    "cross": "Fast MA crosses above slow MA", "above": "Fast MA is above slow MA", "long": "Close is above long MA",
+    "macd": "MACD crosses above its signal", "rsi_dip": "RSI climbs back above the oversold level", "rsi_50": "RSI is above 50",
+    "high": "Close at a new N-day high", "bb": "Close climbs back above the lower Bollinger band",
+    "st": "Supertrend turns up", "vol": "Volume is well above its 20-day average"}
+EXIT = {
+    "cross": "Fast MA is below slow MA", "fast": "Close is below fast MA", "macd": "MACD crosses below its signal",
+    "rsi_hot": "RSI falls back below the overbought level", "low": "Close at a new N-day low", "st": "Supertrend turns down"}
+
+PRESETS = {
+    "Trend following": {"entry": ["cross"], "exit": ["cross"], "trail": 15},
+    "Breakout": {"entry": ["high", "vol"], "exit": ["low"], "stop": 7},
+    "Buy the dip in an uptrend": {"entry": ["rsi_dip", "long"], "exit": ["rsi_hot"], "stop": 7, "target": 15},
+    "Supertrend": {"entry": ["st"], "exit": ["st"]},
+    "MACD momentum": {"entry": ["macd", "long"], "exit": ["macd"], "stop": 7},
+    "Bollinger rebound": {"entry": ["bb"], "exit": ["rsi_hot"], "stop": 7, "target": 10},
+}
+
+
+def config(**kw) -> dict:
+    """Complete rule set. stop, target, trail in %, 0 = off; days = longest holding time, 0 = off."""
+    c = {"entry": [], "exit": [], "all": True, "window": 3, "stop": 0, "target": 0, "trail": 0, "days": 0, "fee": .15, **PARAMS}
+    c.update(kw)
+    return c
+
+
+# ---------------------------------------------------------------- indicators
+class Signals:
+    """Rules on one price history; each indicator is worked out once per setting."""
+
+    def __init__(self, d: pd.DataFrame):
+        d = d.dropna(subset=["open", "high", "low", "close"]).reset_index(drop=True)
+        self.d, self.c, self.h, self.l = d, d["close"], d["high"], d["low"]
+        self._m: dict = {}
+
+    def _get(self, key, fn):
+        if key not in self._m:
+            self._m[key] = fn()
+        return self._m[key]
+
+    def ma(self, n):
+        return self._get(("ma", n), lambda: self.c.rolling(int(n)).mean())
+
+    def rsi(self, n):
+        def f():
+            x = self.c.diff()
+            g, s = x.clip(lower=0).ewm(alpha=1 / n, adjust=False).mean(), (-x.clip(upper=0)).ewm(alpha=1 / n, adjust=False).mean()
+            return (100 - 100 / (1 + g / s.replace(0, np.nan))).where(self.c.index >= n)
+        return self._get(("rsi", n), f)
+
+    def macd(self):
+        def f():
+            m = self.c.ewm(span=12, adjust=False).mean() - self.c.ewm(span=26, adjust=False).mean()
+            return (m - m.ewm(span=9, adjust=False).mean()).where(self.c.index >= 34)
+        return self._get("macd", f)
+
+    def supertrend(self, n, k):
+        """+1 / -1 for each bar."""
+        def f():
+            h, l, c = self.h.values, self.l.values, self.c.values
+            pc = np.r_[c[0], c[:-1]]
+            atr = pd.Series(np.maximum(h - l, np.maximum(abs(h - pc), abs(l - pc)))).ewm(alpha=1 / n, adjust=False).mean().values
+            up, dn, out = (h + l) / 2 + k * atr, (h + l) / 2 - k * atr, np.ones(len(c))
+            for i in range(1, len(c)):
+                if c[i - 1] <= up[i - 1]:
+                    up[i] = min(up[i], up[i - 1])
+                if c[i - 1] >= dn[i - 1]:
+                    dn[i] = max(dn[i], dn[i - 1])
+                out[i] = 1 if c[i] > up[i - 1] else -1 if c[i] < dn[i - 1] else out[i - 1]
+            return pd.Series(out)
+        return self._get(("st", n, k), f)
+
+    @staticmethod
+    def _up(a, b):
+        """a crosses above b"""
+        now, b = a > b, b if isinstance(b, pd.Series) else pd.Series(b, index=a.index)
+        return now & (a.shift() <= b.shift())
+
+    def entry(self, k: str, p: dict) -> np.ndarray:
+        def f():
+            if k == "cross":
+                return self._up(self.ma(p["fast"]), self.ma(p["slow"]))
+            if k == "above":
+                return self.ma(p["fast"]) > self.ma(p["slow"])
+            if k == "long":
+                return self.c > self.ma(p["long"])
+            if k == "macd":
+                return self._up(self.macd(), 0)
+            if k == "rsi_dip":
+                return self._up(self.rsi(p["rsi_n"]), p["rsi_lo"])
+            if k == "rsi_50":
+                return self.rsi(p["rsi_n"]) > 50
+            if k == "high":
+                return self.c > self.h.shift().rolling(int(p["high_n"])).max()
+            if k == "bb":
+                m = self.ma(p["bb_n"])
+                return self._up(self.c, m - p["bb_k"] * self.c.rolling(int(p["bb_n"])).std(ddof=0))
+            if k == "st":
+                s = self.supertrend(p["st_n"], p["st_k"])
+                return (s > 0) & (s.shift() < 0)
+            if k == "vol":
+                v = self.d["volume"]
+                return v > p["vol_x"] * v.shift().rolling(20).mean()
+            raise KeyError(k)
+        return self._get(("in", k) + tuple(p[x] for x in PARAMS), lambda: f().to_numpy(dtype=bool))
+
+    def exit(self, k: str, p: dict) -> np.ndarray:
+        def f():
+            if k == "cross":
+                return self.ma(p["fast"]) < self.ma(p["slow"])
+            if k == "fast":
+                return self.c < self.ma(p["fast"])
+            if k == "macd":
+                return self._up(-self.macd(), 0)
+            if k == "rsi_hot":
+                return self._up(-self.rsi(p["rsi_n"]), -p["rsi_hi"])
+            if k == "low":
+                return self.c < self.l.shift().rolling(int(p["low_n"])).min()
+            if k == "st":
+                return self.supertrend(p["st_n"], p["st_k"]) < 0
+            raise KeyError(k)
+        return self._get(("out", k) + tuple(p[x] for x in PARAMS), lambda: f().to_numpy(dtype=bool))
+
+    def entries(self, p: dict) -> np.ndarray:
+        """All or any of the chosen rules. With "all", a rule stays valid for `window` sessions, so that rules which fire a few
+        days apart can work together; the signal comes on the day the last of them is met."""
+        if not p["entry"]:
+            return np.zeros(len(self.c), bool)
+        got = [self.entry(k, p) for k in p["entry"]]
+        if not p["all"]:
+            return np.logical_or.reduce(got)
+        if len(got) == 1:
+            return got[0]
+        w = max(1, int(p["window"]))
+        live = np.logical_and.reduce([pd.Series(g).rolling(w, min_periods=1).max().to_numpy() > 0 for g in got])
+        return live & np.logical_or.reduce(got) & ~np.r_[False, live[:-1]]
+
+    def exits(self, p: dict) -> np.ndarray:
+        return np.logical_or.reduce([np.zeros(len(self.c), bool)] + [self.exit(k, p) for k in p["exit"]])
+
+
+# ---------------------------------------------------------------- simulation
+def run(sig: Signals, p: dict, start: int = 0, end: int | None = None) -> dict:
+    """Trade the rules on bars start..end-1 with all the money in each trade."""
+    end = len(sig.c) if end is None else end
+    o, h, l, c = (sig.d[x].tolist() for x in ("open", "high", "low", "close"))
+    v = sig.d["volume"].tolist()
+    buy, sell = sig.entries(p), sig.exits(p)
+    fee, stop, target, trail, limit = p["fee"] / 100, p["stop"] / 100, p["target"] / 100, p["trail"] / 100, int(p["days"])
+    cash, shares, trades, eq = 1.0, 0.0, [], []
+    want_in = want_out = False
+    why, ei, ep, peak, spent = "", 0, 0.0, 0.0, 0.0
+    for i in range(start, end):
+        pc = c[i - 1] if i else o[i]
+        locked = not v[i] or (h[i] == l[i] and abs(c[i] / pc - 1) > .04)
+        if shares and i - ei >= SETTLE and not locked:
+            px = 0.0
+            if want_out:
+                px = o[i]
+            else:
+                low = max(ep * (1 - stop) if stop else 0, peak * (1 - trail) if trail else 0)
+                high = ep * (1 + target) if target else math.inf
+                if low and l[i] <= low:
+                    px = min(o[i], low)
+                    why = "Stop" if stop and low == ep * (1 - stop) else "Trailing stop"
+                elif h[i] >= high:
+                    px, why = max(o[i], high), "Target"
+            if px:
+                cash = shares * px * (1 - fee - TAX)
+                trades.append({"in": ei, "out": i, "buy": ep, "sell": px, "ret": cash / spent - 1, "why": why, "open": False})
+                shares, want_out, want_in = 0.0, False, False
+        elif want_in and not shares and not locked:
+            ep, ei, peak, spent = o[i], i, o[i], cash
+            shares, cash, want_in = cash * (1 - fee) / ep, 0.0, False
+        if shares:
+            peak = max(peak, c[i])
+            if not want_out:
+                if sell[i]:
+                    want_out, why = True, "Exit rule"
+                elif limit and i - ei + 1 >= limit:
+                    want_out, why = True, "Time limit"
+        else:
+            want_in = bool(buy[i]) and not sell[i]
+        eq.append(cash + shares * c[i])
+    state = {"pos": "in" if shares else "out", "buy_next": want_in, "sell_next": want_out, "why": why if want_out else ""}
+    if shares:
+        low = max(ep * (1 - stop) if stop else 0, peak * (1 - trail) if trail else 0)
+        state |= {"since": ei, "price": ep, "stop": low or None, "target": ep * (1 + target) if target else None}
+        trades.append({"in": ei, "out": end - 1, "buy": ep, "sell": c[end - 1], "ret": shares * c[end - 1] / spent - 1,
+                       "why": "Still open", "open": True})
+    return {"trades": trades, "equity": np.array(eq), "state": state, "start": start, "end": end}
+
+
+def _risk(eq: np.ndarray) -> dict:
+    r = np.diff(np.r_[1.0, eq]) / np.r_[1.0, eq[:-1]]
+    down = math.sqrt(np.mean(np.minimum(r, 0) ** 2)) if len(r) else 0
+    sd = r.std()
+    return {"net": eq[-1] - 1, "cagr": eq[-1] ** (YEAR / len(eq)) - 1, "dd": float((1 - eq / np.maximum.accumulate(np.r_[1.0, eq])[1:]).max()),
+            "sharpe": r.mean() / sd * math.sqrt(YEAR) if sd > 0 else math.nan,
+            "sortino": r.mean() / down * math.sqrt(YEAR) if down > 0 else math.nan}
+
+
+def stats(bt: dict) -> dict:
+    done = [t for t in bt["trades"] if not t["open"]]
+    win, loss = [t["ret"] for t in done if t["ret"] > 0], [t["ret"] for t in done if t["ret"] <= 0]
+    days = sum(t["out"] - t["in"] for t in bt["trades"])
+    return {**_risk(bt["equity"]), "trades": len(done), "win": len(win) / len(done) if done else math.nan,
+            "pf": sum(win) / -sum(loss) if loss and sum(loss) < 0 else math.nan,
+            "avg_win": np.mean(win) if win else math.nan, "avg_loss": np.mean(loss) if loss else math.nan,
+            "hold": np.mean([t["out"] - t["in"] for t in done]) if done else math.nan, "exposure": days / max(1, len(bt["equity"]))}
+
+
+def hold(sig: Signals, start: int, end: int, fee: float) -> np.ndarray:
+    """Value of buying at the first open and keeping the shares."""
+    return sig.c.to_numpy()[start:end] / sig.d["open"].iloc[start] * (1 - fee / 100)
+
+
+# ---------------------------------------------------------------- search
+def candidates(fee: float) -> list[dict]:
+    e = []
+    for f, s in ((10, 30), (20, 50), (10, 50), (50, 100)):
+        e += [dict(entry=["cross"], exit=["cross"], fast=f, slow=s)]
+    for n, x in itertools.product((20, 55), (10, 20)):
+        e += [dict(entry=["high"], exit=["low"], high_n=n, low_n=x), dict(entry=["high", "vol"], exit=["low"], high_n=n, low_n=x)]
+    for k in (2.0, 3.0):
+        e += [dict(entry=["st"], exit=["st"], st_k=k), dict(entry=["st", "long"], exit=["st"], st_k=k)]
+    e += [dict(entry=["macd"], exit=["macd"]), dict(entry=["macd", "long"], exit=["macd"]), dict(entry=["macd", "above"], exit=["fast"])]
+    for lo in (30, 35, 40):
+        e += [dict(entry=["rsi_dip"], exit=["rsi_hot"], rsi_lo=lo), dict(entry=["rsi_dip", "long"], exit=["rsi_hot"], rsi_lo=lo)]
+    e += [dict(entry=["bb"], exit=["rsi_hot"]), dict(entry=["bb", "long"], exit=["rsi_hot"])]
+    out = []
+    for x, stop, trail, target in itertools.product(e, (0, 7, 10), (0, 10, 15), (0, 15, 25)):
+        if not (stop and trail and trail <= stop):
+            out.append(config(**x, stop=stop, trail=trail, target=target, fee=fee))
+    return out
+
+
+def search(sig: Signals, start: int, end: int, fee: float, top: int = 8, split: float = .7, min_trades: int = 6) -> dict | None:
+    """Rank the candidates on the first part of the period only; the last part then shows how they do on unseen prices."""
+    cut = start + int((end - start) * split)
+    if cut - start < 200 or end - cut < 60:
+        return None
+    found, tried = [], 0
+    for p in candidates(fee):
+        tried += 1
+        a = stats(run(sig, p, start, cut))
+        if a["trades"] >= min_trades and a["net"] > 0 and not math.isnan(a["sharpe"]):
+            found.append((a["sharpe"], p, a))
+    found.sort(key=lambda x: -x[0])
+    best, seen = [], set()
+    for _, p, a in found:                                    # keep variety: at most two versions of one entry idea
+        k = tuple(p["entry"])
+        if sum(s == k for s in (tuple(b["p"]["entry"]) for b in best)) >= 2 or (round(a["net"], 6), a["trades"]) in seen:
+            continue
+        seen.add((round(a["net"], 6), a["trades"]))
+        best.append({"p": p, "train": a, "test": stats(run(sig, p, cut, end))})
+        if len(best) == top:
+            break
+    return {"best": best, "tried": tried, "cut": cut, "hold_train": _risk(hold(sig, start, cut, fee)),
+            "hold_test": _risk(hold(sig, cut, end, fee))}
+
+
+def describe(p: dict) -> str:
+    """Short text for a rule set."""
+    i = {"cross": f"MA{p['fast']} crosses above MA{p['slow']}", "above": f"MA{p['fast']} above MA{p['slow']}", "long": f"close above MA{p['long']}",
+         "macd": "MACD crosses up", "rsi_dip": f"RSI back above {p['rsi_lo']}", "rsi_50": "RSI above 50", "high": f"new {p['high_n']}-day high",
+         "bb": "back above lower Bollinger band", "st": f"Supertrend({p['st_n']}, {p['st_k']:g}) turns up", "vol": f"volume above {p['vol_x']:g}× average"}
+    x = {"cross": f"MA{p['fast']} below MA{p['slow']}", "fast": f"close below MA{p['fast']}", "macd": "MACD crosses down",
+         "rsi_hot": f"RSI back below {p['rsi_hi']}", "low": f"new {p['low_n']}-day low", "st": "Supertrend turns down"}
+    out = [x[k] for k in p["exit"]] + [f"{n} {p[k]:g}%" for k, n in (("stop", "stop"), ("trail", "trailing stop"), ("target", "target")) if p[k]]
+    out += [f"after {p['days']} sessions"] if p["days"] else []
+    return f"Buy: {(' + ' if p['all'] else ' or ').join(i[k] for k in p['entry']) or '–'} · Sell: {' or '.join(out) or '–'}"

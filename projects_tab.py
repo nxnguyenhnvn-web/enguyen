@@ -256,13 +256,13 @@ def _progress(p: dict, shot: tuple | None):
             by = df.set_index("date")
             IB.card("Land Cover, % of Frame", {"Monthly": {"series": {
                 "Bare ground / built": by["built"], "Water": by["water"], "Vegetation": by["vegetation"]},
-                "fmt": lambda v: f"{v:.0f}%", "colors": [IB.YELLOW, IB.BLUE, IB.GREEN]}}, "land", height=210)
+                "fmt": lambda v: f"{v:.0f}%", "colors": [IB.ORANGE, IB.BLUE, IB.GREEN]}}, "land", height=210)
             first, last = df.iloc[0], df.iloc[-1]
             st.caption(f"Share of the {2 * km:.0f} × {2 * km:.0f} km frame by land cover, one clear Sentinel-2 "
                        f"image a month. Bare ground / built went from {first['built']:.0f}% "
                        f"({first['date']:%b %Y}) to {last['built']:.0f}% ({last['date']:%b %Y}); water from "
                        f"{first['water']:.0f}% to {last['water']:.0f}%. Land reclamation, clearing and new "
-                       "yards push the yellow line up. A rough, automatic measure — not % complete.")
+                       "yards push the orange line up. A rough, automatic measure — not % complete.")
         else:
             st.caption("Not enough clear images to measure land change" + (f" ({err})." if err else "."))
     with right:

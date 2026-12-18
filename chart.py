@@ -31,8 +31,11 @@ def _fc(fc, paths: bool) -> dict | None:
 
 
 def render(df: pd.DataFrame, symbol: str, fc: dict | None = None, paths: bool = False, height: int = 720,
-           default_range: str = "1Y", key: str = "main"):
-    payload = {"bars": _bars(df), "fc": _fc(fc, paths), "symbol": symbol, "range": default_range, "key": key}
+           default_range: str = "1Y", key: str = "main",
+           markers: list | None = None, table: list | None = None):
+    """markers: Lightweight Charts series markers (trades). table: [(name, value)] shown at the top right."""
+    payload = {"bars": _bars(df), "fc": _fc(fc, paths), "symbol": symbol, "range": default_range, "key": key,
+               "markers": markers or [], "table": table or []}
     html = TEMPLATE.replace("__LWC__", LWC).replace("__DATA__", json.dumps(payload)).replace("__H__", str(height))
     components.html(html, height=height, scrolling=False)
 
@@ -61,6 +64,9 @@ button.on{background:#2a1d14}
 #legend{position:absolute;left:8px;top:6px;z-index:5;pointer-events:none;line-height:1.55;font-variant-numeric:tabular-nums}
 #legend .sym{color:#e8eaed;font-weight:700;margin-right:6px} #legend span{margin-right:8px}
 .sub{position:absolute;left:8px;z-index:5;pointer-events:none;font-variant-numeric:tabular-nums}
+#stats{position:absolute;right:74px;top:8px;z-index:6;border-collapse:collapse;background:#0b0d12e6;pointer-events:none;font-size:11px}
+#stats td{border:1px solid #2f3442;padding:3px 9px} #stats td:last-child{text-align:right;color:#fff;font-weight:700}
+@media(max-width:700px){#stats{display:none}}
 </style></head><body>
 <div id="bar">
   <div class="grp" id="ranges"></div>
@@ -77,7 +83,7 @@ button.on{background:#2a1d14}
   <label>MACD (f, s, sig) <input id="s_macd"></label>
   <label>STOCH (k, smooth, d) <input id="s_stoch"></label>
 </div>
-<div id="wrap"><div id="chart"></div><div id="legend"></div></div>
+<div id="wrap"><div id="chart"></div><div id="legend"></div><table id="stats"></table></div>
 <script>
 const D = __DATA__, H = __H__, LC = LightweightCharts;
 const STORE = "enguyen-chart-v1";
@@ -125,7 +131,8 @@ let chart=null, legendFns=[], curRange=D.range;
 const fmt=v=>v==null?"–":(+v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
 const fvol=v=>v>=1e6?(v/1e6).toFixed(2)+"M":v>=1e3?(v/1e3).toFixed(1)+"K":String(v);
 function setRange(r){curRange=r;if(!chart)return;document.querySelectorAll("#ranges button").forEach(b=>b.className=b.dataset.r==r?"on":"");
-  const n=Math.min(RANGES[r],bars.length), extra=(S.ovl.FC&&D.fc)?D.fc.mean.length+2:3;
+  const n=Math.min(RANGES[r],bars.length), W=document.getElementById("chart").clientWidth,
+    extra=D.table.length&&W>700?Math.round(n*200/(W-260)):(S.ovl.FC&&D.fc)?D.fc.mean.length+2:3;  // room for the table
   chart.timeScale().setVisibleLogicalRange({from:bars.length-n,to:bars.length-1+extra})}
 
 function build(keepRange){
@@ -149,6 +156,9 @@ function build(keepRange){
     ? chart.addSeries(LC.CandlestickSeries,{upColor:UP,downColor:DOWN,borderUpColor:UP,borderDownColor:DOWN,wickUpColor:UP,wickDownColor:DOWN})
     : chart.addSeries(LC.AreaSeries,{lineColor:"#f26f21",topColor:"rgba(242,111,33,.25)",bottomColor:"rgba(242,111,33,0)",lineWidth:2});
   main.setData(S.type=="candle"?bars:bars.map(b=>({time:b.time,value:b.close})));
+  if(D.markers.length){  // arrows always, their text only when there is room for it
+    const bare=D.markers.map(m=>({...m,text:""})), mk=LC.createSeriesMarkers(main,bare); let full=false;
+    chart.timeScale().subscribeVisibleLogicalRangeChange(v=>{if(!v)return;const f=w/(v.to-v.from)>3.2;if(f!=full){full=f;mk.setMarkers(f?D.markers:bare)}})}
   const over=[];
   if(S.ovl.MA) nums(S.ma).forEach((n,i)=>over.push(["MA"+n,sma(closes,n),PAL[i%PAL.length]]));
   if(S.ovl.EMA) nums(S.ema).forEach((n,i)=>over.push(["EMA"+n,ema(closes,n),PAL[(i+3)%PAL.length]]));
@@ -203,6 +213,7 @@ function build(keepRange){
   if(prev) chart.timeScale().setVisibleLogicalRange(prev); else setRange(curRange);
   draw(bars.length-1); setTimeout(()=>draw(bars.length-1),50);  // again once panes have their heights
 }
+document.getElementById("stats").innerHTML=D.table.map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join("");
 let lastW=0;
 new ResizeObserver(()=>{const w=document.getElementById("chart").clientWidth;
   if(w<50||w==lastW)return; lastW=w;

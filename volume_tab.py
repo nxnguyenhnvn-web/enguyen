@@ -208,7 +208,7 @@ def _history(d: pd.DataFrame, s: pd.Series, pick: str):
     rng = dict(ranges={"1Y": 12, "2Y": 24, "3Y": 36, "All": None}, day="%b %Y")
     a, b = st.columns(2)
     with a:
-        IB.card("Monthly Volume, TEU", {"Monthly": {"series": {pick: t}, "fmt": IB.short, "bars": True}}, "vm", default="3Y", **rng)
+        IB.card("Monthly Volume, TEU", {"Monthly": {"series": {pick: t}, "fmt": IB.short, "bars": True, "updown": True}}, "vm", default="3Y", **rng)
     with b:
         IB.card("Year by Year, TEU", {"Monthly": {"series": by_year, "fmt": IB.short}}, "vy", at=MONTHS[int(s.index.max()[5:]) - 1],
                 height=234)
@@ -225,7 +225,7 @@ def _history(d: pd.DataFrame, s: pd.Series, pick: str):
         y, span = last[:4], f"Jan–{MONTHS[len(ms) - 1]}"
         IB.figure_card("Largest Terminals, TEU", IB.butterfly(
             list(top), list(old[top]), list(new[top]), str(int(y) - 1), y, height=314), "vb",
-            items=[(f"{span} {int(y) - 1}", IB.GREEN, IB.short(old.sum())), (f"{span} {y}", IB.BLUE, IB.short(new.sum()))])
+            items=[(f"{span} {int(y) - 1}", IB.ORANGE, IB.short(old.sum())), (f"{span} {y}", IB.BLUE, IB.short(new.sum()))])
 
 
 def render():
@@ -259,7 +259,7 @@ def render():
         g = g[g.month >= FULL_FROM]
     s = g.groupby("month").teu.sum().sort_index()
     _history(d, s, pick)
-    note = "Gaps are months with no figure."
+    note = "Green bar = above the month before, red = below. Gaps are months with no figure."
     if kind != "Terminal":
         note += " Adds up, at 100%: " + ", ".join(sorted(g[g.month >= _prev_year(last)].port.unique())) + "."
     if pick in ("GMD", "VSC", "Nam Hải Đình Vũ"):
