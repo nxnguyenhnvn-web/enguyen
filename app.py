@@ -18,6 +18,7 @@ import data as D
 import features as FE
 import forecast as F
 import news_tab as NT
+import port_plan_tab as PP
 import projects_tab as PT
 import thesis as TH
 
@@ -318,8 +319,12 @@ strip = (_q("VN-INDEX", f"{market['close']:,.2f}" if market else "–", f"{idx_c
          + f"<div class='q qt'>{pd.Timestamp.now(tz='Asia/Ho_Chi_Minh'):%d %b %Y %H:%M} ICT</div>")
 st.markdown(f"<div class='qstrip'>{strip}</div>", unsafe_allow_html=True)
 
-tab_rank, tab_stock, tab_ml, tab_fc, tab_macro, tab_news, tab_proj = st.tabs(
-    ["Ranking", "Stock detail", "ML ranking", "Forecast & backtest", "Macro", "News", "Projects"])
+tab_rank, tab_stock, tab_ml, tab_fc, tab_macro, tab_news, tab_proj, tab_plan = st.tabs(
+    ["Ranking", "Stock detail", "ML ranking", "Forecast & backtest", "Macro", "News", "Projects", "Port plan"])
+
+# Needs no downloads, so it is drawn first instead of waiting for the tabs before it.
+with tab_plan:
+    PP.render(symbols)
 
 # ------------------------------------------------------------------ ranking
 with tab_rank:
