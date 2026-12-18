@@ -152,6 +152,37 @@ def history(symbol: str, days: int = 1500, cross_check: bool = True) -> pd.DataF
     return out
 
 
+def intraday(symbol: str) -> pd.DataFrame:
+    """Finished 30-minute bars in 1,000 VND (index in points), Vietnam time at the START of each bar. Never raises.
+
+    Vietstock has a year; VNDirect about six months and Entrade about three serve when it does not answer."""
+    now, kind = int(time.time()), "index" if "INDEX" in symbol else "stock"
+    span = f"from={now - 400 * 86400}&to={now + 3600}"
+    for url, extra, scale in (
+            (f"https://api.vietstock.vn/tvnew/history?symbol={symbol}&resolution=30&{span}", {"Referer": "https://stockchart.vietstock.vn/"}, 1 if kind == "index" else 1000),
+            (f"https://dchart-api.vndirect.com.vn/dchart/history?resolution=30&symbol={symbol}&{span}",
+             {"Origin": "https://dchart.vndirect.com.vn", "Referer": "https://dchart.vndirect.com.vn/"}, 1),
+            (f"https://services.entrade.com.vn/chart-api/v2/ohlcs/{kind}?{span}&symbol={symbol}&resolution=30", {}, 1)):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={**UA, **extra}), timeout=8) as r:
+                d = json.loads(r.read())
+            t = pd.to_datetime(np.array(d["t"], dtype="int64"), unit="s")
+            df = pd.DataFrame({"time": t + pd.Timedelta(hours=7), **{n: np.array(d[k], float) / scale for n, k in (("open", "o"), ("high", "h"), ("low", "l"), ("close", "c"))},
+                               "volume": np.array(d["v"], float)})
+            df = df[t + pd.Timedelta(minutes=30) <= pd.Timestamp(now, unit="s")]             # the bar being formed is left out
+            if kind == "stock":
+                df = df[df["volume"] > 0]
+            df = df.drop_duplicates("time").sort_values("time")
+            hole = df["time"].diff() > pd.Timedelta(days=20)                                   # keep only what follows the last long gap
+            if hole.any():
+                df = df[df["time"] >= df.loc[hole, "time"].iloc[-1]]
+            if len(df):
+                return df.reset_index(drop=True)
+        except Exception:
+            continue
+    return pd.DataFrame()
+
+
 def profile(symbol: str) -> dict:
     try:
         return _get(f"{IQ}/company/{symbol}")["data"] or {}

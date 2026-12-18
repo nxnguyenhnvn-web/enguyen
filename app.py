@@ -107,8 +107,18 @@ div[data-testid="stExpander"] summary p {font-size: .86rem; font-weight: 700; co
 [class*="st-key-detail_sym"], [class*="st-key-fc_sym"] {max-width: 240px;}
 
 /* strategy settings as one window */
-.st-key-sb_order {background: #0d0f12; border: 1px solid #23272e; padding: 0 10px 10px; gap: .5rem !important;}
-.st-key-sb_order h3 {margin: 0 -10px !important; border-width: 0 0 1px;}
+.st-key-sb_order {background: #07103f; border: 1px solid #4a4f58; padding: 0 10px 10px; gap: .5rem !important;}
+.st-key-sb_order h3 {margin: 0 -10px !important; border-width: 0 0 1px; background: linear-gradient(#3a3f47, #1d2025); border-color: #4a4f58; color: #f2f4f7;}
+.st-key-sb_order [data-testid="stWidgetLabel"] p {color: #c4d0ee;}
+.st-key-sb_order :is(.stSelectbox, .stMultiSelect, .stNumberInput) :is([role="group"], [data-testid="stNumberInputContainer"]) {background: #0c0e14; border-color: #5566a0;}
+.st-key-sb_order .stMultiSelect [role="group"] [role="group"] {background: transparent;}
+.st-key-sb_order .stMultiSelect [data-tag] {background: #2b4a78;}
+.st-key-sb_order .stNumberInput [data-testid="stNumberInputContainer"] button {background: #2a2e35; border-color: #5566a0;}
+.st-key-sb_order .stButtonGroup button[data-variant] {background: #16181c; border-color: #5566a0;}
+.st-key-sb_order .stButtonGroup button:is([aria-checked="true"], [data-selected="true"]) {background: #2b4a78; border-color: #4aa3ff;}
+.st-key-sb_order .stButtonGroup button:is([aria-checked="true"], [data-selected="true"]) p {color: #fff;}
+.st-key-sb_order div[data-testid="stExpander"] details {background: #050b2c; border-color: #5566a0;}
+.st-key-sb_order div[data-testid="stExpander"] summary {background: #121c55;}
 .st-key-sb_order [data-testid="stElementContainer"]:has(h3), .st-key-sb_order [data-testid="stMarkdownContainer"]:has(h3) {overflow: visible; margin-bottom: 0 !important;}
 
 /* sidebar watchlist */

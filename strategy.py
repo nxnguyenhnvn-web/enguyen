@@ -1,4 +1,4 @@
-"""Entry / exit rule tester for Vietnamese stocks (daily bars). No Streamlit code in here.
+"""Entry / exit rule tester for Vietnamese stocks (daily or 30-minute bars). No Streamlit code in here.
 
 How a trade is simulated
   * A rule is checked on the close; the order is filled at the NEXT session's open, so nothing looks ahead.
@@ -8,6 +8,8 @@ How a trade is simulated
   * A day locked at the price limit (one price all day) or without volume cannot be traded.
   * With short=True the exit rules also open a short position and the entry rules close it. Stops mirror those of a purchase. A short
     can be closed from the next session; the cost of borrowing the shares is not included.
+  * 30-minute bars: "close" and "open" mean those of the bar, and shares can be sold from 13:00 two sessions after the purchase, when
+    they arrive. Lengths of indicators count bars; the longest holding time still counts sessions.
   * Costs: brokerage fee on both sides and the 0.1% tax on every sale.
 """
 from __future__ import annotations
@@ -74,6 +76,20 @@ class Signals:
             self.b = pd.DataFrame({"c": x, "ma": x.rolling(50).mean()}).reindex(x.index.union(t)).ffill().reindex(t).reset_index(drop=True)
         self.d, self.c, self.h, self.l = d, d["close"], d["high"], d["low"]
         self._m: dict = {}
+        t = pd.DatetimeIndex(d["time"])
+        self.intra = bool((t != t.normalize()).any())
+        n, i = len(d), np.arange(len(d))
+        self.day = pd.factorize(t.normalize())[0]                              # number of the session of each bar
+        if self.intra:
+            first = np.searchsorted(self.day, self.day, side="left")
+            pm = np.flatnonzero(t.hour >= 13)                                  # afternoon bars
+            k = np.searchsorted(pm, np.searchsorted(self.day, self.day + 2, side="left"))
+            self.free = np.r_[pm, n][k]                                        # first bar at which shares bought in bar i can be sold
+            self.free_short = np.searchsorted(self.day, self.day + 1, side="left")
+            self.ref = self.c.to_numpy()[np.maximum(first - 1, 0)] if n else np.array([])   # close of the session before
+            self.year = YEAR * max(1, round(n / max(1, self.day[-1] + 1))) if n else YEAR
+        else:
+            self.free, self.free_short, self.ref, self.year = i + SETTLE, i + 1, self.c.shift().fillna(self.d["open"]).to_numpy(), YEAR
 
     def _get(self, key, fn):
         if key not in self._m:
@@ -225,6 +241,7 @@ def run(sig: Signals, p: dict, start: int = 0, end: int | None = None) -> dict:
     o, h, l, c = (sig.d[x].tolist() for x in ("open", "high", "low", "close"))
     v, ka, atr = sig.d["volume"].tolist(), p["atr"], sig.atr().tolist()
     buy, sell = sig.entries(p), sig.exits(p)
+    free, free_short, ref, day = sig.free.tolist(), sig.free_short.tolist(), sig.ref.tolist(), sig.day.tolist()
     fresh = sell & ~np.r_[True, sell[:-1]]                       # a short opens only on the day the exit rules are first met
     fee, stop, target, trail, limit = p["fee"] / 100, p["stop"] / 100, p["target"] / 100, p["trail"] / 100, int(p["days"])
     cash, n, side, trades, eq = 1.0, 0.0, 0, [], []              # n shares, side +1 bought, -1 sold short, 0 none
@@ -242,9 +259,8 @@ def run(sig: Signals, p: dict, start: int = 0, end: int | None = None) -> dict:
         return (max(s) if side > 0 else min(s)) if s else None, ep * (1 + side * target) if target else None
 
     for i in range(start, end):
-        pc = c[i - 1] if i else o[i]
-        locked = not v[i] or (h[i] == l[i] and abs(c[i] / pc - 1) > .04)
-        if side and not locked and i - ei >= (SETTLE if side > 0 else 1):
+        locked = not v[i] or (h[i] == l[i] and abs(c[i] / ref[i] - 1) > .04)
+        if side and not locked and i >= (free if side > 0 else free_short)[ei]:
             px = 0.0
             if want_out:
                 px = o[i]
@@ -258,7 +274,7 @@ def run(sig: Signals, p: dict, start: int = 0, end: int | None = None) -> dict:
                 want = 0 if px else want
             if px:
                 cash = worth(px, True)
-                trades.append({"in": ei, "out": i, "buy": ep, "sell": px, "ret": cash / spent - 1, "why": why, "open": False, "side": side})
+                trades.append({"in": ei, "out": i, "buy": ep, "sell": px, "ret": cash / spent - 1, "why": why, "open": False, "side": side, "held": day[i] - day[ei]})
                 side, want_out = 0, False
                 if not p["short"]:
                     want = 0
@@ -274,7 +290,7 @@ def run(sig: Signals, p: dict, start: int = 0, end: int | None = None) -> dict:
                 if sell[i] if side > 0 else buy[i] and not sell[i]:
                     want_out, why = True, "Exit rule" if side > 0 else "Entry rule"
                     want = -side if p["short"] else 0
-                elif limit and i - ei + 1 >= limit:
+                elif limit and day[i] - day[ei] + 1 >= limit:
                     want_out, why = True, "Time limit"
         else:
             want = 1 if buy[i] and not sell[i] else -1 if p["short"] and fresh[i] else 0
@@ -284,24 +300,24 @@ def run(sig: Signals, p: dict, start: int = 0, end: int | None = None) -> dict:
         st, tg = levels(end - 1)
         state |= {"since": ei, "price": ep, "stop": st, "target": tg}
         trades.append({"in": ei, "out": end - 1, "buy": ep, "sell": c[end - 1], "ret": worth(c[end - 1]) / spent - 1,
-                       "why": "Still open", "open": True, "side": side})
-    return {"trades": trades, "equity": np.array(eq), "state": state, "start": start, "end": end}
+                       "why": "Still open", "open": True, "side": side, "held": day[end - 1] - day[ei]})
+    return {"trades": trades, "equity": np.array(eq), "state": state, "start": start, "end": end, "year": sig.year}
 
 
-def _risk(eq: np.ndarray) -> dict:
+def _risk(eq: np.ndarray, year: int = YEAR) -> dict:
     r = np.diff(np.r_[1.0, eq]) / np.r_[1.0, eq[:-1]]
     down = math.sqrt(np.mean(np.minimum(r, 0) ** 2)) if len(r) else 0
     sd = r.std()
-    return {"net": eq[-1] - 1, "cagr": eq[-1] ** (YEAR / len(eq)) - 1, "dd": float((1 - eq / np.maximum.accumulate(np.r_[1.0, eq])[1:]).max()),
-            "sharpe": r.mean() / sd * math.sqrt(YEAR) if sd > 0 else math.nan,
-            "sortino": r.mean() / down * math.sqrt(YEAR) if down > 0 else math.nan}
+    return {"net": eq[-1] - 1, "cagr": eq[-1] ** (year / len(eq)) - 1, "dd": float((1 - eq / np.maximum.accumulate(np.r_[1.0, eq])[1:]).max()),
+            "sharpe": r.mean() / sd * math.sqrt(year) if sd > 0 else math.nan,
+            "sortino": r.mean() / down * math.sqrt(year) if down > 0 else math.nan}
 
 
 def stats(bt: dict) -> dict:
     done = [t for t in bt["trades"] if not t["open"]]
     win, loss = [t["ret"] for t in done if t["ret"] > 0], [t["ret"] for t in done if t["ret"] <= 0]
     days = sum(t["out"] - t["in"] for t in bt["trades"])
-    return {**_risk(bt["equity"]), "trades": len(done), "win": len(win) / len(done) if done else math.nan,
+    return {**_risk(bt["equity"], bt["year"]), "trades": len(done), "win": len(win) / len(done) if done else math.nan,
             "pf": sum(win) / -sum(loss) if loss and sum(loss) < 0 else math.nan,
             "avg_win": np.mean(win) if win else math.nan, "avg_loss": np.mean(loss) if loss else math.nan,
             "hold": np.mean([t["out"] - t["in"] for t in done]) if done else math.nan, "exposure": days / max(1, len(bt["equity"]))}

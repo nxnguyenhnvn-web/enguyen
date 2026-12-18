@@ -13,9 +13,11 @@ LWC = "https://unpkg.com/lightweight-charts@5.0.8/dist/lightweight-charts.standa
 
 def _bars(df: pd.DataFrame) -> list:
     d = df[["time", "open", "high", "low", "close", "volume"]].dropna(subset=["close"])
-    return [{"time": t.strftime("%Y-%m-%d"), "open": round(float(o), 3), "high": round(float(h), 3),
+    when = pd.to_datetime(d["time"])
+    stamp = (lambda t: int(t.timestamp())) if (when != when.dt.normalize()).any() else (lambda t: t.strftime("%Y-%m-%d"))
+    return [{"time": stamp(t), "open": round(float(o), 3), "high": round(float(h), 3),
              "low": round(float(l), 3), "close": round(float(c), 3), "volume": float(v)}
-            for t, o, h, l, c, v in zip(pd.to_datetime(d["time"]), d["open"], d["high"], d["low"], d["close"],
+            for t, o, h, l, c, v in zip(when, d["open"], d["high"], d["low"], d["close"],
                                         d["volume"])]
 
 
@@ -119,7 +121,8 @@ function smaN(a,n){return a.map((_,i)=>{if(i<n-1)return null;const s=a.slice(i-n
 const ser=a=>a.map((v,i)=>v==null?{time:times[i]}:{time:times[i],value:+v.toFixed(4)});
 
 // ---------- toolbar
-const RANGES={"1M":21,"3M":63,"6M":126,"1Y":250,"3Y":750,"5Y":1250,"All":1e9};
+const INTRA=bars.length&&typeof bars[0].time=="number";  // 30-minute bars, 9 a day
+const RANGES=INTRA?{"1W":45,"1M":190,"3M":570,"6M":1120,"All":1e9}:{"1M":21,"3M":63,"6M":126,"1Y":250,"3Y":750,"5Y":1250,"All":1e9};
 const rg=document.getElementById("ranges");
 Object.keys(RANGES).forEach(r=>{const b=document.createElement("button");b.textContent=r;b.onclick=()=>{setRange(r)};b.dataset.r=r;rg.appendChild(b)});
 const OVL=[["MA","MA"],["EMA","EMA"],["BOLL","BOLL"],["VOL","Volume"]].concat(D.fc?[["FC","Forecast"]]:[]);
@@ -157,7 +160,7 @@ function build(keepRange){
       panes:{separatorColor:"#262b38",separatorHoverColor:"#3a4050"}},
     grid:{vertLines:{color:"#1a1e28",visible:!TEST},horzLines:{color:"#1a1e28",visible:!TEST}},
     crosshair:{mode:LC.CrosshairMode.Normal,vertLine:{color:"#4a5060",labelBackgroundColor:"#2a2f3c"},horzLine:{color:"#4a5060",labelBackgroundColor:"#2a2f3c"}},
-    rightPriceScale:{borderColor:"#262b38"},timeScale:{borderColor:"#262b38",rightOffset:4},
+    rightPriceScale:{borderColor:"#262b38"},timeScale:{borderColor:"#262b38",rightOffset:4,timeVisible:!!INTRA,secondsVisible:false},
     localization:{dateFormat:"dd/MM/yyyy",priceFormatter:p=>p.toFixed(2)}});
   legendFns=[];
   // price
@@ -209,8 +212,8 @@ function build(keepRange){
   const subEls=subLeg.map(([p])=>{const e=document.createElement("div");e.className="sub";document.getElementById("wrap").appendChild(e);return e});
   const leg=document.getElementById("legend");
   function draw(i){const b=bars[i],pc=i?bars[i-1].close:b.open,ch=(b.close/pc-1)*100,c=ch>0?UP:ch<0?DOWN:"#f0b90b";
-    const [y,mo,dd]=b.time.split("-");
-    leg.innerHTML=`<span class="sym">${D.symbol}</span><span style="color:#9aa0ab">${dd}/${mo}/${y}</span>`+
+    const iso=INTRA?new Date(b.time*1000).toISOString():b.time,[y,mo,dd]=iso.slice(0,10).split("-"),hm=INTRA?" "+iso.slice(11,16):"";
+    leg.innerHTML=`<span class="sym">${D.symbol}</span><span style="color:#9aa0ab">${dd}/${mo}/${y}${hm}</span>`+
       `<span>O <b style="color:${c}">${fmt(b.open)}</b></span><span>H <b style="color:${c}">${fmt(b.high)}</b></span>`+
       `<span>L <b style="color:${c}">${fmt(b.low)}</b></span><span>C <b style="color:${c}">${fmt(b.close)}</b></span>`+
       `<span style="color:${c}">${ch>=0?"+":""}${ch.toFixed(2)}%</span><span>KL <b>${fvol(b.volume)}</b></span><br>`+
