@@ -7,7 +7,7 @@ numpy
 matplotlib
 lightgbm
 # Sector news tab (news_feed.py), company filings (filings.py) and company websites (company_sites.py)
-# Note: editing this file makes Streamlit Cloud restart the app (needed when any helper module or the theme changes; last: grey candles in long and short mode)
+# Note: editing this file makes Streamlit Cloud restart the app (needed when any helper module or the theme changes; last: first colours back)
 feedparser
 requests
 # Projects tab: Sentinel-2 satellite images of project sites (satellite.py)
