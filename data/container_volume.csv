@@ -1,0 +1,1884 @@
+month,cluster,port,company,teu
+2020-01,Cái Mép – Thị Vải,CMIT,MVN,70273
+2020-01,Cái Mép – Thị Vải,SSIT,SGP,20024
+2020-01,Cái Mép – Thị Vải,TCIT,SNP,196827
+2020-01,Cái Mép – Thị Vải,TCTT,SNP,74884
+2020-01,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,31044
+2020-01,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,425734
+2020-01,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,3845
+2020-01,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,11823
+2020-01,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,31366
+2020-01,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,95210
+2020-01,Hải Phòng river,Green Port,VSC,19603
+2020-01,Hải Phòng river,Nam Hải Đình Vũ,GMD,40159
+2020-01,Hải Phòng river,Nam Đình Vũ,GMD,9837
+2020-01,Hải Phòng river,PTSC Đình Vũ,PVS,26436
+2020-01,Hải Phòng river,Tân Cảng 128,SNP,5280
+2020-01,Hải Phòng river,VIP Green Port,VSC,55210
+2020-01,Hải Phòng river,Đình Vũ,PHP,40385
+2020-01,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,56039
+2020-01,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,44321
+2020-02,Cái Mép – Thị Vải,CMIT,MVN,56971
+2020-02,Cái Mép – Thị Vải,SSIT,SGP,17968
+2020-02,Cái Mép – Thị Vải,TCIT,SNP,128788
+2020-02,Cái Mép – Thị Vải,TCTT,SNP,48421
+2020-02,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,20591
+2020-02,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,349082
+2020-02,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,3073
+2020-02,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,9207
+2020-02,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,22073
+2020-02,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,88872
+2020-02,Hải Phòng river,Green Port,VSC,12315
+2020-02,Hải Phòng river,Nam Hải Đình Vũ,GMD,35294
+2020-02,Hải Phòng river,Nam Đình Vũ,GMD,11685
+2020-02,Hải Phòng river,PTSC Đình Vũ,PVS,17652
+2020-02,Hải Phòng river,Tân Cảng 128,SNP,4110
+2020-02,Hải Phòng river,VIP Green Port,VSC,43643
+2020-02,Hải Phòng river,Đình Vũ,PHP,34395
+2020-02,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,46224
+2020-02,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,39473
+2020-03,Cái Mép – Thị Vải,CMIT,MVN,66224
+2020-03,Cái Mép – Thị Vải,SSIT,SGP,19572
+2020-03,Cái Mép – Thị Vải,TCIT,SNP,189484
+2020-03,Cái Mép – Thị Vải,TCTT,SNP,74085
+2020-03,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,27956
+2020-03,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,494360
+2020-03,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,2560
+2020-03,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,16203
+2020-03,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,31683
+2020-03,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,114697
+2020-03,Hải Phòng river,Green Port,VSC,17882
+2020-03,Hải Phòng river,Nam Hải Đình Vũ,GMD,52469
+2020-03,Hải Phòng river,Nam Đình Vũ,GMD,20831
+2020-03,Hải Phòng river,PTSC Đình Vũ,PVS,30335
+2020-03,Hải Phòng river,Tân Cảng 128,SNP,5643
+2020-03,Hải Phòng river,VIP Green Port,VSC,48338
+2020-03,Hải Phòng river,Đình Vũ,PHP,46717
+2020-03,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,47555
+2020-03,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,47156
+2020-04,Cái Mép – Thị Vải,CMIT,MVN,54561
+2020-04,Cái Mép – Thị Vải,SSIT,SGP,27117
+2020-04,Cái Mép – Thị Vải,TCIT,SNP,126731
+2020-04,Cái Mép – Thị Vải,TCTT,SNP,49459
+2020-04,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,22472
+2020-04,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,459124
+2020-04,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,1898
+2020-04,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,18436
+2020-04,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,18021
+2020-04,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,93024
+2020-04,Hải Phòng river,Green Port,VSC,18396
+2020-04,Hải Phòng river,Nam Hải Đình Vũ,GMD,43330
+2020-04,Hải Phòng river,Nam Đình Vũ,GMD,15353
+2020-04,Hải Phòng river,PTSC Đình Vũ,PVS,30675
+2020-04,Hải Phòng river,Tân Cảng 128,SNP,4712
+2020-04,Hải Phòng river,VIP Green Port,VSC,51504
+2020-04,Hải Phòng river,Đình Vũ,PHP,40684
+2020-04,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,40756
+2020-04,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,40952
+2020-05,Cái Mép – Thị Vải,CMIT,MVN,53034
+2020-05,Cái Mép – Thị Vải,SSIT,SGP,25678
+2020-05,Cái Mép – Thị Vải,TCIT,SNP,123588
+2020-05,Cái Mép – Thị Vải,TCTT,SNP,47840
+2020-05,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,21138
+2020-05,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,439630
+2020-05,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,1411
+2020-05,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,19235
+2020-05,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,19359
+2020-05,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,97622
+2020-05,Hải Phòng river,Green Port,VSC,17847
+2020-05,Hải Phòng river,Nam Hải Đình Vũ,GMD,48037
+2020-05,Hải Phòng river,Nam Đình Vũ,GMD,17460
+2020-05,Hải Phòng river,PTSC Đình Vũ,PVS,33583
+2020-05,Hải Phòng river,Tân Cảng 128,SNP,5485
+2020-05,Hải Phòng river,VIP Green Port,VSC,47500
+2020-05,Hải Phòng river,Đình Vũ,PHP,43842
+2020-05,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,34633
+2020-05,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,41278
+2020-06,Cái Mép – Thị Vải,CMIT,MVN,74401
+2020-06,Cái Mép – Thị Vải,SSIT,SGP,38871
+2020-06,Cái Mép – Thị Vải,TCIT,SNP,151766
+2020-06,Cái Mép – Thị Vải,TCTT,SNP,50474
+2020-06,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,29716
+2020-06,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,460605
+2020-06,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,1122
+2020-06,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,22402
+2020-06,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,29050
+2020-06,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,103537
+2020-06,Hải Phòng river,Green Port,VSC,15100
+2020-06,Hải Phòng river,Nam Hải Đình Vũ,GMD,42703
+2020-06,Hải Phòng river,Nam Đình Vũ,GMD,19460
+2020-06,Hải Phòng river,PTSC Đình Vũ,PVS,34571
+2020-06,Hải Phòng river,Tân Cảng 128,SNP,5862
+2020-06,Hải Phòng river,VIP Green Port,VSC,43441
+2020-06,Hải Phòng river,Đình Vũ,PHP,41234
+2020-06,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,49914
+2020-06,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,43474
+2020-07,Cái Mép – Thị Vải,CMIT,MVN,84573
+2020-07,Cái Mép – Thị Vải,SSIT,SGP,47869
+2020-07,Cái Mép – Thị Vải,TCIT,SNP,184480
+2020-07,Cái Mép – Thị Vải,TCTT,SNP,58010
+2020-07,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,26878
+2020-07,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,485574
+2020-07,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,2002
+2020-07,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,23501
+2020-07,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,35138
+2020-07,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,118928
+2020-07,Hải Phòng river,Green Port,VSC,16433
+2020-07,Hải Phòng river,Nam Hải Đình Vũ,GMD,46698
+2020-07,Hải Phòng river,Nam Đình Vũ,GMD,21404
+2020-07,Hải Phòng river,PTSC Đình Vũ,PVS,29011
+2020-07,Hải Phòng river,Tân Cảng 128,SNP,4763
+2020-07,Hải Phòng river,VIP Green Port,VSC,48746
+2020-07,Hải Phòng river,Đình Vũ,PHP,49402
+2020-07,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,64810
+2020-07,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,48096
+2020-08,Cái Mép – Thị Vải,CMIT,MVN,92197
+2020-08,Cái Mép – Thị Vải,SSIT,SGP,56546
+2020-08,Cái Mép – Thị Vải,TCIT,SNP,172852
+2020-08,Cái Mép – Thị Vải,TCTT,SNP,72869
+2020-08,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,30290
+2020-08,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,493798
+2020-08,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,2002
+2020-08,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,23236
+2020-08,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,36740
+2020-08,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,111688
+2020-08,Hải Phòng river,Green Port,VSC,21682
+2020-08,Hải Phòng river,Nam Hải Đình Vũ,GMD,47610
+2020-08,Hải Phòng river,Nam Đình Vũ,GMD,25807
+2020-08,Hải Phòng river,PTSC Đình Vũ,PVS,32155
+2020-08,Hải Phòng river,Tân Cảng 128,SNP,7785
+2020-08,Hải Phòng river,VIP Green Port,VSC,53543
+2020-08,Hải Phòng river,Đình Vũ,PHP,51558
+2020-08,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,56923
+2020-08,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,51398
+2020-09,Cái Mép – Thị Vải,CMIT,MVN,85396
+2020-09,Cái Mép – Thị Vải,SSIT,SGP,65163
+2020-09,Cái Mép – Thị Vải,TCIT,SNP,173035
+2020-09,Cái Mép – Thị Vải,TCTT,SNP,57464
+2020-09,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,33030
+2020-09,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,481281
+2020-09,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,2923
+2020-09,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,26777
+2020-09,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,38247
+2020-09,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,113833
+2020-09,Hải Phòng river,Green Port,VSC,20846
+2020-09,Hải Phòng river,Nam Hải Đình Vũ,GMD,43560
+2020-09,Hải Phòng river,Nam Đình Vũ,GMD,29508
+2020-09,Hải Phòng river,PTSC Đình Vũ,PVS,22034
+2020-09,Hải Phòng river,Tân Cảng 128,SNP,5482
+2020-09,Hải Phòng river,VIP Green Port,VSC,44356
+2020-09,Hải Phòng river,Đình Vũ,PHP,47545
+2020-09,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,8354
+2020-09,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,45665
+2020-10,Cái Mép – Thị Vải,CMIT,MVN,99381
+2020-10,Cái Mép – Thị Vải,SSIT,SGP,62885
+2020-10,Cái Mép – Thị Vải,TCIT,SNP,202351
+2020-10,Cái Mép – Thị Vải,TCTT,SNP,52068
+2020-10,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,31729
+2020-10,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,483609
+2020-10,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,2037
+2020-10,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,21723
+2020-10,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,40588
+2020-10,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,117644
+2020-10,Hải Phòng river,Green Port,VSC,20657
+2020-10,Hải Phòng river,Nam Hải Đình Vũ,GMD,43550
+2020-10,Hải Phòng river,Nam Đình Vũ,GMD,35961
+2020-10,Hải Phòng river,PTSC Đình Vũ,PVS,24724
+2020-10,Hải Phòng river,Tân Cảng 128,SNP,5603
+2020-10,Hải Phòng river,VIP Green Port,VSC,51955
+2020-10,Hải Phòng river,Đình Vũ,PHP,51848
+2020-10,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,69963
+2020-10,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,43410
+2020-11,Cái Mép – Thị Vải,CMIT,MVN,88443
+2020-11,Cái Mép – Thị Vải,SSIT,SGP,70822
+2020-11,Cái Mép – Thị Vải,TCIT,SNP,179343
+2020-11,Cái Mép – Thị Vải,TCTT,SNP,64030
+2020-11,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,32096
+2020-11,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,494231
+2020-11,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,2784
+2020-11,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,26576
+2020-11,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,40835
+2020-11,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,111728
+2020-11,Hải Phòng river,Green Port,VSC,23336
+2020-11,Hải Phòng river,Nam Hải Đình Vũ,GMD,49515
+2020-11,Hải Phòng river,Nam Đình Vũ,GMD,29990
+2020-11,Hải Phòng river,PTSC Đình Vũ,PVS,26959
+2020-11,Hải Phòng river,Tân Cảng 128,SNP,5876
+2020-11,Hải Phòng river,VIP Green Port,VSC,53523
+2020-11,Hải Phòng river,Đình Vũ,PHP,47774
+2020-11,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,61677
+2020-11,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,50566
+2020-12,Cái Mép – Thị Vải,CMIT,MVN,92369
+2020-12,Cái Mép – Thị Vải,SSIT,SGP,76194
+2020-12,Cái Mép – Thị Vải,TCIT,SNP,177048
+2020-12,Cái Mép – Thị Vải,TCTT,SNP,57336
+2020-12,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,29170
+2020-12,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,517958
+2020-12,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,2163
+2020-12,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,29008
+2020-12,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,45888
+2020-12,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,131136
+2020-12,Hải Phòng river,Green Port,VSC,23154
+2020-12,Hải Phòng river,Nam Hải Đình Vũ,GMD,39805
+2020-12,Hải Phòng river,Nam Đình Vũ,GMD,33147
+2020-12,Hải Phòng river,PTSC Đình Vũ,PVS,33380
+2020-12,Hải Phòng river,Tân Cảng 128,SNP,6161
+2020-12,Hải Phòng river,VIP Green Port,VSC,41981
+2020-12,Hải Phòng river,Đình Vũ,PHP,51060
+2020-12,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,70119
+2020-12,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,59210
+2021-01,Cái Mép – Thị Vải,CMIT,MVN,88044
+2021-01,Cái Mép – Thị Vải,Gemalink,GMD,41754
+2021-01,Cái Mép – Thị Vải,SSIT,SGP,73859
+2021-01,Cái Mép – Thị Vải,TCIT,SNP,169436
+2021-01,Cái Mép – Thị Vải,TCTT,SNP,64092
+2021-01,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,30380
+2021-01,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,508920
+2021-01,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,47013
+2021-01,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,2133
+2021-01,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,16163
+2021-01,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,43326
+2021-01,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,123085
+2021-01,Hải Phòng river,Green Port,VSC,40858
+2021-01,Hải Phòng river,Nam Hải Đình Vũ,GMD,51540
+2021-01,Hải Phòng river,Nam Đình Vũ,GMD,31906
+2021-01,Hải Phòng river,PTSC Đình Vũ,PVS,31336
+2021-01,Hải Phòng river,Tân Cảng 128,SNP,7991
+2021-01,Hải Phòng river,VIP Green Port,VSC,26738
+2021-01,Hải Phòng river,Đình Vũ,PHP,53043
+2021-01,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,66344
+2021-01,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,53823
+2021-02,Cái Mép – Thị Vải,CMIT,MVN,65065
+2021-02,Cái Mép – Thị Vải,Gemalink,GMD,49044
+2021-02,Cái Mép – Thị Vải,SSIT,SGP,62869
+2021-02,Cái Mép – Thị Vải,TCIT,SNP,132477
+2021-02,Cái Mép – Thị Vải,TCTT,SNP,43322
+2021-02,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,25180
+2021-02,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,389606
+2021-02,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,35969
+2021-02,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,1595
+2021-02,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,13700
+2021-02,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,31351
+2021-02,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,96849
+2021-02,Hải Phòng river,Green Port,VSC,43300
+2021-02,Hải Phòng river,Nam Hải Đình Vũ,GMD,39889
+2021-02,Hải Phòng river,Nam Đình Vũ,GMD,22831
+2021-02,Hải Phòng river,PTSC Đình Vũ,PVS,23731
+2021-02,Hải Phòng river,Tân Cảng 128,SNP,5122
+2021-02,Hải Phòng river,VIP Green Port,VSC,17334
+2021-02,Hải Phòng river,Đình Vũ,PHP,39738
+2021-02,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,59940
+2021-02,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,45627
+2021-03,Cái Mép – Thị Vải,CMIT,MVN,73070
+2021-03,Cái Mép – Thị Vải,Gemalink,GMD,75091
+2021-03,Cái Mép – Thị Vải,SSIT,SGP,82455
+2021-03,Cái Mép – Thị Vải,TCIT,SNP,172124
+2021-03,Cái Mép – Thị Vải,TCTT,SNP,49583
+2021-03,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,26050
+2021-03,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,515810
+2021-03,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,56244
+2021-03,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,1840
+2021-03,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,20585
+2021-03,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,40927
+2021-03,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,126865
+2021-03,Hải Phòng river,Green Port,VSC,45317
+2021-03,Hải Phòng river,Nam Hải Đình Vũ,GMD,44233
+2021-03,Hải Phòng river,Nam Đình Vũ,GMD,39706
+2021-03,Hải Phòng river,PTSC Đình Vũ,PVS,28189
+2021-03,Hải Phòng river,Tân Cảng 128,SNP,7959
+2021-03,Hải Phòng river,VIP Green Port,VSC,22910
+2021-03,Hải Phòng river,Đình Vũ,PHP,50233
+2021-03,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,70271
+2021-03,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,60105
+2021-04,Cái Mép – Thị Vải,CMIT,MVN,73868
+2021-04,Cái Mép – Thị Vải,Gemalink,GMD,104710
+2021-04,Cái Mép – Thị Vải,SSIT,SGP,51174
+2021-04,Cái Mép – Thị Vải,TCIT,SNP,192360
+2021-04,Cái Mép – Thị Vải,TCTT,SNP,56475
+2021-04,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,35228
+2021-04,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,497935
+2021-04,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,62260
+2021-04,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,1889
+2021-04,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,26906
+2021-04,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,42687
+2021-04,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,129709
+2021-04,Hải Phòng river,Green Port,VSC,52560
+2021-04,Hải Phòng river,Nam Hải Đình Vũ,GMD,53453
+2021-04,Hải Phòng river,Nam Đình Vũ,GMD,44430
+2021-04,Hải Phòng river,PTSC Đình Vũ,PVS,31411
+2021-04,Hải Phòng river,Tân Cảng 128,SNP,9129
+2021-04,Hải Phòng river,VIP Green Port,VSC,22382
+2021-04,Hải Phòng river,Đình Vũ,PHP,53704
+2021-04,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,63815
+2021-04,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,54776
+2021-05,Cái Mép – Thị Vải,CMIT,MVN,64147
+2021-05,Cái Mép – Thị Vải,Gemalink,GMD,105468
+2021-05,Cái Mép – Thị Vải,SSIT,SGP,84167
+2021-05,Cái Mép – Thị Vải,TCIT,SNP,174718
+2021-05,Cái Mép – Thị Vải,TCTT,SNP,55489
+2021-05,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,34374
+2021-05,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,492855
+2021-05,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,57886
+2021-05,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,2110
+2021-05,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,26557
+2021-05,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,42588
+2021-05,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,127460
+2021-05,Hải Phòng river,Green Port,VSC,53371
+2021-05,Hải Phòng river,Nam Hải Đình Vũ,GMD,41017
+2021-05,Hải Phòng river,Nam Đình Vũ,GMD,39892
+2021-05,Hải Phòng river,PTSC Đình Vũ,PVS,31192
+2021-05,Hải Phòng river,Tân Cảng 128,SNP,8649
+2021-05,Hải Phòng river,VIP Green Port,VSC,22691
+2021-05,Hải Phòng river,Đình Vũ,PHP,55123
+2021-05,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,51813
+2021-05,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,61340
+2021-06,Cái Mép – Thị Vải,CMIT,MVN,88634
+2021-06,Cái Mép – Thị Vải,Gemalink,GMD,121806
+2021-06,Cái Mép – Thị Vải,SSIT,SGP,84339
+2021-06,Cái Mép – Thị Vải,TCIT,SNP,205287
+2021-06,Cái Mép – Thị Vải,TCTT,SNP,55383
+2021-06,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,44573
+2021-06,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,486213
+2021-06,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,67856
+2021-06,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,2169
+2021-06,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,23174
+2021-06,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,44231
+2021-06,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,126746
+2021-06,Hải Phòng river,Green Port,VSC,52261
+2021-06,Hải Phòng river,Nam Hải Đình Vũ,GMD,41091
+2021-06,Hải Phòng river,Nam Đình Vũ,GMD,25283
+2021-06,Hải Phòng river,PTSC Đình Vũ,PVS,26625
+2021-06,Hải Phòng river,Tân Cảng 128,SNP,7873
+2021-06,Hải Phòng river,VIP Green Port,VSC,21263
+2021-06,Hải Phòng river,Đình Vũ,PHP,50864
+2021-06,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,50491
+2021-06,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,58705
+2021-07,Cái Mép – Thị Vải,CMIT,MVN,91173
+2021-07,Cái Mép – Thị Vải,Gemalink,GMD,133690
+2021-07,Cái Mép – Thị Vải,SSIT,SGP,78756
+2021-07,Cái Mép – Thị Vải,TCIT,SNP,184683
+2021-07,Cái Mép – Thị Vải,TCTT,SNP,56007
+2021-07,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,35647
+2021-07,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,483640
+2021-07,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,46134
+2021-07,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,1383
+2021-07,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,27719
+2021-07,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,44505
+2021-07,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,123882
+2021-07,Hải Phòng river,Green Port,VSC,52392
+2021-07,Hải Phòng river,Nam Hải Đình Vũ,GMD,46770
+2021-07,Hải Phòng river,Nam Đình Vũ,GMD,22316
+2021-07,Hải Phòng river,PTSC Đình Vũ,PVS,28768
+2021-07,Hải Phòng river,Tân Cảng 128,SNP,7592
+2021-07,Hải Phòng river,VIP Green Port,VSC,18263
+2021-07,Hải Phòng river,Đình Vũ,PHP,48696
+2021-07,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,41715
+2021-07,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,56022
+2021-08,Cái Mép – Thị Vải,CMIT,MVN,37163
+2021-08,Cái Mép – Thị Vải,Gemalink,GMD,118000
+2021-08,Cái Mép – Thị Vải,SSIT,SGP,50246
+2021-08,Cái Mép – Thị Vải,TCIT,SNP,162076
+2021-08,Cái Mép – Thị Vải,TCTT,SNP,26869
+2021-08,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,18389
+2021-08,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,405059
+2021-08,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,41963
+2021-08,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,2764
+2021-08,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,12991
+2021-08,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,25604
+2021-08,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,115163
+2021-08,Hải Phòng river,Green Port,VSC,61065
+2021-08,Hải Phòng river,Nam Hải Đình Vũ,GMD,40159
+2021-08,Hải Phòng river,Nam Đình Vũ,GMD,26722
+2021-08,Hải Phòng river,PTSC Đình Vũ,PVS,16112
+2021-08,Hải Phòng river,Tân Cảng 128,SNP,8251
+2021-08,Hải Phòng river,VIP Green Port,VSC,24929
+2021-08,Hải Phòng river,Đình Vũ,PHP,44940
+2021-08,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,60372
+2021-08,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,58835
+2021-09,Cái Mép – Thị Vải,CMIT,MVN,50110
+2021-09,Cái Mép – Thị Vải,Gemalink,GMD,127200
+2021-09,Cái Mép – Thị Vải,SSIT,SGP,30124
+2021-09,Cái Mép – Thị Vải,TCIT,SNP,130904
+2021-09,Cái Mép – Thị Vải,TCTT,SNP,16176
+2021-09,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,14958
+2021-09,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,355841
+2021-09,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,24523
+2021-09,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,1903
+2021-09,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,12053
+2021-09,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,15441
+2021-09,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,122653
+2021-09,Hải Phòng river,Green Port,VSC,54671
+2021-09,Hải Phòng river,Nam Hải Đình Vũ,GMD,48595
+2021-09,Hải Phòng river,Nam Đình Vũ,GMD,32402
+2021-09,Hải Phòng river,PTSC Đình Vũ,PVS,13097
+2021-09,Hải Phòng river,Tân Cảng 128,SNP,7208
+2021-09,Hải Phòng river,VIP Green Port,VSC,23757
+2021-09,Hải Phòng river,Đình Vũ,PHP,52243
+2021-09,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,54600
+2021-09,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,57666
+2021-10,Cái Mép – Thị Vải,CMIT,MVN,41599
+2021-10,Cái Mép – Thị Vải,Gemalink,GMD,149600
+2021-10,Cái Mép – Thị Vải,SSIT,SGP,28819
+2021-10,Cái Mép – Thị Vải,TCIT,SNP,124596
+2021-10,Cái Mép – Thị Vải,TCTT,SNP,22065
+2021-10,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,15411
+2021-10,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,372272
+2021-10,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,27359
+2021-10,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,1902
+2021-10,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,7078
+2021-10,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,20531
+2021-10,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,116096
+2021-10,Hải Phòng river,Green Port,VSC,60147
+2021-10,Hải Phòng river,Nam Hải Đình Vũ,GMD,43699
+2021-10,Hải Phòng river,Nam Đình Vũ,GMD,29880
+2021-10,Hải Phòng river,PTSC Đình Vũ,PVS,14746
+2021-10,Hải Phòng river,Tân Cảng 128,SNP,7629
+2021-10,Hải Phòng river,VIP Green Port,VSC,19611
+2021-10,Hải Phòng river,Đình Vũ,PHP,44825
+2021-10,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,50560
+2021-10,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,52066
+2021-11,Cái Mép – Thị Vải,CMIT,MVN,48458
+2021-11,Cái Mép – Thị Vải,Gemalink,GMD,124545
+2021-11,Cái Mép – Thị Vải,SSIT,SGP,40527
+2021-11,Cái Mép – Thị Vải,TCIT,SNP,148666
+2021-11,Cái Mép – Thị Vải,TCTT,SNP,25733
+2021-11,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,25075
+2021-11,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,421361
+2021-11,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,32539
+2021-11,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,1914
+2021-11,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,12020
+2021-11,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,31940
+2021-11,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,120274
+2021-11,Hải Phòng river,Green Port,VSC,61323
+2021-11,Hải Phòng river,Nam Hải Đình Vũ,GMD,47769
+2021-11,Hải Phòng river,Nam Đình Vũ,GMD,30936
+2021-11,Hải Phòng river,PTSC Đình Vũ,PVS,14121
+2021-11,Hải Phòng river,Tân Cảng 128,SNP,10395
+2021-11,Hải Phòng river,VIP Green Port,VSC,29160
+2021-11,Hải Phòng river,Đình Vũ,PHP,50076
+2021-11,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,67291
+2021-11,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,49927
+2021-12,Cái Mép – Thị Vải,CMIT,MVN,72217
+2021-12,Cái Mép – Thị Vải,Gemalink,GMD,106587
+2021-12,Cái Mép – Thị Vải,SSIT,SGP,82216
+2021-12,Cái Mép – Thị Vải,TCIT,SNP,153852
+2021-12,Cái Mép – Thị Vải,TCTT,SNP,31312
+2021-12,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,34858
+2021-12,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,453899
+2021-12,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,47534
+2021-12,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,2674
+2021-12,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,13389
+2021-12,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,38986
+2021-12,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,107045
+2021-12,Hải Phòng river,Green Port,VSC,58382
+2021-12,Hải Phòng river,Nam Hải Đình Vũ,GMD,46810
+2021-12,Hải Phòng river,Nam Đình Vũ,GMD,38604
+2021-12,Hải Phòng river,PTSC Đình Vũ,PVS,19570
+2021-12,Hải Phòng river,Tân Cảng 128,SNP,9504
+2021-12,Hải Phòng river,VIP Green Port,VSC,23439
+2021-12,Hải Phòng river,Đình Vũ,PHP,45716
+2021-12,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,58395
+2021-12,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,59554
+2022-01,Cái Mép – Thị Vải,CMIT,MVN,71631
+2022-01,Cái Mép – Thị Vải,Gemalink,GMD,111755
+2022-01,Cái Mép – Thị Vải,SSIT,SGP,71905
+2022-01,Cái Mép – Thị Vải,TCIT,SNP,177801
+2022-01,Cái Mép – Thị Vải,TCTT,SNP,27858
+2022-01,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,31918
+2022-01,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,494793
+2022-01,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,30755
+2022-01,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,15265
+2022-01,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,38253
+2022-01,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,122776
+2022-01,Hải Phòng river,Green Port,VSC,58587
+2022-01,Hải Phòng river,Nam Hải Đình Vũ,GMD,52307
+2022-01,Hải Phòng river,Nam Đình Vũ,GMD,47631
+2022-01,Hải Phòng river,PTSC Đình Vũ,PVS,16441
+2022-01,Hải Phòng river,Tân Cảng 128,SNP,9244
+2022-01,Hải Phòng river,VIP Green Port,VSC,25832
+2022-01,Hải Phòng river,Đình Vũ,PHP,58602
+2022-01,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,71747
+2022-01,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,54921
+2022-02,Cái Mép – Thị Vải,CMIT,MVN,78692
+2022-02,Cái Mép – Thị Vải,Gemalink,GMD,90068
+2022-02,Cái Mép – Thị Vải,SSIT,SGP,51030
+2022-02,Cái Mép – Thị Vải,TCIT,SNP,170753
+2022-02,Cái Mép – Thị Vải,TCTT,SNP,24652
+2022-02,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,33570
+2022-02,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,370277
+2022-02,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,45695
+2022-02,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,11481
+2022-02,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,33887
+2022-02,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,94927
+2022-02,Hải Phòng river,Green Port,VSC,44262
+2022-02,Hải Phòng river,Nam Hải Đình Vũ,GMD,38737
+2022-02,Hải Phòng river,Nam Đình Vũ,GMD,29150
+2022-02,Hải Phòng river,PTSC Đình Vũ,PVS,11095
+2022-02,Hải Phòng river,Tân Cảng 128,SNP,8268
+2022-02,Hải Phòng river,VIP Green Port,VSC,19225
+2022-02,Hải Phòng river,Đình Vũ,PHP,36678
+2022-02,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,63614
+2022-02,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,45859
+2022-03,Cái Mép – Thị Vải,CMIT,MVN,75383
+2022-03,Cái Mép – Thị Vải,Gemalink,GMD,125630
+2022-03,Cái Mép – Thị Vải,SSIT,SGP,43426
+2022-03,Cái Mép – Thị Vải,TCIT,SNP,182659
+2022-03,Cái Mép – Thị Vải,TCTT,SNP,49291
+2022-03,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,30064
+2022-03,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,503157
+2022-03,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,42599
+2022-03,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,26567
+2022-03,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,43045
+2022-03,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,115953
+2022-03,Hải Phòng river,Green Port,VSC,59231
+2022-03,Hải Phòng river,Nam Hải Đình Vũ,GMD,46255
+2022-03,Hải Phòng river,Nam Đình Vũ,GMD,20458
+2022-03,Hải Phòng river,PTSC Đình Vũ,PVS,20045
+2022-03,Hải Phòng river,Tân Cảng 128,SNP,9903
+2022-03,Hải Phòng river,VIP Green Port,VSC,23922
+2022-03,Hải Phòng river,Đình Vũ,PHP,45122
+2022-03,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,101309
+2022-03,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,55402
+2022-04,Cái Mép – Thị Vải,CMIT,MVN,76958
+2022-04,Cái Mép – Thị Vải,Gemalink,GMD,128846
+2022-04,Cái Mép – Thị Vải,SSIT,SGP,55767
+2022-04,Cái Mép – Thị Vải,TCIT,SNP,164388
+2022-04,Cái Mép – Thị Vải,TCTT,SNP,55381
+2022-04,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,40672
+2022-04,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,505172
+2022-04,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,44947
+2022-04,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,18999
+2022-04,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,48345
+2022-04,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,106443
+2022-04,Hải Phòng river,Green Port,VSC,57942
+2022-04,Hải Phòng river,Nam Hải Đình Vũ,GMD,42950
+2022-04,Hải Phòng river,Nam Đình Vũ,GMD,29050
+2022-04,Hải Phòng river,PTSC Đình Vũ,PVS,20842
+2022-04,Hải Phòng river,Tân Cảng 128,SNP,10893
+2022-04,Hải Phòng river,VIP Green Port,VSC,27605
+2022-04,Hải Phòng river,Đình Vũ,PHP,58830
+2022-04,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,100373
+2022-04,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,46597
+2022-05,Cái Mép – Thị Vải,CMIT,MVN,52373
+2022-05,Cái Mép – Thị Vải,Gemalink,GMD,138402
+2022-05,Cái Mép – Thị Vải,SSIT,SGP,71073
+2022-05,Cái Mép – Thị Vải,TCIT,SNP,168417
+2022-05,Cái Mép – Thị Vải,TCTT,SNP,39703
+2022-05,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,43217
+2022-05,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,479757
+2022-05,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,66240
+2022-05,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,25800
+2022-05,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,47159
+2022-05,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,106836
+2022-05,Hải Phòng river,Green Port,VSC,57631
+2022-05,Hải Phòng river,Nam Hải Đình Vũ,GMD,46572
+2022-05,Hải Phòng river,Nam Đình Vũ,GMD,28193
+2022-05,Hải Phòng river,PTSC Đình Vũ,PVS,14823
+2022-05,Hải Phòng river,Tân Cảng 128,SNP,8863
+2022-05,Hải Phòng river,VIP Green Port,VSC,23183
+2022-05,Hải Phòng river,Đình Vũ,PHP,43608
+2022-05,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,110252
+2022-05,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,53883
+2022-06,Cái Mép – Thị Vải,CMIT,MVN,66022
+2022-06,Cái Mép – Thị Vải,Gemalink,GMD,135958
+2022-06,Cái Mép – Thị Vải,SSIT,SGP,50805
+2022-06,Cái Mép – Thị Vải,TCIT,SNP,175076
+2022-06,Cái Mép – Thị Vải,TCTT,SNP,48712
+2022-06,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,46794
+2022-06,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,470489
+2022-06,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,49154
+2022-06,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,26195
+2022-06,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,50146
+2022-06,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,130369
+2022-06,Hải Phòng river,Green Port,VSC,54496
+2022-06,Hải Phòng river,Nam Hải Đình Vũ,GMD,42682
+2022-06,Hải Phòng river,Nam Đình Vũ,GMD,35296
+2022-06,Hải Phòng river,PTSC Đình Vũ,PVS,17053
+2022-06,Hải Phòng river,Tân Cảng 128,SNP,11976
+2022-06,Hải Phòng river,VIP Green Port,VSC,24175
+2022-06,Hải Phòng river,Đình Vũ,PHP,53079
+2022-06,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,87593
+2022-06,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,57049
+2022-07,Cái Mép – Thị Vải,CMIT,MVN,40365
+2022-07,Cái Mép – Thị Vải,Gemalink,GMD,166312
+2022-07,Cái Mép – Thị Vải,SSIT,SGP,50092
+2022-07,Cái Mép – Thị Vải,TCIT,SNP,159360
+2022-07,Cái Mép – Thị Vải,TCTT,SNP,25479
+2022-07,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,48419
+2022-07,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,471393
+2022-07,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,44205
+2022-07,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,20336
+2022-07,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,46376
+2022-07,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,122297
+2022-07,Hải Phòng river,Green Port,VSC,59794
+2022-07,Hải Phòng river,Nam Hải Đình Vũ,GMD,40661
+2022-07,Hải Phòng river,Nam Đình Vũ,GMD,21741
+2022-07,Hải Phòng river,PTSC Đình Vũ,PVS,17603
+2022-07,Hải Phòng river,Tân Cảng 128,SNP,11287
+2022-07,Hải Phòng river,VIP Green Port,VSC,25288
+2022-07,Hải Phòng river,Đình Vũ,PHP,41367
+2022-07,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,129325
+2022-07,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,60545
+2022-08,Cái Mép – Thị Vải,CMIT,MVN,62583
+2022-08,Cái Mép – Thị Vải,Gemalink,GMD,157579
+2022-08,Cái Mép – Thị Vải,SSIT,SGP,54485
+2022-08,Cái Mép – Thị Vải,TCIT,SNP,137388
+2022-08,Cái Mép – Thị Vải,TCTT,SNP,56725
+2022-08,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,42993
+2022-08,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,443326
+2022-08,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,45680
+2022-08,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,11877
+2022-08,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,47872
+2022-08,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,111215
+2022-08,Hải Phòng river,Green Port,VSC,53471
+2022-08,Hải Phòng river,Nam Hải Đình Vũ,GMD,41993
+2022-08,Hải Phòng river,Nam Đình Vũ,GMD,24513
+2022-08,Hải Phòng river,PTSC Đình Vũ,PVS,16892
+2022-08,Hải Phòng river,Tân Cảng 128,SNP,11287
+2022-08,Hải Phòng river,VIP Green Port,VSC,23919
+2022-08,Hải Phòng river,Đình Vũ,PHP,37194
+2022-08,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,120379
+2022-08,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,56410
+2022-09,Cái Mép – Thị Vải,CMIT,MVN,64822
+2022-09,Cái Mép – Thị Vải,Gemalink,GMD,130600
+2022-09,Cái Mép – Thị Vải,SSIT,SGP,56046
+2022-09,Cái Mép – Thị Vải,TCIT,SNP,107995
+2022-09,Cái Mép – Thị Vải,TCTT,SNP,42931
+2022-09,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,40503
+2022-09,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,408498
+2022-09,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,44995
+2022-09,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,1622
+2022-09,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,8146
+2022-09,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,40089
+2022-09,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,105617
+2022-09,Hải Phòng river,Green Port,VSC,51207
+2022-09,Hải Phòng river,Nam Hải Đình Vũ,GMD,47246
+2022-09,Hải Phòng river,Nam Đình Vũ,GMD,34333
+2022-09,Hải Phòng river,PTSC Đình Vũ,PVS,17065
+2022-09,Hải Phòng river,Tân Cảng 128,SNP,17092
+2022-09,Hải Phòng river,VIP Green Port,VSC,19399
+2022-09,Hải Phòng river,Đình Vũ,PHP,38648
+2022-09,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,104692
+2022-09,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,48615
+2022-10,Cái Mép – Thị Vải,CMIT,MVN,44800
+2022-10,Cái Mép – Thị Vải,Gemalink,GMD,157042
+2022-10,Cái Mép – Thị Vải,SSIT,SGP,58482
+2022-10,Cái Mép – Thị Vải,TCIT,SNP,132242
+2022-10,Cái Mép – Thị Vải,TCTT,SNP,50403
+2022-10,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,45274
+2022-10,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,444581
+2022-10,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,49943
+2022-10,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,642
+2022-10,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,8203
+2022-10,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,39486
+2022-10,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,116030
+2022-10,Hải Phòng river,Green Port,VSC,58986
+2022-10,Hải Phòng river,Nam Hải Đình Vũ,GMD,45027
+2022-10,Hải Phòng river,Nam Đình Vũ,GMD,33552
+2022-10,Hải Phòng river,PTSC Đình Vũ,PVS,17616
+2022-10,Hải Phòng river,Tân Cảng 128,SNP,8218
+2022-10,Hải Phòng river,VIP Green Port,VSC,23863
+2022-10,Hải Phòng river,Đình Vũ,PHP,31746
+2022-10,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,104427
+2022-10,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,56331
+2022-11,Cái Mép – Thị Vải,CMIT,MVN,38555
+2022-11,Cái Mép – Thị Vải,Gemalink,GMD,117041
+2022-11,Cái Mép – Thị Vải,SSIT,SGP,42114
+2022-11,Cái Mép – Thị Vải,TCIT,SNP,140216
+2022-11,Cái Mép – Thị Vải,TCTT,SNP,33176
+2022-11,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,45755
+2022-11,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,432772
+2022-11,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,55796
+2022-11,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,418
+2022-11,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,7633
+2022-11,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,34740
+2022-11,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,126452
+2022-11,Hải Phòng river,Green Port,VSC,54878
+2022-11,Hải Phòng river,Nam Hải Đình Vũ,GMD,50125
+2022-11,Hải Phòng river,Nam Đình Vũ,GMD,41917
+2022-11,Hải Phòng river,PTSC Đình Vũ,PVS,18660
+2022-11,Hải Phòng river,Tân Cảng 128,SNP,8406
+2022-11,Hải Phòng river,VIP Green Port,VSC,25185
+2022-11,Hải Phòng river,Đình Vũ,PHP,34713
+2022-11,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,95081
+2022-11,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,59997
+2022-12,Cái Mép – Thị Vải,CMIT,MVN,36889
+2022-12,Cái Mép – Thị Vải,Gemalink,GMD,150000
+2022-12,Cái Mép – Thị Vải,SSIT,SGP,38424
+2022-12,Cái Mép – Thị Vải,TCIT,SNP,124388
+2022-12,Cái Mép – Thị Vải,TCTT,SNP,49341
+2022-12,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,42134
+2022-12,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,457735
+2022-12,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,55110
+2022-12,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,995
+2022-12,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,8441
+2022-12,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,38146
+2022-12,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,109253
+2022-12,Hải Phòng river,Green Port,VSC,53278
+2022-12,Hải Phòng river,Nam Hải Đình Vũ,GMD,45486
+2022-12,Hải Phòng river,Nam Đình Vũ,GMD,34851
+2022-12,Hải Phòng river,PTSC Đình Vũ,PVS,19571
+2022-12,Hải Phòng river,Tân Cảng 128,SNP,9509
+2022-12,Hải Phòng river,VIP Green Port,VSC,21213
+2022-12,Hải Phòng river,Đình Vũ,PHP,59305
+2022-12,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,92456
+2022-12,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,57168
+2023-01,Cái Mép – Thị Vải,CMIT,MVN,34136
+2023-01,Cái Mép – Thị Vải,Gemalink,GMD,79747
+2023-01,Cái Mép – Thị Vải,SSIT,SGP,33442
+2023-01,Cái Mép – Thị Vải,TCIT,SNP,120226
+2023-01,Cái Mép – Thị Vải,TCTT,SNP,38672
+2023-01,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,39360
+2023-01,"HCMC, Đồng Nai, Bình Dương",Bến Nghé,SGP,23096
+2023-01,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,372397
+2023-01,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,40009
+2023-01,"HCMC, Đồng Nai, Bình Dương",Lotus,Vietrans,2388
+2023-01,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,856
+2023-01,"HCMC, Đồng Nai, Bình Dương",Sài Gòn,SGP,9329
+2023-01,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,5637
+2023-01,"HCMC, Đồng Nai, Bình Dương",VICT,FLDC,32440
+2023-01,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,32272
+2023-01,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,82758
+2023-01,Hải Phòng river,Green Port,VSC,20275
+2023-01,Hải Phòng river,Nam Hải Đình Vũ,GMD,36317
+2023-01,Hải Phòng river,Nam Đình Vũ,GMD,27700
+2023-01,Hải Phòng river,PTSC Đình Vũ,PVS,14801
+2023-01,Hải Phòng river,Tân Cảng 128,SNP,6147
+2023-01,Hải Phòng river,VIP Green Port,VSC,43963
+2023-01,Hải Phòng river,Đình Vũ,PHP,36966
+2023-01,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,86070
+2023-01,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,42268
+2023-02,Cái Mép – Thị Vải,CMIT,MVN,34488
+2023-02,Cái Mép – Thị Vải,Gemalink,GMD,85887
+2023-02,Cái Mép – Thị Vải,SSIT,SGP,23866
+2023-02,Cái Mép – Thị Vải,TCIT,SNP,86618
+2023-02,Cái Mép – Thị Vải,TCTT,SNP,47622
+2023-02,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,31413
+2023-02,"HCMC, Đồng Nai, Bình Dương",Bến Nghé,SGP,27829
+2023-02,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,393542
+2023-02,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,50535
+2023-02,"HCMC, Đồng Nai, Bình Dương",Lotus,Vietrans,2166
+2023-02,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,1105
+2023-02,"HCMC, Đồng Nai, Bình Dương",Sài Gòn,SGP,13814
+2023-02,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,3884
+2023-02,"HCMC, Đồng Nai, Bình Dương",VICT,FLDC,39588
+2023-02,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,30238
+2023-02,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,91092
+2023-02,Hải Phòng river,Green Port,VSC,18244
+2023-02,Hải Phòng river,Nam Hải Đình Vũ,GMD,19450
+2023-02,Hải Phòng river,Nam Đình Vũ,GMD,42263
+2023-02,Hải Phòng river,PTSC Đình Vũ,PVS,21013
+2023-02,Hải Phòng river,Tân Cảng 128,SNP,7479
+2023-02,Hải Phòng river,VIP Green Port,VSC,45168
+2023-02,Hải Phòng river,Đình Vũ,PHP,35997
+2023-02,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,54004
+2023-02,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,44857
+2023-03,Cái Mép – Thị Vải,CMIT,MVN,42166
+2023-03,Cái Mép – Thị Vải,Gemalink,GMD,67312
+2023-03,Cái Mép – Thị Vải,SSIT,SGP,62691
+2023-03,Cái Mép – Thị Vải,TCIT,SNP,142377
+2023-03,Cái Mép – Thị Vải,TCTT,SNP,72588
+2023-03,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,40944
+2023-03,"HCMC, Đồng Nai, Bình Dương",Bến Nghé,SGP,32855
+2023-03,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,480876
+2023-03,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,44475
+2023-03,"HCMC, Đồng Nai, Bình Dương",Lotus,Vietrans,2131
+2023-03,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,998
+2023-03,"HCMC, Đồng Nai, Bình Dương",Sài Gòn,SGP,20636
+2023-03,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,5742
+2023-03,"HCMC, Đồng Nai, Bình Dương",VICT,FLDC,48102
+2023-03,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,40100
+2023-03,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,118158
+2023-03,Hải Phòng river,Green Port,VSC,22214
+2023-03,Hải Phòng river,Nam Hải Đình Vũ,GMD,24009
+2023-03,Hải Phòng river,Nam Đình Vũ,GMD,60649
+2023-03,Hải Phòng river,PTSC Đình Vũ,PVS,19343
+2023-03,Hải Phòng river,Tân Cảng 128,SNP,7850
+2023-03,Hải Phòng river,VIP Green Port,VSC,58155
+2023-03,Hải Phòng river,Đình Vũ,PHP,42013
+2023-03,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,87945
+2023-03,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,61528
+2023-04,Cái Mép – Thị Vải,CMIT,MVN,40768
+2023-04,Cái Mép – Thị Vải,Gemalink,GMD,147477
+2023-04,Cái Mép – Thị Vải,SSIT,SGP,41578
+2023-04,Cái Mép – Thị Vải,TCIT,SNP,121958
+2023-04,Cái Mép – Thị Vải,TCTT,SNP,72920
+2023-04,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,48285
+2023-04,"HCMC, Đồng Nai, Bình Dương",Bến Nghé,SGP,32535
+2023-04,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,438506
+2023-04,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,46068
+2023-04,"HCMC, Đồng Nai, Bình Dương",Lotus,Vietrans,2093
+2023-04,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,1097
+2023-04,"HCMC, Đồng Nai, Bình Dương",Sài Gòn,SGP,14781
+2023-04,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,9007
+2023-04,"HCMC, Đồng Nai, Bình Dương",VICT,FLDC,43548
+2023-04,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,48726
+2023-04,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,101456
+2023-04,Hải Phòng river,Green Port,VSC,23073
+2023-04,Hải Phòng river,Nam Hải Đình Vũ,GMD,21881
+2023-04,Hải Phòng river,Nam Đình Vũ,GMD,60306
+2023-04,Hải Phòng river,PTSC Đình Vũ,PVS,20052
+2023-04,Hải Phòng river,Tân Cảng 128,SNP,9613
+2023-04,Hải Phòng river,VIP Green Port,VSC,55380
+2023-04,Hải Phòng river,Đình Vũ,PHP,41035
+2023-04,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,97314
+2023-04,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,54003
+2023-05,Cái Mép – Thị Vải,CMIT,MVN,41303
+2023-05,Cái Mép – Thị Vải,Gemalink,GMD,145103
+2023-05,Cái Mép – Thị Vải,SSIT,SGP,27369
+2023-05,Cái Mép – Thị Vải,TCIT,SNP,165955
+2023-05,Cái Mép – Thị Vải,TCTT,SNP,60495
+2023-05,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,43004
+2023-05,"HCMC, Đồng Nai, Bình Dương",Bến Nghé,SGP,28886
+2023-05,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,433683
+2023-05,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,53368
+2023-05,"HCMC, Đồng Nai, Bình Dương",Lotus,Vietrans,2735
+2023-05,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,762
+2023-05,"HCMC, Đồng Nai, Bình Dương",Sài Gòn,SGP,19907
+2023-05,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,7468
+2023-05,"HCMC, Đồng Nai, Bình Dương",VICT,FLDC,41412
+2023-05,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,47472
+2023-05,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,104136
+2023-05,Hải Phòng river,Green Port,VSC,22615
+2023-05,Hải Phòng river,Nam Hải Đình Vũ,GMD,19536
+2023-05,Hải Phòng river,Nam Đình Vũ,GMD,68982
+2023-05,Hải Phòng river,PTSC Đình Vũ,PVS,25339
+2023-05,Hải Phòng river,Tân Cảng 128,SNP,8350
+2023-05,Hải Phòng river,VIP Green Port,VSC,60206
+2023-05,Hải Phòng river,Đình Vũ,PHP,38214
+2023-05,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,101657
+2023-05,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,56260
+2023-06,Cái Mép – Thị Vải,CMIT,MVN,38111
+2023-06,Cái Mép – Thị Vải,Gemalink,GMD,113485
+2023-06,Cái Mép – Thị Vải,SSIT,SGP,24756
+2023-06,Cái Mép – Thị Vải,TCIT,SNP,164161
+2023-06,Cái Mép – Thị Vải,TCTT,SNP,62051
+2023-06,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,49487
+2023-06,"HCMC, Đồng Nai, Bình Dương",Bến Nghé,SGP,28236
+2023-06,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,444706
+2023-06,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,47258
+2023-06,"HCMC, Đồng Nai, Bình Dương",Lotus,Vietrans,2159
+2023-06,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,1006
+2023-06,"HCMC, Đồng Nai, Bình Dương",Sài Gòn,SGP,25919
+2023-06,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,12988
+2023-06,"HCMC, Đồng Nai, Bình Dương",VICT,FLDC,40968
+2023-06,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,48604
+2023-06,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,130369
+2023-06,Hải Phòng river,Green Port,VSC,33284
+2023-06,Hải Phòng river,Nam Đình Vũ,GMD,89333
+2023-06,Hải Phòng river,PTSC Đình Vũ,PVS,15490
+2023-06,Hải Phòng river,Tân Cảng 128,SNP,10297
+2023-06,Hải Phòng river,VIP Green Port,VSC,39475
+2023-06,Hải Phòng river,Đình Vũ,PHP,41099
+2023-06,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,98948
+2023-06,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,55739
+2023-07,Cái Mép – Thị Vải,CMIT,MVN,65425
+2023-07,Cái Mép – Thị Vải,Gemalink,GMD,76500
+2023-07,Cái Mép – Thị Vải,SSIT,SGP,32946
+2023-07,Cái Mép – Thị Vải,TCIT,SNP,175983
+2023-07,Cái Mép – Thị Vải,TCTT,SNP,67741
+2023-07,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,46444
+2023-07,"HCMC, Đồng Nai, Bình Dương",Bến Nghé,SGP,30552
+2023-07,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,469051
+2023-07,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,43144
+2023-07,"HCMC, Đồng Nai, Bình Dương",Lotus,Vietrans,2132
+2023-07,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,924
+2023-07,"HCMC, Đồng Nai, Bình Dương",Sài Gòn,SGP,26733
+2023-07,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,12856
+2023-07,"HCMC, Đồng Nai, Bình Dương",VICT,FLDC,51704
+2023-07,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,50171
+2023-07,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,109305
+2023-07,Hải Phòng river,Green Port,VSC,18244
+2023-07,Hải Phòng river,Nam Hải Đình Vũ,VSC,15394
+2023-07,Hải Phòng river,Nam Đình Vũ,GMD,103549
+2023-07,Hải Phòng river,PTSC Đình Vũ,PVS,23521
+2023-07,Hải Phòng river,Tân Cảng 128,SNP,8331
+2023-07,Hải Phòng river,VIP Green Port,VSC,46229
+2023-07,Hải Phòng river,Đình Vũ,PHP,43185
+2023-07,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,97970
+2023-07,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,56154
+2023-08,Cái Mép – Thị Vải,CMIT,MVN,47766
+2023-08,Cái Mép – Thị Vải,Gemalink,GMD,136346
+2023-08,Cái Mép – Thị Vải,SSIT,SGP,43261
+2023-08,Cái Mép – Thị Vải,TCIT,SNP,174961
+2023-08,Cái Mép – Thị Vải,TCTT,SNP,63492
+2023-08,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,46624
+2023-08,"HCMC, Đồng Nai, Bình Dương",Bến Nghé,SGP,33558
+2023-08,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,460647
+2023-08,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,45621
+2023-08,"HCMC, Đồng Nai, Bình Dương",Lotus,Vietrans,3080
+2023-08,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,1624
+2023-08,"HCMC, Đồng Nai, Bình Dương",Sài Gòn,SGP,23788
+2023-08,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,14616
+2023-08,"HCMC, Đồng Nai, Bình Dương",VICT,FLDC,51435
+2023-08,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,52644
+2023-08,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,126685
+2023-08,Hải Phòng river,Green Port,VSC,21217
+2023-08,Hải Phòng river,Nam Đình Vũ,GMD,96251
+2023-08,Hải Phòng river,PTSC Đình Vũ,PVS,25450
+2023-08,Hải Phòng river,Tân Cảng 128,SNP,8950
+2023-08,Hải Phòng river,VIP Green Port,VSC,55279
+2023-08,Hải Phòng river,Đình Vũ,PHP,45526
+2023-08,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,116149
+2023-08,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,59165
+2023-09,Cái Mép – Thị Vải,CMIT,MVN,53435
+2023-09,Cái Mép – Thị Vải,Gemalink,GMD,136763
+2023-09,Cái Mép – Thị Vải,SSIT,SGP,30037
+2023-09,Cái Mép – Thị Vải,TCIT,SNP,164290
+2023-09,Cái Mép – Thị Vải,TCTT,SNP,56099
+2023-09,"HCMC, Đồng Nai, Bình Dương",Bến Nghé,SGP,32390
+2023-09,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,432596
+2023-09,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,41611
+2023-09,"HCMC, Đồng Nai, Bình Dương",Lotus,Vietrans,2401
+2023-09,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,967
+2023-09,"HCMC, Đồng Nai, Bình Dương",Sài Gòn,SGP,18461
+2023-09,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,16388
+2023-09,"HCMC, Đồng Nai, Bình Dương",VICT,FLDC,25440
+2023-09,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,46845
+2023-09,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,111732
+2023-09,Hải Phòng river,Green Port,VSC,17924
+2023-09,Hải Phòng river,Nam Đình Vũ,GMD,80177
+2023-09,Hải Phòng river,PTSC Đình Vũ,PVS,24091
+2023-09,Hải Phòng river,Tân Cảng 128,SNP,9929
+2023-09,Hải Phòng river,VIP Green Port,VSC,55082
+2023-09,Hải Phòng river,Đình Vũ,PHP,42104
+2023-09,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,131670
+2023-09,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,62096
+2023-10,Cái Mép – Thị Vải,CMIT,MVN,58511
+2023-10,Cái Mép – Thị Vải,Gemalink,GMD,179309
+2023-10,Cái Mép – Thị Vải,SSIT,SGP,38069
+2023-10,Cái Mép – Thị Vải,TCIT,SNP,185932
+2023-10,Cái Mép – Thị Vải,TCTT,SNP,57777
+2023-10,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,46927
+2023-10,"HCMC, Đồng Nai, Bình Dương",Bến Nghé,SGP,29858
+2023-10,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,460939
+2023-10,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,32860
+2023-10,"HCMC, Đồng Nai, Bình Dương",Lotus,Vietrans,2891
+2023-10,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,967
+2023-10,"HCMC, Đồng Nai, Bình Dương",Sài Gòn,SGP,17185
+2023-10,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,13324
+2023-10,"HCMC, Đồng Nai, Bình Dương",VICT,FLDC,57617
+2023-10,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,52109
+2023-10,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,106510
+2023-10,Hải Phòng river,Green Port,VSC,21836
+2023-10,Hải Phòng river,Nam Đình Vũ,GMD,83538
+2023-10,Hải Phòng river,PTSC Đình Vũ,PVS,25115
+2023-10,Hải Phòng river,Tân Cảng 128,SNP,9191
+2023-10,Hải Phòng river,VIP Green Port,VSC,47787
+2023-10,Hải Phòng river,Đình Vũ,PHP,41252
+2023-10,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,144204
+2023-10,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,62651
+2023-11,Cái Mép – Thị Vải,CMIT,MVN,48667
+2023-11,Cái Mép – Thị Vải,Gemalink,GMD,188270
+2023-11,Cái Mép – Thị Vải,SSIT,SGP,27781
+2023-11,Cái Mép – Thị Vải,TCIT,SNP,156736
+2023-11,Cái Mép – Thị Vải,TCTT,SNP,67448
+2023-11,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,58130
+2023-11,"HCMC, Đồng Nai, Bình Dương",Bến Nghé,SGP,33841
+2023-11,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,470477
+2023-11,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,29101
+2023-11,"HCMC, Đồng Nai, Bình Dương",Lotus,Vietrans,2264
+2023-11,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,1069
+2023-11,"HCMC, Đồng Nai, Bình Dương",Sài Gòn,SGP,18184
+2023-11,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,11707
+2023-11,"HCMC, Đồng Nai, Bình Dương",VICT,FLDC,45700
+2023-11,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,57071
+2023-11,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,95851
+2023-11,Hải Phòng river,Green Port,VSC,21591
+2023-11,Hải Phòng river,Nam Đình Vũ,GMD,83985
+2023-11,Hải Phòng river,PTSC Đình Vũ,PVS,25902
+2023-11,Hải Phòng river,Tân Cảng 128,SNP,7491
+2023-11,Hải Phòng river,VIP Green Port,VSC,54836
+2023-11,Hải Phòng river,Đình Vũ,PHP,41766
+2023-11,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,137583
+2023-11,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,56485
+2023-12,Cái Mép – Thị Vải,CMIT,MVN,60965
+2023-12,Cái Mép – Thị Vải,Gemalink,GMD,212253
+2023-12,Cái Mép – Thị Vải,SSIT,SGP,30668
+2023-12,Cái Mép – Thị Vải,TCIT,SNP,128564
+2023-12,Cái Mép – Thị Vải,TCTT,SNP,80331
+2023-12,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,61049
+2023-12,"HCMC, Đồng Nai, Bình Dương",Bến Nghé,SGP,31383
+2023-12,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,474708
+2023-12,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,41327
+2023-12,"HCMC, Đồng Nai, Bình Dương",Lotus,Vietrans,3209
+2023-12,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,878
+2023-12,"HCMC, Đồng Nai, Bình Dương",Sài Gòn,SGP,22072
+2023-12,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,13991
+2023-12,"HCMC, Đồng Nai, Bình Dương",VICT,FLDC,41689
+2023-12,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,63971
+2023-12,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,111311
+2023-12,Hải Phòng river,Green Port,VSC,21700
+2023-12,Hải Phòng river,Nam Hải Đình Vũ,VSC,17348
+2023-12,Hải Phòng river,Nam Đình Vũ,GMD,100491
+2023-12,Hải Phòng river,PTSC Đình Vũ,PVS,30182
+2023-12,Hải Phòng river,Tân Cảng 128,SNP,7125
+2023-12,Hải Phòng river,VIP Green Port,VSC,55111
+2023-12,Hải Phòng river,Đình Vũ,PHP,30382
+2023-12,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,131429
+2023-12,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,64048
+2024-01,Cái Mép – Thị Vải,CMIT,MVN,52854
+2024-01,Cái Mép – Thị Vải,Gemalink,GMD,112000
+2024-01,Cái Mép – Thị Vải,SSIT,SGP,42016
+2024-01,Cái Mép – Thị Vải,TCIT,SNP,145414
+2024-01,Cái Mép – Thị Vải,TCTT,SNP,93877
+2024-01,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,67666
+2024-01,"HCMC, Đồng Nai, Bình Dương",Bến Nghé,SGP,36191
+2024-01,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,492323
+2024-01,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,41796
+2024-01,"HCMC, Đồng Nai, Bình Dương",Lotus,Vietrans,1591
+2024-01,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,1121
+2024-01,"HCMC, Đồng Nai, Bình Dương",Sài Gòn,SGP,20214
+2024-01,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,12008
+2024-01,"HCMC, Đồng Nai, Bình Dương",VICT,FLDC,41444
+2024-01,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,58796
+2024-01,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,108077
+2024-01,Hải Phòng river,Green Port,VSC,26454
+2024-01,Hải Phòng river,Nam Hải Đình Vũ,VSC,22071
+2024-01,Hải Phòng river,Nam Đình Vũ,GMD,107401
+2024-01,Hải Phòng river,PTSC Đình Vũ,PVS,29509
+2024-01,Hải Phòng river,Tân Cảng 128,SNP,5818
+2024-01,Hải Phòng river,VIP Green Port,VSC,54500
+2024-01,Hải Phòng river,Đình Vũ,PHP,39231
+2024-01,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,148719
+2024-01,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,64505
+2024-02,Cái Mép – Thị Vải,CMIT,MVN,57009
+2024-02,Cái Mép – Thị Vải,Gemalink,GMD,102000
+2024-02,Cái Mép – Thị Vải,SSIT,SGP,33716
+2024-02,Cái Mép – Thị Vải,TCIT,SNP,125094
+2024-02,Cái Mép – Thị Vải,TCTT,SNP,49590
+2024-02,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,51377
+2024-02,"HCMC, Đồng Nai, Bình Dương",Bến Nghé,SGP,20920
+2024-02,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,373517
+2024-02,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,36238
+2024-02,"HCMC, Đồng Nai, Bình Dương",Lotus,Vietrans,185
+2024-02,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,1436
+2024-02,"HCMC, Đồng Nai, Bình Dương",Sài Gòn,SGP,11681
+2024-02,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,9467
+2024-02,"HCMC, Đồng Nai, Bình Dương",VICT,FLDC,27037
+2024-02,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,40986
+2024-02,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,85467
+2024-02,Hải Phòng river,Green Port,VSC,17969
+2024-02,Hải Phòng river,Nam Hải Đình Vũ,VSC,9654
+2024-02,Hải Phòng river,Nam Đình Vũ,GMD,71667
+2024-02,Hải Phòng river,PTSC Đình Vũ,PVS,14652
+2024-02,Hải Phòng river,Tân Cảng 128,SNP,3471
+2024-02,Hải Phòng river,VIP Green Port,VSC,40938
+2024-02,Hải Phòng river,Đình Vũ,PHP,38035
+2024-02,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,103742
+2024-02,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,48073
+2024-03,Cái Mép – Thị Vải,CMIT,MVN,60021
+2024-03,Cái Mép – Thị Vải,Gemalink,GMD,115000
+2024-03,Cái Mép – Thị Vải,SSIT,SGP,38483
+2024-03,Cái Mép – Thị Vải,TCIT,SNP,124489
+2024-03,Cái Mép – Thị Vải,TCTT,SNP,95511
+2024-03,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,57750
+2024-03,"HCMC, Đồng Nai, Bình Dương",Bến Nghé,SGP,29070
+2024-03,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,489518
+2024-03,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,48517
+2024-03,"HCMC, Đồng Nai, Bình Dương",Lotus,Vietrans,300
+2024-03,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,1206
+2024-03,"HCMC, Đồng Nai, Bình Dương",Sài Gòn,SGP,23581
+2024-03,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,14690
+2024-03,"HCMC, Đồng Nai, Bình Dương",VICT,FLDC,39698
+2024-03,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,58237
+2024-03,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,113186
+2024-03,Hải Phòng river,Green Port,VSC,23013
+2024-03,Hải Phòng river,Nam Hải Đình Vũ,VSC,9654
+2024-03,Hải Phòng river,Nam Đình Vũ,GMD,97692
+2024-03,Hải Phòng river,PTSC Đình Vũ,PVS,23209
+2024-03,Hải Phòng river,Tân Cảng 128,SNP,4879
+2024-03,Hải Phòng river,VIP Green Port,VSC,62775
+2024-03,Hải Phòng river,Đình Vũ,PHP,45839
+2024-03,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,138638
+2024-03,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,62185
+2024-04,Cái Mép – Thị Vải,CMIT,MVN,63440
+2024-04,Cái Mép – Thị Vải,Gemalink,GMD,153000
+2024-04,Cái Mép – Thị Vải,SSIT,SGP,53685
+2024-04,Cái Mép – Thị Vải,TCIT,SNP,146147
+2024-04,Cái Mép – Thị Vải,TCTT,SNP,75061
+2024-04,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,71526
+2024-04,"HCMC, Đồng Nai, Bình Dương",Bến Nghé,SGP,23929
+2024-04,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,501319
+2024-04,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,49104
+2024-04,"HCMC, Đồng Nai, Bình Dương",Lotus,Vietrans,228
+2024-04,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,1791
+2024-04,"HCMC, Đồng Nai, Bình Dương",Sài Gòn,SGP,25619
+2024-04,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,14065
+2024-04,"HCMC, Đồng Nai, Bình Dương",VICT,FLDC,37856
+2024-04,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,58418
+2024-04,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,113042
+2024-04,Hải Phòng river,Green Port,VSC,21239
+2024-04,Hải Phòng river,Nam Hải Đình Vũ,VSC,21751
+2024-04,Hải Phòng river,Nam Đình Vũ,GMD,112321
+2024-04,Hải Phòng river,PTSC Đình Vũ,PVS,24242
+2024-04,Hải Phòng river,Tân Cảng 128,SNP,3146
+2024-04,Hải Phòng river,VIP Green Port,VSC,53212
+2024-04,Hải Phòng river,Đình Vũ,PHP,55212
+2024-04,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,114388
+2024-04,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,62452
+2024-05,Cái Mép – Thị Vải,CMIT,MVN,62853
+2024-05,Cái Mép – Thị Vải,Gemalink,GMD,132000
+2024-05,Cái Mép – Thị Vải,SSIT,SGP,44239
+2024-05,Cái Mép – Thị Vải,TCIT,SNP,141368
+2024-05,Cái Mép – Thị Vải,TCTT,SNP,77092
+2024-05,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,59980
+2024-05,"HCMC, Đồng Nai, Bình Dương",Bến Nghé,SGP,27875
+2024-05,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,498148
+2024-05,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,40078
+2024-05,"HCMC, Đồng Nai, Bình Dương",Lotus,Vietrans,282
+2024-05,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,2707
+2024-05,"HCMC, Đồng Nai, Bình Dương",Sài Gòn,SGP,22301
+2024-05,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,14650
+2024-05,"HCMC, Đồng Nai, Bình Dương",VICT,FLDC,42480
+2024-05,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,48813
+2024-05,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,116756
+2024-05,Hải Phòng river,Green Port,VSC,23022
+2024-05,Hải Phòng river,Nam Hải Đình Vũ,VSC,25961
+2024-05,Hải Phòng river,Nam Đình Vũ,GMD,100543
+2024-05,Hải Phòng river,PTSC Đình Vũ,PVS,23009
+2024-05,Hải Phòng river,Tân Cảng 128,SNP,1868
+2024-05,Hải Phòng river,VIP Green Port,VSC,53212
+2024-05,Hải Phòng river,Đình Vũ,PHP,55252
+2024-05,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,149772
+2024-05,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,59765
+2024-06,Cái Mép – Thị Vải,CMIT,MVN,73058
+2024-06,Cái Mép – Thị Vải,Gemalink,GMD,155000
+2024-06,Cái Mép – Thị Vải,SSIT,SGP,28515
+2024-06,Cái Mép – Thị Vải,TCIT,SNP,185427
+2024-06,Cái Mép – Thị Vải,TCTT,SNP,79834
+2024-06,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,65204
+2024-06,"HCMC, Đồng Nai, Bình Dương",Bến Nghé,SGP,30427
+2024-06,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,483300
+2024-06,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,44875
+2024-06,"HCMC, Đồng Nai, Bình Dương",Lotus,Vietrans,250
+2024-06,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,1759
+2024-06,"HCMC, Đồng Nai, Bình Dương",Sài Gòn,SGP,21824
+2024-06,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,14606
+2024-06,"HCMC, Đồng Nai, Bình Dương",VICT,FLDC,38521
+2024-06,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,52943
+2024-06,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,109995
+2024-06,Hải Phòng river,Green Port,VSC,23316
+2024-06,Hải Phòng river,Nam Hải Đình Vũ,VSC,15202
+2024-06,Hải Phòng river,Nam Đình Vũ,GMD,91682
+2024-06,Hải Phòng river,PTSC Đình Vũ,PVS,26529
+2024-06,Hải Phòng river,Tân Cảng 128,SNP,3203
+2024-06,Hải Phòng river,VIP Green Port,VSC,54493
+2024-06,Hải Phòng river,Đình Vũ,PHP,51874
+2024-06,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,144287
+2024-06,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,64280
+2024-07,Cái Mép – Thị Vải,CMIT,MVN,65864
+2024-07,Cái Mép – Thị Vải,Gemalink,GMD,183000
+2024-07,Cái Mép – Thị Vải,SSIT,SGP,40876
+2024-07,Cái Mép – Thị Vải,TCIT,SNP,158479
+2024-07,Cái Mép – Thị Vải,TCTT,SNP,81125
+2024-07,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,71423
+2024-07,"HCMC, Đồng Nai, Bình Dương",Bến Nghé,SGP,28473
+2024-07,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,509517
+2024-07,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,52724
+2024-07,"HCMC, Đồng Nai, Bình Dương",Lotus,Vietrans,254
+2024-07,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,1797
+2024-07,"HCMC, Đồng Nai, Bình Dương",Sài Gòn,SGP,20127
+2024-07,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,10209
+2024-07,"HCMC, Đồng Nai, Bình Dương",VICT,FLDC,41958
+2024-07,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,56739
+2024-07,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,110509
+2024-07,Hải Phòng river,Green Port,VSC,21719
+2024-07,Hải Phòng river,Nam Hải Đình Vũ,VSC,11637
+2024-07,Hải Phòng river,Nam Đình Vũ,GMD,100061
+2024-07,Hải Phòng river,PTSC Đình Vũ,PVS,25218
+2024-07,Hải Phòng river,Tân Cảng 128,SNP,3535
+2024-07,Hải Phòng river,VIP Green Port,VSC,67052
+2024-07,Hải Phòng river,Đình Vũ,PHP,53719
+2024-07,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,154524
+2024-07,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,67096
+2024-08,Cái Mép – Thị Vải,CMIT,MVN,77011
+2024-08,Cái Mép – Thị Vải,Gemalink,GMD,152000
+2024-08,Cái Mép – Thị Vải,SSIT,SGP,60679
+2024-08,Cái Mép – Thị Vải,TCIT,SNP,177106
+2024-08,Cái Mép – Thị Vải,TCTT,SNP,99097
+2024-08,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,79211
+2024-08,"HCMC, Đồng Nai, Bình Dương",Bến Nghé,SGP,27605
+2024-08,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,496996
+2024-08,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,58347
+2024-08,"HCMC, Đồng Nai, Bình Dương",Lotus,Vietrans,222
+2024-08,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,950
+2024-08,"HCMC, Đồng Nai, Bình Dương",Sài Gòn,SGP,19528
+2024-08,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,8082
+2024-08,"HCMC, Đồng Nai, Bình Dương",VICT,FLDC,41846
+2024-08,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,61665
+2024-08,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,101300
+2024-08,Hải Phòng river,Green Port,VSC,24505
+2024-08,Hải Phòng river,Nam Hải Đình Vũ,VSC,11637
+2024-08,Hải Phòng river,Nam Đình Vũ,GMD,119410
+2024-08,Hải Phòng river,PTSC Đình Vũ,PVS,28150
+2024-08,Hải Phòng river,Tân Cảng 128,SNP,2520
+2024-08,Hải Phòng river,VIP Green Port,VSC,57049
+2024-08,Hải Phòng river,Đình Vũ,PHP,51193
+2024-08,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,162231
+2024-08,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,71165
+2024-09,Cái Mép – Thị Vải,CMIT,MVN,61387
+2024-09,Cái Mép – Thị Vải,Gemalink,GMD,145000
+2024-09,Cái Mép – Thị Vải,SSIT,SGP,57946
+2024-09,Cái Mép – Thị Vải,TCIT,SNP,151330
+2024-09,Cái Mép – Thị Vải,TCTT,SNP,94827
+2024-09,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,71917
+2024-09,"HCMC, Đồng Nai, Bình Dương",Bến Nghé,SGP,28149
+2024-09,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,483525
+2024-09,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,42494
+2024-09,"HCMC, Đồng Nai, Bình Dương",Lotus,Vietrans,245
+2024-09,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,1036
+2024-09,"HCMC, Đồng Nai, Bình Dương",Sài Gòn,SGP,19926
+2024-09,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,10081
+2024-09,"HCMC, Đồng Nai, Bình Dương",VICT,FLDC,36877
+2024-09,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,55007
+2024-09,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,92745
+2024-09,Hải Phòng river,Green Port,VSC,21061
+2024-09,Hải Phòng river,Nam Hải Đình Vũ,VSC,18552
+2024-09,Hải Phòng river,Nam Đình Vũ,GMD,112186
+2024-09,Hải Phòng river,PTSC Đình Vũ,PVS,30612
+2024-09,Hải Phòng river,Tân Cảng 128,SNP,3649
+2024-09,Hải Phòng river,VIP Green Port,VSC,41462
+2024-09,Hải Phòng river,Đình Vũ,PHP,43893
+2024-09,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,134683
+2024-09,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,61780
+2024-10,Cái Mép – Thị Vải,CMIT,MVN,73998
+2024-10,Cái Mép – Thị Vải,Gemalink,GMD,146000
+2024-10,Cái Mép – Thị Vải,SSIT,SGP,61601
+2024-10,Cái Mép – Thị Vải,TCIT,SNP,169366
+2024-10,Cái Mép – Thị Vải,TCTT,SNP,81575
+2024-10,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,76068
+2024-10,"HCMC, Đồng Nai, Bình Dương",Bến Nghé,SGP,32945
+2024-10,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,491240
+2024-10,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,52623
+2024-10,"HCMC, Đồng Nai, Bình Dương",Lotus,Vietrans,289
+2024-10,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,1570
+2024-10,"HCMC, Đồng Nai, Bình Dương",Sài Gòn,SGP,26040
+2024-10,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,11200
+2024-10,"HCMC, Đồng Nai, Bình Dương",VICT,FLDC,41203
+2024-10,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,62647
+2024-10,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,107226
+2024-10,Hải Phòng river,Green Port,VSC,24351
+2024-10,Hải Phòng river,Nam Hải Đình Vũ,VSC,34944
+2024-10,Hải Phòng river,Nam Đình Vũ,GMD,136804
+2024-10,Hải Phòng river,PTSC Đình Vũ,PVS,24870
+2024-10,Hải Phòng river,Tân Cảng 128,SNP,3073
+2024-10,Hải Phòng river,VIP Green Port,VSC,43840
+2024-10,Hải Phòng river,Đình Vũ,PHP,46338
+2024-10,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,114242
+2024-10,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,66528
+2024-11,Cái Mép – Thị Vải,CMIT,MVN,80884
+2024-11,Cái Mép – Thị Vải,Gemalink,GMD,147000
+2024-11,Cái Mép – Thị Vải,SSIT,SGP,61153
+2024-11,Cái Mép – Thị Vải,TCIT,SNP,169366
+2024-11,Cái Mép – Thị Vải,TCTT,SNP,82934
+2024-11,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,84439
+2024-11,"HCMC, Đồng Nai, Bình Dương",Bến Nghé,SGP,33352
+2024-11,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,487179
+2024-11,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,52197
+2024-11,"HCMC, Đồng Nai, Bình Dương",Lotus,Vietrans,277
+2024-11,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,888
+2024-11,"HCMC, Đồng Nai, Bình Dương",Sài Gòn,SGP,23052
+2024-11,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,13511
+2024-11,"HCMC, Đồng Nai, Bình Dương",VICT,FLDC,36023
+2024-11,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,65661
+2024-11,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,101895
+2024-11,Hải Phòng river,Green Port,VSC,18717
+2024-11,Hải Phòng river,Nam Hải Đình Vũ,VSC,27729
+2024-11,Hải Phòng river,Nam Đình Vũ,GMD,148168
+2024-11,Hải Phòng river,PTSC Đình Vũ,PVS,21148
+2024-11,Hải Phòng river,Tân Cảng 128,SNP,2995
+2024-11,Hải Phòng river,VIP Green Port,VSC,54911
+2024-11,Hải Phòng river,Đình Vũ,PHP,47055
+2024-11,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,101779
+2024-11,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,63320
+2024-12,Cái Mép – Thị Vải,CMIT,MVN,74934
+2024-12,Cái Mép – Thị Vải,Gemalink,GMD,156000
+2024-12,Cái Mép – Thị Vải,SSIT,SGP,58872
+2024-12,Cái Mép – Thị Vải,TCIT,SNP,163852
+2024-12,Cái Mép – Thị Vải,TCTT,SNP,97045
+2024-12,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,81079
+2024-12,"HCMC, Đồng Nai, Bình Dương",Bến Nghé,SGP,27283
+2024-12,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,505109
+2024-12,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,53047
+2024-12,"HCMC, Đồng Nai, Bình Dương",Lotus,Vietrans,286
+2024-12,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,1105
+2024-12,"HCMC, Đồng Nai, Bình Dương",Sài Gòn,SGP,20682
+2024-12,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,16426
+2024-12,"HCMC, Đồng Nai, Bình Dương",VICT,FLDC,42811
+2024-12,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,65065
+2024-12,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,113016
+2024-12,Hải Phòng river,Green Port,VSC,18717
+2024-12,Hải Phòng river,Nam Hải Đình Vũ,VSC,27729
+2024-12,Hải Phòng river,Nam Đình Vũ,GMD,145637
+2024-12,Hải Phòng river,PTSC Đình Vũ,PVS,23890
+2024-12,Hải Phòng river,Tân Cảng 128,SNP,3507
+2024-12,Hải Phòng river,VIP Green Port,VSC,54911
+2024-12,Hải Phòng river,Đình Vũ,PHP,45738
+2024-12,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,138292
+2024-12,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,71042
+2025-01,Cái Mép – Thị Vải,CMIT,MVN,71012
+2025-01,Cái Mép – Thị Vải,Gemalink,GMD,156633
+2025-01,Cái Mép – Thị Vải,SSIT,SGP,80780
+2025-01,Cái Mép – Thị Vải,TCIT,SNP,199978
+2025-01,Cái Mép – Thị Vải,TCTT,SNP,97498
+2025-01,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,79188
+2025-01,"HCMC, Đồng Nai, Bình Dương",Bến Nghé,SGP,23167
+2025-01,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,470369
+2025-01,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,44762
+2025-01,"HCMC, Đồng Nai, Bình Dương",Lotus,Vietrans,353
+2025-01,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,1126
+2025-01,"HCMC, Đồng Nai, Bình Dương",Sài Gòn,SGP,21093
+2025-01,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,16683
+2025-01,"HCMC, Đồng Nai, Bình Dương",VICT,FLDC,41135
+2025-01,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,59800
+2025-01,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,109800
+2025-01,Hải Phòng river,Green Port,VSC,23561
+2025-01,Hải Phòng river,Nam Hải Đình Vũ,VSC,32478
+2025-01,Hải Phòng river,Nam Đình Vũ,GMD,137359
+2025-01,Hải Phòng river,PTSC Đình Vũ,PVS,21897
+2025-01,Hải Phòng river,Tân Cảng 128,SNP,2935
+2025-01,Hải Phòng river,VIP Green Port,VSC,45442
+2025-01,Hải Phòng river,Đình Vũ,PHP,44552
+2025-01,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,131015
+2025-01,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,68444
+2025-02,Cái Mép – Thị Vải,CMIT,MVN,70129
+2025-02,Cái Mép – Thị Vải,Gemalink,GMD,128740
+2025-02,Cái Mép – Thị Vải,SSIT,SGP,35988
+2025-02,Cái Mép – Thị Vải,TCIT,SNP,117064
+2025-02,Cái Mép – Thị Vải,TCTT,SNP,73909
+2025-02,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,62471
+2025-02,"HCMC, Đồng Nai, Bình Dương",Bến Nghé,SGP,19374
+2025-02,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,419633
+2025-02,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,24078
+2025-02,"HCMC, Đồng Nai, Bình Dương",Lotus,Vietrans,218
+2025-02,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,1169
+2025-02,"HCMC, Đồng Nai, Bình Dương",Sài Gòn,SGP,14446
+2025-02,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,18424
+2025-02,"HCMC, Đồng Nai, Bình Dương",VICT,FLDC,31859
+2025-02,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,44818
+2025-02,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,85472
+2025-02,Hải Phòng river,Green Port,VSC,14439
+2025-02,Hải Phòng river,Nam Hải Đình Vũ,VSC,19819
+2025-02,Hải Phòng river,Nam Đình Vũ,GMD,92774
+2025-02,Hải Phòng river,PTSC Đình Vũ,PVS,16336
+2025-02,Hải Phòng river,Tân Cảng 128,SNP,2708
+2025-02,Hải Phòng river,VIP Green Port,VSC,42731
+2025-02,Hải Phòng river,Đình Vũ,PHP,29780
+2025-02,Lạch Huyện,HHIT (Lạch Huyện 5–6),Hateco,31830
+2025-02,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,78250
+2025-02,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,54420
+2025-03,Cái Mép – Thị Vải,CMIT,MVN,83291
+2025-03,Cái Mép – Thị Vải,Gemalink,GMD,156241
+2025-03,Cái Mép – Thị Vải,SSIT,SGP,39441
+2025-03,Cái Mép – Thị Vải,TCIT,SNP,170704
+2025-03,Cái Mép – Thị Vải,TCTT,SNP,103199
+2025-03,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,76024
+2025-03,"HCMC, Đồng Nai, Bình Dương",Bến Nghé,SGP,28883
+2025-03,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,542749
+2025-03,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,51777
+2025-03,"HCMC, Đồng Nai, Bình Dương",Lotus,Vietrans,277
+2025-03,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,1345
+2025-03,"HCMC, Đồng Nai, Bình Dương",Sài Gòn,SGP,25020
+2025-03,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,23392
+2025-03,"HCMC, Đồng Nai, Bình Dương",VICT,FLDC,40474
+2025-03,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,64282
+2025-03,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,119565
+2025-03,Hải Phòng river,Green Port,VSC,27069
+2025-03,Hải Phòng river,Nam Đình Vũ,GMD,126813
+2025-03,Hải Phòng river,PTSC Đình Vũ,PVS,24856
+2025-03,Hải Phòng river,VIP Green Port,VSC,49690
+2025-03,Hải Phòng river,Đình Vũ,PHP,41587
+2025-03,Lạch Huyện,HHIT (Lạch Huyện 5–6),Hateco,50000
+2025-03,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,105874
+2025-03,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,65834
+2025-04,Cái Mép – Thị Vải,CMIT,MVN,112194
+2025-04,Cái Mép – Thị Vải,Gemalink,GMD,124079
+2025-04,Cái Mép – Thị Vải,SSIT,SGP,82416
+2025-04,Cái Mép – Thị Vải,TCIT,SNP,188800
+2025-04,Cái Mép – Thị Vải,TCTT,SNP,94477
+2025-04,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,81669
+2025-04,"HCMC, Đồng Nai, Bình Dương",Bến Nghé,SGP,28001
+2025-04,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,505450
+2025-04,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,44539
+2025-04,"HCMC, Đồng Nai, Bình Dương",Lotus,Vietrans,257
+2025-04,"HCMC, Đồng Nai, Bình Dương",Phước An,PAP,8220
+2025-04,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,583
+2025-04,"HCMC, Đồng Nai, Bình Dương",Sài Gòn,SGP,25012
+2025-04,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,31479
+2025-04,"HCMC, Đồng Nai, Bình Dương",VICT,FLDC,40234
+2025-04,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,60352
+2025-04,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,111251
+2025-04,Hải Phòng river,Green Port,VSC,22682
+2025-04,Hải Phòng river,Nam Hải Đình Vũ,VSC,19970
+2025-04,Hải Phòng river,Nam Đình Vũ,GMD,134655
+2025-04,Hải Phòng river,PTSC Đình Vũ,PVS,23222
+2025-04,Hải Phòng river,Tân Cảng 128,SNP,3428
+2025-04,Hải Phòng river,VIP Green Port,VSC,58623
+2025-04,Hải Phòng river,Đình Vũ,PHP,36538
+2025-04,Lạch Huyện,HHIT (Lạch Huyện 5–6),Hateco,60000
+2025-04,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,111968
+2025-04,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,68474
+2025-05,Cái Mép – Thị Vải,CMIT,MVN,92932
+2025-05,Cái Mép – Thị Vải,Gemalink,GMD,160453
+2025-05,Cái Mép – Thị Vải,SSIT,SGP,81984
+2025-05,Cái Mép – Thị Vải,TCIT,SNP,167412
+2025-05,Cái Mép – Thị Vải,TCTT,SNP,106668
+2025-05,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,80656
+2025-05,"HCMC, Đồng Nai, Bình Dương",Bến Nghé,SGP,23533
+2025-05,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,501865
+2025-05,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,46054
+2025-05,"HCMC, Đồng Nai, Bình Dương",Lotus,Vietrans,232
+2025-05,"HCMC, Đồng Nai, Bình Dương",Phước An,PAP,23596
+2025-05,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,1118
+2025-05,"HCMC, Đồng Nai, Bình Dương",Sài Gòn,SGP,26281
+2025-05,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,27059
+2025-05,"HCMC, Đồng Nai, Bình Dương",VICT,FLDC,42273
+2025-05,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,64355
+2025-05,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,124577
+2025-05,Hải Phòng river,Green Port,VSC,21522
+2025-05,Hải Phòng river,Nam Hải Đình Vũ,VSC,30683
+2025-05,Hải Phòng river,Nam Đình Vũ,GMD,119860
+2025-05,Hải Phòng river,PTSC Đình Vũ,PVS,23965
+2025-05,Hải Phòng river,Tân Cảng 128,SNP,3344
+2025-05,Hải Phòng river,VIP Green Port,VSC,59577
+2025-05,Hải Phòng river,Đình Vũ,PHP,49978
+2025-05,Lạch Huyện,HHIT (Lạch Huyện 5–6),Hateco,65269
+2025-05,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,94742
+2025-05,Lạch Huyện,HTIT (Lạch Huyện 3–4),PHP,15566
+2025-05,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,77377
+2025-06,Cái Mép – Thị Vải,CMIT,MVN,77588
+2025-06,Cái Mép – Thị Vải,Gemalink,GMD,172626
+2025-06,Cái Mép – Thị Vải,SSIT,SGP,71614
+2025-06,Cái Mép – Thị Vải,TCIT,SNP,179493
+2025-06,Cái Mép – Thị Vải,TCTT,SNP,93012
+2025-06,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,83401
+2025-06,"HCMC, Đồng Nai, Bình Dương",Bến Nghé,SGP,23137
+2025-06,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,511958
+2025-06,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,50069
+2025-06,"HCMC, Đồng Nai, Bình Dương",Lotus,Vietrans,206
+2025-06,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,1050
+2025-06,"HCMC, Đồng Nai, Bình Dương",Sài Gòn,SGP,22284
+2025-06,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,34284
+2025-06,"HCMC, Đồng Nai, Bình Dương",VICT,FLDC,44855
+2025-06,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,61155
+2025-06,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,111240
+2025-06,Hải Phòng river,Green Port,VSC,19278
+2025-06,Hải Phòng river,Nam Hải Đình Vũ,VSC,27955
+2025-06,Hải Phòng river,Nam Đình Vũ,GMD,132763
+2025-06,Hải Phòng river,PTSC Đình Vũ,PVS,22242
+2025-06,Hải Phòng river,VIP Green Port,VSC,56533
+2025-06,Hải Phòng river,Đình Vũ,PHP,32546
+2025-06,Lạch Huyện,HHIT (Lạch Huyện 5–6),Hateco,16386
+2025-06,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,122552
+2025-06,Lạch Huyện,HTIT (Lạch Huyện 3–4),PHP,72252
+2025-06,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,68757
+2025-07,Cái Mép – Thị Vải,CMIT,MVN,81553
+2025-07,Cái Mép – Thị Vải,Gemalink,GMD,174404
+2025-07,Cái Mép – Thị Vải,SSIT,SGP,68127
+2025-07,Cái Mép – Thị Vải,TCIT,SNP,181861
+2025-07,Cái Mép – Thị Vải,TCTT,SNP,98633
+2025-07,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,82771
+2025-07,"HCMC, Đồng Nai, Bình Dương",Bến Nghé,SGP,31624
+2025-07,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,508971
+2025-07,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,45815
+2025-07,"HCMC, Đồng Nai, Bình Dương",Lotus,Vietrans,265
+2025-07,"HCMC, Đồng Nai, Bình Dương",Phước An,PAP,27214
+2025-07,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,991
+2025-07,"HCMC, Đồng Nai, Bình Dương",Sài Gòn,SGP,23157
+2025-07,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,33598
+2025-07,"HCMC, Đồng Nai, Bình Dương",VICT,FLDC,35607
+2025-07,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,69820
+2025-07,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,113765
+2025-07,Hải Phòng river,Green Port,VSC,14196
+2025-07,Hải Phòng river,Nam Hải Đình Vũ,VSC,43022
+2025-07,Hải Phòng river,Nam Đình Vũ,GMD,128882
+2025-07,Hải Phòng river,PTSC Đình Vũ,PVS,23808
+2025-07,Hải Phòng river,VIP Green Port,VSC,93550
+2025-07,Hải Phòng river,Đình Vũ,PHP,31227
+2025-07,Lạch Huyện,HHIT (Lạch Huyện 5–6),Hateco,79123
+2025-07,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,111761
+2025-07,Lạch Huyện,HTIT (Lạch Huyện 3–4),PHP,14200
+2025-07,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,73572
+2025-08,Cái Mép – Thị Vải,CMIT,MVN,79343
+2025-08,Cái Mép – Thị Vải,Gemalink,GMD,170038
+2025-08,Cái Mép – Thị Vải,SSIT,SGP,77006
+2025-08,Cái Mép – Thị Vải,TCIT,SNP,201070
+2025-08,Cái Mép – Thị Vải,TCTT,SNP,102101
+2025-08,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,90144
+2025-08,"HCMC, Đồng Nai, Bình Dương",Bến Nghé,SGP,30682
+2025-08,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,512558
+2025-08,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,45815
+2025-08,"HCMC, Đồng Nai, Bình Dương",Lotus,Vietrans,308
+2025-08,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,910
+2025-08,"HCMC, Đồng Nai, Bình Dương",Sài Gòn,SGP,20948
+2025-08,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,29109
+2025-08,"HCMC, Đồng Nai, Bình Dương",VICT,FLDC,47240
+2025-08,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,67741
+2025-08,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,121727
+2025-08,Hải Phòng river,Green Port,VSC,57490
+2025-08,Hải Phòng river,Nam Hải Đình Vũ,VSC,41797
+2025-08,Hải Phòng river,Nam Đình Vũ,GMD,133991
+2025-08,Hải Phòng river,PTSC Đình Vũ,PVS,23808
+2025-08,Hải Phòng river,Tân Cảng 128,SNP,4280
+2025-08,Hải Phòng river,VIP Green Port,VSC,23921
+2025-08,Hải Phòng river,Đình Vũ,PHP,34151
+2025-08,Lạch Huyện,HHIT (Lạch Huyện 5–6),Hateco,102919
+2025-08,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,110146
+2025-08,Lạch Huyện,HTIT (Lạch Huyện 3–4),PHP,25421
+2025-08,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,78703
+2025-09,Cái Mép – Thị Vải,CMIT,MVN,82036
+2025-09,Cái Mép – Thị Vải,Gemalink,GMD,156543
+2025-09,Cái Mép – Thị Vải,SSIT,SGP,62347
+2025-09,Cái Mép – Thị Vải,TCIT,SNP,154491
+2025-09,Cái Mép – Thị Vải,TCTT,SNP,89861
+2025-09,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,86739
+2025-09,"HCMC, Đồng Nai, Bình Dương",Bến Nghé,SGP,26896
+2025-09,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,491530
+2025-09,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,31156
+2025-09,"HCMC, Đồng Nai, Bình Dương",Lotus,Vietrans,287
+2025-09,"HCMC, Đồng Nai, Bình Dương",Phước An,PAP,32492
+2025-09,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,1101
+2025-09,"HCMC, Đồng Nai, Bình Dương",Sài Gòn,SGP,19397
+2025-09,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,23434
+2025-09,"HCMC, Đồng Nai, Bình Dương",VICT,FLDC,37139
+2025-09,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,61649
+2025-09,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,107555
+2025-09,Hải Phòng river,Green Port,VSC,20258
+2025-09,Hải Phòng river,Nam Hải Đình Vũ,VSC,34683
+2025-09,Hải Phòng river,Nam Đình Vũ,GMD,110573
+2025-09,Hải Phòng river,PTSC Đình Vũ,PVS,22356
+2025-09,Hải Phòng river,Tân Cảng 128,SNP,4280
+2025-09,Hải Phòng river,VIP Green Port,VSC,46961
+2025-09,Hải Phòng river,Đình Vũ,PHP,28168
+2025-09,Lạch Huyện,HHIT (Lạch Huyện 5–6),Hateco,65318
+2025-09,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,89243
+2025-09,Lạch Huyện,HTIT (Lạch Huyện 3–4),PHP,39527
+2025-09,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,65592
+2025-10,Cái Mép – Thị Vải,CMIT,MVN,95032
+2025-10,Cái Mép – Thị Vải,Gemalink,GMD,181473
+2025-10,Cái Mép – Thị Vải,SSIT,SGP,76439
+2025-10,Cái Mép – Thị Vải,TCIT,SNP,198101
+2025-10,Cái Mép – Thị Vải,TCTT,SNP,96141
+2025-10,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,86664
+2025-10,"HCMC, Đồng Nai, Bình Dương",Bến Nghé,SGP,34161
+2025-10,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,514214
+2025-10,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,47913
+2025-10,"HCMC, Đồng Nai, Bình Dương",Lotus,Vietrans,320
+2025-10,"HCMC, Đồng Nai, Bình Dương",Phước An,PAP,33023
+2025-10,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,2534
+2025-10,"HCMC, Đồng Nai, Bình Dương",Sài Gòn,SGP,31370
+2025-10,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,26722
+2025-10,"HCMC, Đồng Nai, Bình Dương",VICT,FLDC,39667
+2025-10,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,65836
+2025-10,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,127919
+2025-10,Hải Phòng river,Green Port,VSC,19867
+2025-10,Hải Phòng river,Nam Hải Đình Vũ,VSC,39874
+2025-10,Hải Phòng river,Nam Đình Vũ,GMD,137721
+2025-10,Hải Phòng river,PTSC Đình Vũ,PVS,23686
+2025-10,Hải Phòng river,Tân Cảng 128,SNP,6063
+2025-10,Hải Phòng river,VIP Green Port,VSC,56422
+2025-10,Hải Phòng river,Đình Vũ,PHP,37725
+2025-10,Lạch Huyện,HHIT (Lạch Huyện 5–6),Hateco,69371
+2025-10,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,118422
+2025-10,Lạch Huyện,HTIT (Lạch Huyện 3–4),PHP,36513
+2025-10,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,72568
+2025-11,Cái Mép – Thị Vải,CMIT,MVN,90944
+2025-11,Cái Mép – Thị Vải,Gemalink,GMD,152832
+2025-11,Cái Mép – Thị Vải,SSIT,SGP,73493
+2025-11,Cái Mép – Thị Vải,TCIT,SNP,186748
+2025-11,Cái Mép – Thị Vải,TCTT,SNP,75006
+2025-11,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,97258
+2025-11,"HCMC, Đồng Nai, Bình Dương",Bến Nghé,SGP,37632
+2025-11,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,487223
+2025-11,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,55673
+2025-11,"HCMC, Đồng Nai, Bình Dương",Lotus,Vietrans,257
+2025-11,"HCMC, Đồng Nai, Bình Dương",Phước An,PAP,31052
+2025-11,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,1325
+2025-11,"HCMC, Đồng Nai, Bình Dương",Sài Gòn,SGP,25185
+2025-11,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,22112
+2025-11,"HCMC, Đồng Nai, Bình Dương",VICT,FLDC,31413
+2025-11,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,65459
+2025-11,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,124121
+2025-11,Hải Phòng river,Green Port,VSC,22931
+2025-11,Hải Phòng river,Nam Hải Đình Vũ,VSC,46153
+2025-11,Hải Phòng river,Nam Đình Vũ,GMD,108887
+2025-11,Hải Phòng river,PTSC Đình Vũ,PVS,20763
+2025-11,Hải Phòng river,VIP Green Port,VSC,48432
+2025-11,Hải Phòng river,Đình Vũ,PHP,30539
+2025-11,Lạch Huyện,HHIT (Lạch Huyện 5–6),Hateco,69768
+2025-11,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,115294
+2025-11,Lạch Huyện,HTIT (Lạch Huyện 3–4),PHP,44026
+2025-11,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,68867
+2025-12,Cái Mép – Thị Vải,CMIT,MVN,112333
+2025-12,Cái Mép – Thị Vải,Gemalink,GMD,170041
+2025-12,Cái Mép – Thị Vải,SSIT,SGP,59247
+2025-12,Cái Mép – Thị Vải,TCIT,SNP,199975
+2025-12,Cái Mép – Thị Vải,TCTT,SNP,95735
+2025-12,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,97258
+2025-12,"HCMC, Đồng Nai, Bình Dương",Bến Nghé,SGP,33122
+2025-12,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,539325
+2025-12,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,59644
+2025-12,"HCMC, Đồng Nai, Bình Dương",Lotus,Vietrans,332
+2025-12,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,3997
+2025-12,"HCMC, Đồng Nai, Bình Dương",Sài Gòn,SGP,26111
+2025-12,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,28201
+2025-12,"HCMC, Đồng Nai, Bình Dương",VICT,FLDC,46888
+2025-12,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,67411
+2025-12,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,121900
+2025-12,Hải Phòng river,Green Port,VSC,21990
+2025-12,Hải Phòng river,Nam Hải Đình Vũ,VSC,55277
+2025-12,Hải Phòng river,Nam Đình Vũ,GMD,133144
+2025-12,Hải Phòng river,PTSC Đình Vũ,PVS,25013
+2025-12,Hải Phòng river,Tân Cảng 128,SNP,15037
+2025-12,Hải Phòng river,VIP Green Port,VSC,46668
+2025-12,Hải Phòng river,Đình Vũ,PHP,35982
+2025-12,Lạch Huyện,HHIT (Lạch Huyện 5–6),Hateco,78265
+2025-12,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,111602
+2025-12,Lạch Huyện,HTIT (Lạch Huyện 3–4),PHP,49904
+2025-12,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,84388
+2026-01,Cái Mép – Thị Vải,CMIT,MVN,114635
+2026-01,Cái Mép – Thị Vải,Gemalink,GMD,198905
+2026-01,Cái Mép – Thị Vải,SSIT,SGP,98617
+2026-01,Cái Mép – Thị Vải,TCIT,SNP,194209
+2026-01,Cái Mép – Thị Vải,TCTT,SNP,105063
+2026-01,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,95005
+2026-01,"HCMC, Đồng Nai, Bình Dương",Bến Nghé,SGP,37371
+2026-01,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,521467
+2026-01,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,66347
+2026-01,"HCMC, Đồng Nai, Bình Dương",Lotus,Vietrans,354
+2026-01,"HCMC, Đồng Nai, Bình Dương",Phước An,PAP,50797
+2026-01,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,1216
+2026-01,"HCMC, Đồng Nai, Bình Dương",Sài Gòn,SGP,28107
+2026-01,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,25313
+2026-01,"HCMC, Đồng Nai, Bình Dương",VICT,FLDC,40143
+2026-01,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,66996
+2026-01,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,129474
+2026-01,Hải Phòng river,Green Port,VSC,22696
+2026-01,Hải Phòng river,Nam Hải Đình Vũ,VSC,52313
+2026-01,Hải Phòng river,Nam Đình Vũ,GMD,121167
+2026-01,Hải Phòng river,PTSC Đình Vũ,PVS,21847
+2026-01,Hải Phòng river,Tân Cảng 128,SNP,13630
+2026-01,Hải Phòng river,VIP Green Port,VSC,56615
+2026-01,Hải Phòng river,Đình Vũ,PHP,36880
+2026-01,Lạch Huyện,HHIT (Lạch Huyện 5–6),Hateco,76783
+2026-01,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,122675
+2026-01,Lạch Huyện,HTIT (Lạch Huyện 3–4),PHP,55403
+2026-01,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,85261
+2026-02,Cái Mép – Thị Vải,CMIT,MVN,97172
+2026-02,Cái Mép – Thị Vải,Gemalink,GMD,146764
+2026-02,Cái Mép – Thị Vải,SSIT,SGP,85129
+2026-02,Cái Mép – Thị Vải,TCIT,SNP,180798
+2026-02,Cái Mép – Thị Vải,TCTT,SNP,90489
+2026-02,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,67426
+2026-02,"HCMC, Đồng Nai, Bình Dương",Bến Nghé,SGP,20452
+2026-02,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,383857
+2026-02,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,57011
+2026-02,"HCMC, Đồng Nai, Bình Dương",Lotus,Vietrans,276
+2026-02,"HCMC, Đồng Nai, Bình Dương",Phước An,PAP,24532
+2026-02,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,1972
+2026-02,"HCMC, Đồng Nai, Bình Dương",Sài Gòn,SGP,13396
+2026-02,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,15362
+2026-02,"HCMC, Đồng Nai, Bình Dương",VICT,FLDC,28372
+2026-02,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,43362
+2026-02,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,89046
+2026-02,Hải Phòng river,Green Port,VSC,18293
+2026-02,Hải Phòng river,Nam Hải Đình Vũ,VSC,28224
+2026-02,Hải Phòng river,Nam Đình Vũ,GMD,93579
+2026-02,Hải Phòng river,PTSC Đình Vũ,PVS,15575
+2026-02,Hải Phòng river,Tân Cảng 128,SNP,3020
+2026-02,Hải Phòng river,VIP Green Port,VSC,33488
+2026-02,Hải Phòng river,Đình Vũ,PHP,26026
+2026-02,Lạch Huyện,HHIT (Lạch Huyện 5–6),Hateco,64416
+2026-02,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,92404
+2026-02,Lạch Huyện,HTIT (Lạch Huyện 3–4),PHP,31061
+2026-02,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,65541
+2026-03,Cái Mép – Thị Vải,CMIT,MVN,105341
+2026-03,Cái Mép – Thị Vải,Gemalink,GMD,177464
+2026-03,Cái Mép – Thị Vải,SSIT,SGP,85023
+2026-03,Cái Mép – Thị Vải,TCIT,SNP,166048
+2026-03,Cái Mép – Thị Vải,TCTT,SNP,93101
+2026-03,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,73618
+2026-03,"HCMC, Đồng Nai, Bình Dương",Bến Nghé,SGP,35221
+2026-03,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,509648
+2026-03,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,53985
+2026-03,"HCMC, Đồng Nai, Bình Dương",Lotus,Vietrans,363
+2026-03,"HCMC, Đồng Nai, Bình Dương",Phước An,PAP,39516
+2026-03,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,989
+2026-03,"HCMC, Đồng Nai, Bình Dương",Sài Gòn,SGP,22563
+2026-03,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,21007
+2026-03,"HCMC, Đồng Nai, Bình Dương",VICT,FLDC,35851
+2026-03,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,56012
+2026-03,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,106923
+2026-03,Hải Phòng river,Green Port,VSC,22549
+2026-03,Hải Phòng river,Nam Hải Đình Vũ,VSC,51566
+2026-03,Hải Phòng river,Nam Đình Vũ,GMD,112818
+2026-03,Hải Phòng river,PTSC Đình Vũ,PVS,21563
+2026-03,Hải Phòng river,VIP Green Port,VSC,52928
+2026-03,Hải Phòng river,Đình Vũ,PHP,37227
+2026-03,Lạch Huyện,HHIT (Lạch Huyện 5–6),Hateco,76675
+2026-03,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,106019
+2026-03,Lạch Huyện,HTIT (Lạch Huyện 3–4),PHP,41447
+2026-03,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,78006
+2026-04,Cái Mép – Thị Vải,CMIT,MVN,97079
+2026-04,Cái Mép – Thị Vải,Gemalink,GMD,179022
+2026-04,Cái Mép – Thị Vải,SSIT,SGP,104382
+2026-04,Cái Mép – Thị Vải,TCIT,SNP,177722
+2026-04,Cái Mép – Thị Vải,TCTT,SNP,75747
+2026-04,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,88536
+2026-04,"HCMC, Đồng Nai, Bình Dương",Bến Nghé,SGP,34801
+2026-04,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,530254
+2026-04,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,59065
+2026-04,"HCMC, Đồng Nai, Bình Dương",Lotus,Vietrans,370
+2026-04,"HCMC, Đồng Nai, Bình Dương",Phước An,PAP,64348
+2026-04,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,2329
+2026-04,"HCMC, Đồng Nai, Bình Dương",Sài Gòn,SGP,21351
+2026-04,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,27016
+2026-04,"HCMC, Đồng Nai, Bình Dương",VICT,FLDC,44309
+2026-04,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,60518
+2026-04,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,132055
+2026-04,Hải Phòng river,Green Port,VSC,22603
+2026-04,Hải Phòng river,Nam Hải Đình Vũ,VSC,43573
+2026-04,Hải Phòng river,Nam Đình Vũ,GMD,116687
+2026-04,Hải Phòng river,PTSC Đình Vũ,PVS,26783
+2026-04,Hải Phòng river,VIP Green Port,VSC,57205
+2026-04,Hải Phòng river,Đình Vũ,PHP,40163
+2026-04,Lạch Huyện,HHIT (Lạch Huyện 5–6),Hateco,76451
+2026-04,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,117303
+2026-04,Lạch Huyện,HTIT (Lạch Huyện 3–4),PHP,43040
+2026-04,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,78867
+2026-05,Cái Mép – Thị Vải,CMIT,MVN,112636
+2026-05,Cái Mép – Thị Vải,Gemalink,GMD,209919
+2026-05,Cái Mép – Thị Vải,SSIT,SGP,82970
+2026-05,Cái Mép – Thị Vải,TCIT,SNP,187781
+2026-05,Cái Mép – Thị Vải,TCTT,SNP,106617
+2026-05,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,80950
+2026-05,"HCMC, Đồng Nai, Bình Dương",Bến Nghé,SGP,31816
+2026-05,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,535905
+2026-05,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,49969
+2026-05,"HCMC, Đồng Nai, Bình Dương",Lotus,Vietrans,484
+2026-05,"HCMC, Đồng Nai, Bình Dương",Phước An,PAP,40437
+2026-05,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,1285
+2026-05,"HCMC, Đồng Nai, Bình Dương",Sài Gòn,SGP,18671
+2026-05,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,26735
+2026-05,"HCMC, Đồng Nai, Bình Dương",VICT,FLDC,41487
+2026-05,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,56234
+2026-05,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,117406
+2026-05,Hải Phòng river,Green Port,VSC,20356
+2026-05,Hải Phòng river,Nam Hải Đình Vũ,VSC,42922
+2026-05,Hải Phòng river,Nam Đình Vũ,GMD,117872
+2026-05,Hải Phòng river,PTSC Đình Vũ,PVS,23939
+2026-05,Hải Phòng river,VIP Green Port,VSC,52042
+2026-05,Hải Phòng river,Đình Vũ,PHP,36676
+2026-05,Lạch Huyện,HHIT (Lạch Huyện 5–6),Hateco,72032
+2026-05,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,109112
+2026-05,Lạch Huyện,HTIT (Lạch Huyện 3–4),PHP,59665
+2026-05,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,74414
+2026-06,Cái Mép – Thị Vải,CMIT,MVN,111919
+2026-06,Cái Mép – Thị Vải,Gemalink,GMD,188193
+2026-06,Cái Mép – Thị Vải,SSIT,SGP,93103
+2026-06,Cái Mép – Thị Vải,TCIT,SNP,204545
+2026-06,Cái Mép – Thị Vải,TCTT,SNP,92573
+2026-06,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,80494
+2026-06,"HCMC, Đồng Nai, Bình Dương",Bến Nghé,SGP,31215
+2026-06,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,514328
+2026-06,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,57489
+2026-06,"HCMC, Đồng Nai, Bình Dương",Lotus,Vietrans,257
+2026-06,"HCMC, Đồng Nai, Bình Dương",Phước An,PAP,45536
+2026-06,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,1022
+2026-06,"HCMC, Đồng Nai, Bình Dương",Sài Gòn,SGP,21646
+2026-06,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,26772
+2026-06,"HCMC, Đồng Nai, Bình Dương",VICT,FLDC,48814
+2026-06,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,55632
+2026-06,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,118019
+2026-06,Hải Phòng river,Green Port,VSC,22647
+2026-06,Hải Phòng river,Nam Hải Đình Vũ,VSC,39364
+2026-06,Hải Phòng river,Nam Đình Vũ,GMD,107506
+2026-06,Hải Phòng river,PTSC Đình Vũ,PVS,23892
+2026-06,Hải Phòng river,VIP Green Port,VSC,44226
+2026-06,Hải Phòng river,Đình Vũ,PHP,35981
+2026-06,Lạch Huyện,HHIT (Lạch Huyện 5–6),Hateco,75377
+2026-06,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,104342
+2026-06,Lạch Huyện,HTIT (Lạch Huyện 3–4),PHP,72859
+2026-06,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,70883
+2026-07,Cái Mép – Thị Vải,CMIT,MVN,121196
+2026-07,Cái Mép – Thị Vải,Gemalink,GMD,218145
+2026-07,Cái Mép – Thị Vải,SSIT,SGP,102951
+2026-07,Cái Mép – Thị Vải,TCIT,SNP,221819
+2026-07,Cái Mép – Thị Vải,TCTT,SNP,97424
+2026-07,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,81498
+2026-07,"HCMC, Đồng Nai, Bình Dương",Bến Nghé,SGP,28779
+2026-07,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,494321
+2026-07,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,51682
+2026-07,"HCMC, Đồng Nai, Bình Dương",Lotus,Vietrans,287
+2026-07,"HCMC, Đồng Nai, Bình Dương",Phước An,PAP,93076
+2026-07,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,2207
+2026-07,"HCMC, Đồng Nai, Bình Dương",Sài Gòn,SGP,22545
+2026-07,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,24351
+2026-07,"HCMC, Đồng Nai, Bình Dương",VICT,FLDC,46827
+2026-07,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,55911
+2026-07,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,107021
+2026-07,Hải Phòng river,Green Port,VSC,25161
+2026-07,Hải Phòng river,Nam Hải Đình Vũ,VSC,48305
+2026-07,Hải Phòng river,Nam Đình Vũ,GMD,111353
+2026-07,Hải Phòng river,PTSC Đình Vũ,PVS,22606
+2026-07,Hải Phòng river,VIP Green Port,VSC,64730
+2026-07,Hải Phòng river,Đình Vũ,PHP,32469
+2026-07,Lạch Huyện,HHIT (Lạch Huyện 5–6),Hateco,123716
+2026-07,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,93670
+2026-07,Lạch Huyện,HTIT (Lạch Huyện 3–4),PHP,70177
+2026-07,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,71333
+2026-08,Cái Mép – Thị Vải,CMIT,MVN,125528
+2026-08,Cái Mép – Thị Vải,Gemalink,GMD,206923
+2026-08,Cái Mép – Thị Vải,SSIT,SGP,85343
+2026-08,Cái Mép – Thị Vải,TCIT,SNP,202649
+2026-08,Cái Mép – Thị Vải,TCTT,SNP,128164
+2026-08,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,89462
+2026-08,"HCMC, Đồng Nai, Bình Dương",Bến Nghé,SGP,24072
+2026-08,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,504206
+2026-08,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,46893
+2026-08,"HCMC, Đồng Nai, Bình Dương",Lotus,Vietrans,244
+2026-08,"HCMC, Đồng Nai, Bình Dương",Phước An,PAP,86168
+2026-08,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,1508
+2026-08,"HCMC, Đồng Nai, Bình Dương",Sài Gòn,SGP,31704
+2026-08,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,27763
+2026-08,"HCMC, Đồng Nai, Bình Dương",VICT,FLDC,48309
+2026-08,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,61086
+2026-08,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,118959
+2026-08,Hải Phòng river,Green Port,VSC,23244
+2026-08,Hải Phòng river,Nam Hải Đình Vũ,VSC,49753
+2026-08,Hải Phòng river,Nam Đình Vũ,GMD,120912
+2026-08,Hải Phòng river,PTSC Đình Vũ,PVS,26642
+2026-08,Hải Phòng river,VIP Green Port,VSC,76217
+2026-08,Hải Phòng river,Đình Vũ,PHP,34091
+2026-08,Lạch Huyện,HHIT (Lạch Huyện 5–6),Hateco,121929
+2026-08,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,101751
+2026-08,Lạch Huyện,HTIT (Lạch Huyện 3–4),PHP,77381
+2026-08,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,74276
+2026-09,Cái Mép – Thị Vải,CMIT,MVN,126932
+2026-09,Cái Mép – Thị Vải,Gemalink,GMD,195767
+2026-09,Cái Mép – Thị Vải,SSIT,SGP,86424
+2026-09,Cái Mép – Thị Vải,TCIT,SNP,207734
+2026-09,Cái Mép – Thị Vải,TCTT,SNP,104019
+2026-09,"HCMC, Đồng Nai, Bình Dương",Bình Dương,GMD,92803
+2026-09,"HCMC, Đồng Nai, Bình Dương",Bến Nghé,SGP,24176
+2026-09,"HCMC, Đồng Nai, Bình Dương",Cát Lái,SNP,486133
+2026-09,"HCMC, Đồng Nai, Bình Dương",ITC Phú Hữu,ITC,46346
+2026-09,"HCMC, Đồng Nai, Bình Dương",Lotus,Vietrans,369
+2026-09,"HCMC, Đồng Nai, Bình Dương",Phước An,PAP,102172
+2026-09,"HCMC, Đồng Nai, Bình Dương",Phước Long (buoys),GMD,1406
+2026-09,"HCMC, Đồng Nai, Bình Dương",Sài Gòn,SGP,31197
+2026-09,"HCMC, Đồng Nai, Bình Dương",Tân Cảng Hiệp Phước,SNP,28624
+2026-09,"HCMC, Đồng Nai, Bình Dương",VICT,FLDC,37375
+2026-09,"HCMC, Đồng Nai, Bình Dương",Đồng Nai,PDN,57078
+2026-09,Hải Phòng river,Chùa Vẽ + Tân Vũ,PHP,113786
+2026-09,Hải Phòng river,Green Port,VSC,23589
+2026-09,Hải Phòng river,Nam Hải Đình Vũ,VSC,43287
+2026-09,Hải Phòng river,Nam Đình Vũ,GMD,103019
+2026-09,Hải Phòng river,PTSC Đình Vũ,PVS,21904
+2026-09,Hải Phòng river,VIP Green Port,VSC,57250
+2026-09,Hải Phòng river,Đình Vũ,PHP,37827
+2026-09,Lạch Huyện,HHIT (Lạch Huyện 5–6),Hateco,117637
+2026-09,Lạch Huyện,HICT (Lạch Huyện 1–2),SNP,99876
+2026-09,Lạch Huyện,HTIT (Lạch Huyện 3–4),PHP,72262
+2026-09,Đà Nẵng,Đà Nẵng (Tiên Sa),CDN,73976
