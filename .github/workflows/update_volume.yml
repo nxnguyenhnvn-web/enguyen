@@ -1,0 +1,28 @@
+name: Update container volume
+
+on:
+  schedule:
+    - cron: "40 3 5-28 * *"      # 10:40 Vietnam time, days 5-28 (reports come out around mid-month)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python update_volume.py
+      - name: Commit if changed
+        if: always()
+        run: |
+          git config user.name "volume-bot"
+          git config user.email "volume-bot@users.noreply.github.com"
+          git add data/container_region.csv
+          git diff --cached --quiet || (git commit -m "volume: add monthly container totals [skip ci]" && git pull --rebase && git push)
