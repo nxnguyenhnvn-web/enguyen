@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import unicodedata
 from datetime import datetime
 
 PROJECTS_FILE = os.path.join(os.path.dirname(__file__), "data", "projects.json")
@@ -199,6 +200,37 @@ def _name_key(title: str) -> str:
     return " ".join(out).strip(" ,").lower()
 
 
+REPEAT_DAYS = 10
+STAGE_EVENT_RX = {   # English wording of the timeline events in projects.json, per stage
+    "construction": re.compile(r"groundbreak|construction start|infrastructure .*starts", re.I),
+    "approved": re.compile(r"(?<!not )approved|approval", re.I),
+    "operating": re.compile(r"inaugurat|operating|first vessel|opens", re.I),
+}
+REGION_ALIAS = {"tp.hcm": ("ho chi minh", "cai mep"), "tphcm": ("ho chi minh", "cai mep"),
+                "can gio": ("ho chi minh",), "ba ria": ("ba ria", "cai mep"), "vung tau": ("vung tau", "cai mep")}
+
+
+def _plain(s: str) -> str:
+    s = unicodedata.normalize("NFD", s.lower().replace("đ", "d"))
+    return "".join(c for c in s if not unicodedata.combining(c))
+
+
+def _days_apart(a: str, b: str) -> int:
+    return abs((datetime.fromisoformat(a[:10]) - datetime.fromisoformat(b[:10])).days)
+
+
+def _listed_event(place: str, stage: str, day: str, projects: list[dict]) -> bool:
+    """True if a listed project in that province has the same kind of event within REPEAT_DAYS:
+    a headline that names no port is then taken as news about that project."""
+    rx = STAGE_EVENT_RX.get(stage)
+    names = REGION_ALIAS.get(_plain(place), (_plain(place),))
+    return bool(rx) and any(
+        any(n in _plain(p.get("region", "")) for n in names)
+        and any(not e.get("planned") and rx.search(e["event"]) and _days_apart(e["date"], day) <= REPEAT_DAYS
+                for e in p.get("timeline", []))
+        for p in projects)
+
+
 def suggestions(news: list[dict], filings: list[dict], projects: list[dict]) -> list[dict]:
     """Headlines that look like a new project or a change the project list does not show yet.
     Each: kind ("New project?", "Status change?", "New milestone?"), stage, planned, title, link,
@@ -250,18 +282,32 @@ def suggestions(news: list[dict], filings: list[dict], projects: list[dict]) -> 
             if not core or core in VAGUE or len(words) < 2:
                 if not place:
                     continue                                    # "bến cảng mới" with no place: not useful
+                if _listed_event(place, stage, r["published"], projects):
+                    continue                                    # unnamed port, but a listed project's event
+                vague = True
                 label, key = f"Port works in {place}", f"new|{place.lower()}|{stage}"
             else:
                 at = title.lower().find(core)
                 orig = title[at:at + len(core)] if at >= 0 else core
                 label = orig[:1].upper() + orig[1:] + (f" ({place})" if place and place.lower() not in core else "")
-                key = f"new|{core}"
-            item = {**base, "kind": "New project?", "project": None, "name": label, "current": None}
+                vague = False
+                key = "new|" + re.sub(r"^(?:khu )?bến (?=cảng )", "", core)      # "bến cảng X" = "cảng X"
+            item = {**base, "kind": "New project?", "project": None, "name": label, "current": None,
+                    "place": place, "vague": vague}
         if key in out:                                      # newest headline kept, others counted
             out[key]["n"] += 1
             if not out[key]["money"] and item["money"]:
                 out[key]["money"] = item["money"]
         else:
             out[key] = item
+    for key in [k for k, s in out.items() if s.get("vague")]:   # unnamed headlines join a named one
+        s = out[key]
+        named = next((o for o in out.values() if o.get("vague") is False and o["place"] == s["place"]
+                      and o["stage"] == s["stage"]
+                      and _days_apart(o["published"], s["published"]) <= REPEAT_DAYS), None)
+        if named:
+            named["n"] += s["n"]
+            named["money"] = named["money"] or s["money"]
+            del out[key]
     order = {"Status change?": 0, "New project?": 1, "New milestone?": 2}
     return sorted(out.values(), key=lambda s: (order[s["kind"]], s["published"]), reverse=False)
