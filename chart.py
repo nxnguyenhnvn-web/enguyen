@@ -32,14 +32,11 @@ def _fc(fc, paths: bool) -> dict | None:
 
 def render(df: pd.DataFrame, symbol: str, fc: dict | None = None, paths: bool = False, height: int = 720,
            default_range: str = "1Y", key: str = "main",
-           markers: list | None = None, table: list | None = None, colors: list | None = None):
-    """Trading-test look when markers / table / colors are given: plain dark chart, indicators off until switched on.
-    markers: Lightweight Charts series markers (trades). table: [(metric, status, value, "good" | "bad" | "")], top right.
-    colors: one candle colour for each row of df."""
+           markers: list | None = None, table: list | None = None):
+    """Trading-test look when a table is given: plain dark chart, indicators off until switched on.
+    markers: Lightweight Charts series markers (trades). table: [(metric, status, value, "good" | "bad" | "")], top right."""
     payload = {"bars": _bars(df), "fc": _fc(fc, paths), "symbol": symbol, "range": default_range, "key": key,
                "markers": markers or [], "table": table or []}
-    for b, c in zip(payload["bars"], colors or []):
-        b.update(color=c, borderColor=c, wickColor=c)
     html = TEMPLATE.replace("__LWC__", LWC).replace("__DATA__", json.dumps(payload)).replace("__H__", str(height))
     components.html(html, height=height, scrolling=False)
 

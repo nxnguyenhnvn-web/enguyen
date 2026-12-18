@@ -22,7 +22,7 @@ NUMBERS = {"fast": ("Fast MA", 2, 200, 1), "slow": ("Slow MA", 5, 300, 1), "long
            "window": ("Rules may be N sessions apart", 1, 20, 1), "score_in": ("Score to buy", 10, 100, 5), "score_out": ("Score to sell", 0, 90, 5), "atr": ("Trailing stop, × ATR", 0.0, 15.0, .5),
            "fee": ("Brokerage fee, % a side", 0.0, 1.0, .05)}
 CUSTOM, MODES = "Custom", ["Buy / Sell", "Long / Short"]
-BULL, BEAR, FLAT = "#3fdca0", "#f23645", "#6b7080"
+BULL, BEAR = "#3fdca0", "#f23645"
 # Fixed test, 18 Dec 2021 to 18 Dec 2026, 20 transport and port stocks with enough history, costs included; medians per stock:
 # total return, largest fall, profit factor, win rate of all trades, stocks that made money, stocks that beat buy and hold
 RECORD = [("Trend following", .241, .366, 1.77, .397, 14, 11), ("Buy the dip in an uptrend", .009, .186, 1.17, .454, 12, 7),
@@ -215,14 +215,11 @@ def render(sym: str, res: dict, bench: pd.DataFrame | None = None):
     pct = lambda v: _num(v * 100)
     table += [(n, "", v, "") for n, v in (("Net Profit %", pct(m["net"])), ("Buy and Hold %", pct(hm["net"])), ("Profit Factor", _num(m["pf"])),
               ("Win Rate %", pct(m["win"])), ("Max Drawdown %", pct(m["dd"])), ("Sharpe", _num(m["sharpe"])), ("Sortino", _num(m["sortino"])))]
-    score = sig.score().iloc[start:end]
-    C.render(sig.d.iloc[start:], sym, height=640, default_range="1Y", key="strategy", markers=_markers(bt, days, short), table=table,
-             colors=[BULL if x >= p["score_in"] else BEAR if x <= p["score_out"] else FLAT for x in score])
+    C.render(sig.d.iloc[start:], sym, height=640, default_range="1Y", key="strategy", markers=_markers(bt, days, short), table=table)
     st.caption("Orders fill at the next open, shares can be sold from T+3, fees and the 0.1% sale tax are included. "
                + ("**Shorts are a what-if:** ordinary investors in Vietnam generally cannot sell borrowed shares, and the cost of borrowing is "
                   "not included. A short opens when an exit rule is met and closes when the entry rules are met. " if short else
-                  "The reason for each sale is under Trades. ")
-               + f"Candle colour follows the indicator score: green {p['score_in']} or more, red {p['score_out']} or less, grey between.")
+                  "The reason for each sale is under Trades."))
 
     idx = pd.to_datetime(sig.d["time"].iloc[start:end]).values
     eq, ho = pd.Series(bt["equity"], index=idx), pd.Series(hv, index=idx)
