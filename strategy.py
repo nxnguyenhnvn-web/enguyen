@@ -37,11 +37,15 @@ ENTRY = {
     "cross": "Fast MA crosses above slow MA", "above": "Fast MA is above slow MA", "long": "Close is above long MA",
     "macd": "MACD crosses above its signal", "rsi_dip": "RSI climbs back above the oversold level", "rsi_50": "RSI is above 50",
     "high": "Close at a new N-day high", "bb": "Close climbs back above the lower Bollinger band",
-    "st": "Supertrend turns up", "vol": "Volume is well above its 20-day average"}
+    "st": "Supertrend turns up", "vol": "Volume is well above its 20-day average",
+    "ichi": "Ichimoku: pullback ends above the cloud", "rsi2": "RSI(2) is below 10", "squeeze": "Close breaks above the upper Bollinger band after a squeeze",
+    "candle": "Bullish candlestick pattern, confirmed", "sup": "Price bounces off support", "res": "Close breaks above resistance"}
 EXIT = {
     "score": "Score is low",
     "cross": "Fast MA is below slow MA", "fast": "Close is below fast MA", "macd": "MACD crosses below its signal",
-    "rsi_hot": "RSI falls back below the overbought level", "low": "Close at a new N-day low", "st": "Supertrend turns down"}
+    "rsi_hot": "RSI falls back below the overbought level", "low": "Close at a new N-day low", "st": "Supertrend turns down",
+    "ichi": "Close is below the Ichimoku cloud", "ma5": "Close is above the 5-day MA (quick profit)", "bb_low": "Close is below the lower Bollinger band",
+    "candle": "Bearish candlestick pattern, confirmed", "sup": "Close breaks below support", "res": "Price is turned back at resistance"}
 
 PRESETS = {
     "Trend following": {"entry": ["cross"], "exit": ["cross"], "trail": 15},
@@ -52,6 +56,12 @@ PRESETS = {
     "Supertrend": {"entry": ["st"], "exit": ["st"]},
     "MACD momentum": {"entry": ["macd", "long"], "exit": ["macd"], "stop": 7},
     "Bollinger rebound": {"entry": ["bb"], "exit": ["rsi_hot"], "stop": 7, "target": 10},
+    # usual textbook settings, written down before the first test and not changed after it
+    "Ichimoku cloud": {"entry": ["ichi"], "exit": ["ichi"], "stop": 7},
+    "RSI(2) short dip": {"entry": ["rsi2", "long"], "exit": ["ma5"]},
+    "Bollinger squeeze": {"entry": ["squeeze"], "exit": ["bb_low"], "stop": 7},
+    "Candlestick patterns": {"entry": ["candle", "long"], "exit": ["candle"], "stop": 7, "days": 10},
+    "Support and resistance": {"entry": ["sup"], "exit": ["sup", "res"], "stop": 7},
 }
 
 
@@ -160,6 +170,84 @@ class Signals:
             return pd.Series(out)
         return self._get(("st", n, k), f)
 
+    def cloud(self) -> pd.DataFrame:
+        """Ichimoku 9 / 26 / 52: conversion line, base line, and the cloud in force on each bar (worked out 26 bars before)."""
+        def f():
+            mid = lambda n: (self.h.rolling(n).max() + self.l.rolling(n).min()) / 2
+            conv, base = mid(9), mid(26)
+            a, b = ((conv + base) / 2).shift(26), mid(52).shift(26)
+            return pd.DataFrame({"conv": conv, "base": base, "top": np.maximum(a, b), "bottom": np.minimum(a, b)})
+        return self._get("cloud", f)
+
+    def bands(self, n, k) -> tuple:
+        """Bollinger bands: (middle, lower, upper)."""
+        def f():
+            m, w = self.ma(n), k * self.c.rolling(int(n)).std(ddof=0)
+            return m, m - w, m + w
+        return self._get(("bands", n, k), f)
+
+    def patterns(self, up: bool) -> pd.DataFrame:
+        """Reversal candlesticks, marked on their last candle. Bullish ones need a fall before them (close under the 20-day EMA), bearish a rise."""
+        def f():
+            g = 1 if up else -1                                        # bearish patterns are the bullish ones upside down
+            o, c, h, l = g * self.d["open"], g * self.c, g * (self.h if up else self.l), g * (self.l if up else self.h)
+            body, size = (c - o).abs(), self.atr().shift()
+            o1, c1, o2, c2, b1, b2 = o.shift(), c.shift(), o.shift(2), c.shift(2), body.shift(), body.shift(2)
+            late = c < g * self.c.ewm(span=20, adjust=False).mean()
+            late = late | late.shift(1, fill_value=False) | late.shift(2, fill_value=False)
+            rows = {"engulfing": (c1 < o1) & (c > o) & (o <= c1) & (c >= o1) & (b1 > .1 * size) & (body > .5 * size),
+                    "piercing line" if up else "dark cloud cover": (c1 < o1) & (c > o) & (o < c1) & (c > (o1 + c1) / 2) & (c < o1) & (b1 > .5 * size),
+                    "hammer" if up else "shooting star": (np.minimum(o, c) - l >= 2 * body) & (h - np.maximum(o, c) <= .3 * (h - l).abs()) & (body > 0)
+                    & ((h - l).abs() > .7 * size),
+                    "morning star" if up else "evening star": (c2 < o2) & (b2 > .5 * size) & (b1 < .4 * b2) & (np.maximum(o1, c1) <= c2 + .2 * b2) & (c > o)
+                    & (c > (o2 + c2) / 2)}
+            return pd.DataFrame({k: v.fillna(False) & late for k, v in rows.items()})
+        return self._get(("patterns", up), f)
+
+    def confirmed(self, up: bool) -> pd.Series:
+        """Close beyond the far end of the pattern within three bars after it."""
+        def f():
+            hit, out = self.patterns(up).any(axis=1), pd.Series(False, index=self.c.index)
+            edge = self.h.rolling(3).max() if up else self.l.rolling(3).min()
+            one = self.patterns(up).iloc[:, 2]                          # hammer / shooting star: one candle only
+            edge = edge.where(~one, self.h if up else self.l).where(hit)
+            for k in (1, 2, 3):
+                e = edge.shift(k)
+                out |= (self.c > e) & (self.c.shift() <= e) if up else (self.c < e) & (self.c.shift() >= e)
+            return out
+        return self._get(("confirmed", up), f)
+
+    def levels(self) -> pd.DataFrame:
+        """Support and resistance for each bar, from earlier bars only: prices where the market turned at least twice in the last 120 bars
+        (turning points within 3% of each other). A turning point is the highest or lowest of 5 bars on both sides, so it is known 5 bars later."""
+        def f():
+            n, w, look = len(self.c), 5, 120
+            h, l, c = self.h.to_numpy(), self.l.to_numpy(), self.c.to_numpy()
+            top = self.h.rolling(2 * w + 1).max().shift(-w).to_numpy()
+            low = self.l.rolling(2 * w + 1).min().shift(-w).to_numpy()
+            turns = [(i, x) for i in range(w, n - w) for x in ([h[i]] if h[i] == top[i] else []) + ([l[i]] if l[i] == low[i] else [])]
+            out, first, last, lv, seen = np.full((n, 4), np.nan), 0, 0, [], None
+            for i in range(1, n):
+                while last < len(turns) and turns[last][0] + w < i:
+                    last += 1
+                while first < last and turns[first][0] < i - look:
+                    first += 1
+                if (first, last) != seen:
+                    seen, lv, grp = (first, last), [], []
+                    for x in sorted(t[1] for t in turns[first:last]) + [np.inf]:
+                        if grp and x > grp[0] * 1.03:
+                            if len(grp) > 1:
+                                lv.append(sum(grp) / len(grp))
+                            grp = []
+                        grp.append(x)
+                hi, lo = c[max(0, i - 3):i].max(), c[max(0, i - 3):i].min()
+                for j, ref, below in ((0, c[i - 1], True), (1, c[i - 1], False), (2, hi, True), (3, lo, False)):
+                    z = [x for x in lv if (x <= ref if below else x > ref)]
+                    if z:
+                        out[i, j] = z[-1] if below else z[0]
+            return pd.DataFrame(out, columns=["sup", "res", "sup3", "res3"])   # ..3: seen from the last three closes, so a slow break counts too
+        return self._get("levels", f)
+
     @staticmethod
     def _up(a, b):
         """a crosses above b"""
@@ -194,6 +282,25 @@ class Signals:
             if k == "vol":
                 v = self.d["volume"]
                 return v > p["vol_x"] * v.shift().rolling(20).mean()
+            if k == "ichi":
+                x = self.cloud()
+                dip = (self.c < x["base"]).shift(fill_value=False).rolling(10, min_periods=1).max() > 0
+                return (self.c > x["bottom"]) & dip & self._up(self.c, x["conv"])
+            if k == "rsi2":
+                return self.rsi(2) < 10
+            if k == "squeeze":
+                m, lo, up = self.bands(p["bb_n"], p["bb_k"])
+                w = (up - lo) / m
+                a, b = w.rolling(125).min(), w.rolling(125).max()
+                tight = (w <= a + .2 * (b - a)).shift(fill_value=False).rolling(10, min_periods=1).max() > 0
+                return tight & self._up(self.c, up)
+            if k == "candle":
+                return self.confirmed(True)
+            if k == "sup":
+                s = self.levels()["sup"]
+                return (self.l <= s * 1.01) & (self.c > s) & (self.c > self.d["open"]) & (self.c > self.c.shift())
+            if k == "res":
+                return self.c > self.levels()["res3"] * 1.01
             raise KeyError(k)
         return self._get(("in", k) + tuple(p[x] for x in PARAMS), lambda: f().to_numpy(dtype=bool))
 
@@ -213,6 +320,19 @@ class Signals:
                 return self.c < self.l.shift().rolling(int(p["low_n"])).min()
             if k == "st":
                 return self.supertrend(p["st_n"], p["st_k"]) < 0
+            if k == "ichi":
+                return self.c < self.cloud()["bottom"]
+            if k == "ma5":
+                return self.c > self.ma(5)
+            if k == "bb_low":
+                return self.c < self.bands(p["bb_n"], p["bb_k"])[1]
+            if k == "candle":
+                return self.confirmed(False)
+            if k == "sup":
+                return self.c < self.levels()["sup3"] * .99
+            if k == "res":
+                r = self.levels()["res"]
+                return (self.h >= r * .99) & (self.c < r) & (self.c < self.d["open"])
             raise KeyError(k)
         return self._get(("out", k) + tuple(p[x] for x in PARAMS), lambda: f().to_numpy(dtype=bool))
 
@@ -232,6 +352,13 @@ class Signals:
 
     def exits(self, p: dict) -> np.ndarray:
         return np.logical_or.reduce([np.zeros(len(self.c), bool)] + [self.exit(k, p) for k in p["exit"]])
+
+
+def levels_now(sig: Signals) -> dict:
+    """Support and resistance around the latest close: what the next bar will be judged by."""
+    d = sig.d.tail(200)
+    nxt = d.iloc[[-1]].assign(time=pd.to_datetime(d["time"].iloc[-1]) + pd.Timedelta(minutes=30 if sig.intra else 1440))
+    return Signals(pd.concat([d, nxt])).levels().iloc[-1].to_dict()
 
 
 # ---------------------------------------------------------------- simulation
@@ -341,6 +468,8 @@ def candidates(fee: float) -> list[dict]:
     for lo in (30, 35, 40):
         e += [dict(entry=["rsi_dip"], exit=["rsi_hot"], rsi_lo=lo), dict(entry=["rsi_dip", "long"], exit=["rsi_hot"], rsi_lo=lo)]
     e += [dict(entry=["bb"], exit=["rsi_hot"]), dict(entry=["bb", "long"], exit=["rsi_hot"])]
+    e += [dict(entry=["ichi"], exit=["ichi"]), dict(entry=["rsi2", "long"], exit=["ma5"]), dict(entry=["squeeze"], exit=["bb_low"]),
+          dict(entry=["candle", "long"], exit=["candle"]), dict(entry=["sup"], exit=["sup", "res"]), dict(entry=["res"], exit=["sup"])]
     out = []
     for x, stop, trail, target in itertools.product(e, (0, 7, 10), (0, 10, 15), (0, 15, 25)):
         if not (stop and trail and trail <= stop):
@@ -377,9 +506,13 @@ def describe(p: dict) -> str:
     """Short text for a rule set."""
     i = {"score": f"score {p['score_in']} or more with VN-Index above its MA50, price not overstretched", "cross": f"MA{p['fast']} crosses above MA{p['slow']}", "above": f"MA{p['fast']} above MA{p['slow']}", "long": f"close above MA{p['long']}",
          "macd": "MACD crosses up", "rsi_dip": f"RSI back above {p['rsi_lo']}", "rsi_50": "RSI above 50", "high": f"new {p['high_n']}-day high",
-         "bb": "back above lower Bollinger band", "st": f"Supertrend({p['st_n']}, {p['st_k']:g}) turns up", "vol": f"volume above {p['vol_x']:g}× average"}
+         "bb": "back above lower Bollinger band", "st": f"Supertrend({p['st_n']}, {p['st_k']:g}) turns up", "vol": f"volume above {p['vol_x']:g}× average",
+         "ichi": "Ichimoku pullback ends above the cloud", "rsi2": "RSI(2) below 10", "squeeze": "break above upper band after a squeeze",
+         "candle": "bullish candlestick pattern", "sup": "bounce off support", "res": "break above resistance"}
     x = {"score": f"score {p['score_out']} or less", "cross": f"MA{p['fast']} below MA{p['slow']}", "fast": f"close below MA{p['fast']}", "macd": "MACD crosses down",
-         "rsi_hot": f"RSI back below {p['rsi_hi']}", "low": f"new {p['low_n']}-day low", "st": "Supertrend turns down"}
+         "rsi_hot": f"RSI back below {p['rsi_hi']}", "low": f"new {p['low_n']}-day low", "st": "Supertrend turns down",
+         "ichi": "close below the cloud", "ma5": "close above MA5", "bb_low": "close below lower Bollinger band", "candle": "bearish candlestick pattern",
+         "sup": "close below support", "res": "turned back at resistance"}
     out = [x[k] for k in p["exit"]] + [f"{n} {p[k]:g}%" for k, n in (("stop", "stop"), ("trail", "trailing stop"), ("target", "target")) if p[k]]
     out += [f"trailing stop {p['atr']:g} × ATR"] if p["atr"] else []
     out += [f"after {p['days']} sessions"] if p["days"] else []

@@ -27,16 +27,28 @@ NUMBERS = {"fast": ("Fast MA", 2, 200, 1), "slow": ("Slow MA", 5, 300, 1), "long
 CUSTOM, MODES, BARS = "Custom", ["Buy / Sell", "Long / Short"], ["Daily", "30 min"]
 BULL, BEAR, FLAT = "#3fdca0", "#f23645", "#9a9ea8"
 # Fixed test, 18 Dec 2021 to 18 Dec 2026, 20 transport and port stocks with enough history, costs included; medians per stock:
-# total return, largest fall, profit factor, win rate of all trades, stocks that made money, stocks that beat buy and hold
-RECORD = [("Trend following", .241, .366, 1.77, .397, 14, 11), ("Buy the dip in an uptrend", .009, .186, 1.17, .454, 12, 7),
-          ("Supertrend", .008, .426, 1.30, .370, 11, 6), ("Bollinger rebound", -.012, .384, 1.05, .453, 10, 6),
-          ("Breakout", -.166, .460, .88, .284, 8, 3), ("All-indicator score", -.167, .413, .91, .291, 8, 6),
-          ("MACD momentum", -.227, .426, .79, .332, 5, 4), ("Buy and hold", .222, .550, None, None, 12, None)]
+# total return, largest fall, profit factor, win rate of all trades, stocks that made money, stocks that beat buy and hold,
+# total return on 88 stocks outside the sector
+RECORD = [("Trend following", 0.241, 0.366, 1.77, 0.397, 14, 11, -0.049),
+          ("RSI(2) short dip", 0.013, 0.251, 1.09, 0.519, 11, 7, -0.056),
+          ("Buy the dip in an uptrend", 0.009, 0.186, 1.17, 0.454, 12, 7, -0.044),
+          ("Supertrend", 0.008, 0.426, 1.3, 0.37, 11, 6, 0.033),
+          ("Bollinger squeeze", 0.002, 0.405, 1.21, 0.312, 10, 6, -0.034),
+          ("Bollinger rebound", -0.012, 0.384, 1.05, 0.453, 10, 6, -0.233),
+          ("Candlestick patterns", -0.134, 0.208, 0.66, 0.358, 4, 6, -0.066),
+          ("Breakout", -0.166, 0.46, 0.88, 0.284, 8, 3, -0.142),
+          ("All-indicator score", -0.167, 0.413, 0.91, 0.291, 8, 6, -0.022),
+          ("MACD momentum", -0.227, 0.426, 0.79, 0.332, 5, 4, -0.16),
+          ("Ichimoku cloud", -0.273, 0.433, 0.64, 0.296, 4, 2, -0.038),
+          ("Support and resistance", -0.287, 0.398, 0.69, 0.361, 5, 2, -0.234),
+          ("Buy and hold", 0.222, 0.55, None, None, 12, None, -0.047)]
 
 # The same rules on 30-minute bars, 19 Dec 2025 to 18 Dec 2026: the 10 transport and port stocks that trade 1 bn VND a day or more
 RECORD30 = [("Bollinger rebound", .091, .252, 1.15, .595, 6, 4), ("Supertrend", .050, .240, 1.11, .390, 6, 4), ("Breakout", -.051, .234, .92, .365, 5, 4),
             ("MACD momentum", -.058, .216, .90, .439, 3, 4), ("Buy the dip in an uptrend", -.064, .189, .31, .517, 1, 3),
-            ("Trend following", -.070, .268, .80, .300, 3, 3), ("All-indicator score", -.132, .258, .71, .320, 1, 5), ("Buy and hold", .078, .360, None, None, 5, None)]
+            ("Trend following", -.070, .268, .80, .300, 3, 3), ("All-indicator score", -.132, .258, .71, .320, 1, 5),
+            ("Bollinger squeeze", -.027, .270, .94, .360, 4, 5), ("Candlestick patterns", -.068, .206, .66, .398, 4, 4), ("Ichimoku cloud", -.093, .273, .70, .317, 3, 3),
+            ("RSI(2) short dip", -.245, .324, .54, .360, 0, 2), ("Support and resistance", -.259, .371, .73, .388, 1, 1), ("Buy and hold", .078, .360, None, None, 5, None)]
 
 
 def _put(p: dict):
@@ -176,19 +188,21 @@ def _score_panel(sym: str, sig, p: dict):
 
 
 def _record(half: bool = False):
-    o = pd.DataFrame(RECORD30 if half else RECORD, columns=["Strategy", "Return", "Largest fall", "Profit factor", "Win rate", "Made money", "Beat buy and hold"])
+    o = pd.DataFrame(RECORD30 if half else RECORD, columns=["Strategy", "Return", "Largest fall", "Profit factor", "Win rate", "Made money", "Beat buy and hold",
+                                                            *([] if half else ["Return, other sectors"])])
+    o = o.iloc[o["Return"].where(o["Strategy"] != "Buy and hold", -9).argsort()[::-1]]
     n = lambda v: "–" if pd.isna(v) else f"{v:.0f} of {10 if half else 20}"
     st.dataframe(o.style.format({"Return": "{:+.0%}", "Largest fall": "{:.0%}", "Profit factor": "{:.2f}", "Win rate": "{:.0%}", "Made money": n,
-                                 "Beat buy and hold": n}, na_rep="–"), hide_index=True, row_height=26, use_container_width=True)
+                                 "Beat buy and hold": n, **({} if half else {"Return, other sectors": "{:+.0%}"})}, na_rep="–"), hide_index=True, row_height=26, use_container_width=True, height=38 + 26 * len(o))
     if half:
         st.caption("19 December 2025 to 18 December 2026, the 10 transport and port stocks that trade 1 bn VND a day or more, middle stock of each test, "
                    "Buy / Sell mode, costs included. One year is short, and no rule beat buy and hold on more than half of the stocks. "
                    "Faster signals mean more trades and more fees, so use them with care.")
         return
     st.caption("December 2021 to December 2026, 20 transport and port stocks, middle stock of each test, Buy / Sell mode, costs included. The settings of the score were "
-               "chosen on other stocks and earlier years, so this is a fair test, and it did not pass: more indicators did not give better "
-               "trades. Trend following earned about the same as buy and hold with smaller falls. On 88 stocks outside the sector it lost 5%, "
-               "the same as buy and hold. Past results do not promise future ones.")
+               "chosen on other stocks and earlier years; the other rules use the usual textbook settings. Only Trend following earned about the same as buy and "
+               "hold here, with smaller falls, and on 88 stocks of other sectors no rule stood out. With twelve rules tested, the best one is partly "
+               "luck. Past results do not promise future ones.")
 
 
 @st.cache_data(ttl=6 * 3600, show_spinner=False, max_entries=60)
@@ -249,6 +263,25 @@ def render(sym: str, res: dict, bench: pd.DataFrame | None = None):
         st.caption(f"The same rules on daily prices say **{_today(sym, S.run(g, p, max(0, len(g.c) - 1250))['state'], g.d['time'].astype(str).tolist(), short)[0]}**. "
                    "Updates every 5 minutes while this page is open, using finished bars only.")
     _score_panel(sym, sig, p)
+    lv = S.levels_now(sig)
+    say = [f"{n} **{v:.2f}** ({v / sig.c.iloc[-1] - 1:+.1%})" for n, v in (("Support", lv["sup"]), ("Resistance", lv["res"])) if not math.isnan(v)]
+    seen = [(i, k, up) for up in (True, False) for k, v in sig.patterns(up).iloc[-10:].items() for i in v.index[v]]
+    if seen:
+        i, k, up = max(seen)
+        say.append(f"last candlestick pattern: **{k}** ({'bullish' if up else 'bearish'}) on {days[i]}")
+    if math.isnan(lv["sup"]):
+        say.append("no support level below the price")
+    st.caption(" · ".join(say))
+
+    used = {*p["entry"], *p["exit"]}
+    lines = [(v, n, c) for v, n, c in ((lv["sup"], "Support", BULL), (lv["res"], "Resistance", BEAR)) if used & {"sup", "res"} and not math.isnan(v)]
+    curves = {}
+    if "ichi" in used:
+        cl = sig.cloud().iloc[start:end]
+        curves = {"Conversion": ("#3f7fff", cl["conv"]), "Base": ("#f23645", cl["base"]), "Cloud top": ("#8a919c", cl["top"]), "Cloud bottom": ("#e9e337", cl["bottom"])}
+    elif "bb_low" in used or "squeeze" in used:
+        _, lo, hi = sig.bands(p["bb_n"], p["bb_k"])
+        curves = {"Upper band": ("#8a919c", hi.iloc[start:end]), "Lower band": ("#8a919c", lo.iloc[start:end])}
 
     warn = "Few trades" if m["trades"] < 10 else "None"
     table = [("Trades", "ON", str(m["trades"]), "good")]
@@ -265,7 +298,7 @@ def render(sym: str, res: dict, bench: pd.DataFrame | None = None):
     # Long / Short: candles show the indicator score; Buy / Sell keeps the usual green up, red down
     tint = [BULL if x >= p["score_in"] else BEAR if x <= p["score_out"] else FLAT for x in sig.score().iloc[start:end]] if short else None
     C.render(sig.d.iloc[start:], sym, height=640, default_range="1M" if half else "1Y", key="strategy",
-             markers=_markers(bt, [int(x.timestamp()) for x in pd.to_datetime(sig.d["time"])] if half else days, short), table=table, colors=tint)
+             markers=_markers(bt, [int(x.timestamp()) for x in pd.to_datetime(sig.d["time"])] if half else days, short), table=table, colors=tint, levels=lines, curves=curves)
     st.caption(("Orders fill at the open of the next 30-minute bar, shares can be sold from 13:00 two sessions after the purchase, fees" if half else
                 "Orders fill at the next open, shares can be sold from T+3, fees")
                + " and the 0.1% sale tax are included. "

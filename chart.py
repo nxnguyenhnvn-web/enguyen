@@ -34,12 +34,15 @@ def _fc(fc, paths: bool) -> dict | None:
 
 def render(df: pd.DataFrame, symbol: str, fc: dict | None = None, paths: bool = False, height: int = 720,
            default_range: str = "1Y", key: str = "main",
-           markers: list | None = None, table: list | None = None, colors: list | None = None):
+           markers: list | None = None, table: list | None = None, colors: list | None = None,
+           levels: list | None = None, curves: dict | None = None):
     """Trading-test look when a table is given: plain dark chart, indicators off until switched on.
     markers: Lightweight Charts series markers (trades). table: [(metric, status, value, "good" | "bad" | "")], top right.
-    colors: one candle colour for each row of df, instead of green up / red down."""
+    colors: one candle colour for each row of df, instead of green up / red down.
+    levels: [(price, name, colour)] flat lines. curves: {name: (colour, one value for each row of df)}."""
     payload = {"bars": _bars(df), "fc": _fc(fc, paths), "symbol": symbol, "range": default_range, "key": key,
-               "markers": markers or [], "table": table or []}
+               "markers": markers or [], "table": table or [],
+               "levels": levels or [], "curves": [[n, c, [None if pd.isna(x) else round(float(x), 3) for x in v]] for n, (c, v) in (curves or {}).items()]}
     for b, c in zip(payload["bars"], colors or []):
         b.update(color=c, borderColor=c, wickColor=c)
     html = TEMPLATE.replace("__LWC__", LWC).replace("__DATA__", json.dumps(payload)).replace("__H__", str(height))
@@ -171,7 +174,8 @@ function build(keepRange){
   if(D.markers.length){  // arrows always, their text only when there is room for it
     const bare=D.markers.filter(m=>m.size!==0).map(m=>({...m,text:""})), mk=LC.createSeriesMarkers(main,bare); let full=false;
     chart.timeScale().subscribeVisibleLogicalRangeChange(v=>{if(!v)return;const f=w/(v.to-v.from)>2.4;if(f!=full){full=f;mk.setMarkers(f?D.markers:bare)}})}
-  const over=[];
+  D.levels.forEach(([p,n,c])=>main.createPriceLine({price:p,color:c,lineWidth:1,lineStyle:2,axisLabelVisible:true,title:n}));
+  const over=D.curves.map(([n,c,v])=>[n,v,c]);
   if(S.ovl.MA) nums(S.ma).forEach((n,i)=>over.push(["MA"+n,sma(closes,n),PAL[i%PAL.length]]));
   if(S.ovl.EMA) nums(S.ema).forEach((n,i)=>over.push(["EMA"+n,ema(closes,n),PAL[(i+3)%PAL.length]]));
   if(S.ovl.BOLL){const [n,k]=nums(S.bb).concat([20,2]).slice(0,2),m=sma(closes,n),sd=std(closes,n);
