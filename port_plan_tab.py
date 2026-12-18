@@ -149,7 +149,7 @@ def render(symbols: list[str]):
             "Status": STATUS[z["status"]][0] + ("" if z["checked"] else " *"),
             "Role": z["role"], "Largest ship in the plan": z["ship"], "Stocks": ", ".join(z["tickers"]),
             "In Projects tab": ", ".join(pj.get(i, i) for i in z["projects"])} for z in shown]),
-            hide_index=True, use_container_width=True, height=min(460, 38 + 35 * len(shown)))
+            hide_index=True, row_height=26, use_container_width=True, height=min(460, 38 + 26 * len(shown)))
     else:
         st.caption("No zone matches these filters.")
     st.caption("Zones, roles, ship sizes and relocation rules are from the decision. It does not say which zones are "
@@ -163,7 +163,7 @@ def render(symbols: list[str]):
         "Cargo, Mt": _rng(p["cargo"]), "Containers, M TEU": _rng(p["teu"], 2),
         "Share of cargo": sum(p["cargo"]) / sum(sum(q["cargo"]) for q in ports) * 100}
         for p in sorted(ports, key=lambda p: -sum(p["cargo"])) if port in (ALL, p["id"])]),
-        hide_index=True, use_container_width=True,
+        hide_index=True, row_height=26, use_container_width=True,
         column_config={"Share of cargo": st.column_config.ProgressColumn(format="%.0f%%", min_value=0, max_value=35)})
     st.caption("National target for 2030: 1,396–1,656 Mt, of which 48.6–57.4 million TEU of containers (international "
                "transshipment not included). Investment need to 2030: about VND 581,000 bn. Priority zones: Lạch Huyện, "

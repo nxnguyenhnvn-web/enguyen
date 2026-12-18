@@ -207,10 +207,10 @@ def render(symbols: list[str]):
             by_sector = Counter(SECTOR_EN.get(s, s) for a in items for s in a["sectors"])
             if by_sector:
                 st.dataframe(pd.DataFrame(by_sector.most_common(), columns=["Sector", "Articles"]),
-                             hide_index=True, use_container_width=True)
+                             hide_index=True, row_height=26, use_container_width=True)
             with st.expander("Sources"):
                 st.dataframe(pd.DataFrame(sorted(status.items()), columns=["Source", "Status"]),
-                             hide_index=True, use_container_width=True)
+                             hide_index=True, row_height=26, use_container_width=True)
                 if st.button("Refresh now"):
                     _load.clear()
                     st.rerun(scope="fragment")

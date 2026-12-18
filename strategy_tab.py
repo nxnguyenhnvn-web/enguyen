@@ -62,7 +62,8 @@ def _use(p: dict):
     _custom()
 
 
-def _controls() -> dict:
+def _controls() -> tuple[dict, str]:
+    """The settings window: (rules, test period)."""
     if "sb_entry" not in st.session_state:
         st.session_state["sb_preset"] = next(iter(S.PRESETS))
         st.session_state["sb_mode"] = MODES[0]
@@ -72,11 +73,13 @@ def _controls() -> dict:
         st.session_state[f"sb_{k}"] = st.session_state[f"sb_{k}"]
     a, b, c = st.columns([2, 3, 3])
     a.selectbox("Strategy", [*S.PRESETS, CUSTOM], key="sb_preset", on_change=_preset)
-    a.segmented_control("Mode", MODES, key="sb_mode", help="Buy / Sell: buy shares, then sell them, as on the Vietnamese market. "
-                        "Long / Short: also bets on falling prices")
-    a.segmented_control("Entry needs", ["All", "Any"], key="sb_all", on_change=_custom, help="All = every entry rule, Any = one is enough")
     b.multiselect("Entry rules", list(S.ENTRY), format_func=S.ENTRY.get, key="sb_entry", on_change=_custom)
     c.multiselect("Exit rules (any one)", list(S.EXIT), format_func=S.EXIT.get, key="sb_exit", on_change=_custom)
+    a, b, c = st.columns([2, 2, 3])
+    a.segmented_control("Mode", MODES, key="sb_mode", help="Buy / Sell: buy shares, then sell them, as on the Vietnamese market. "
+                        "Long / Short: also bets on falling prices")
+    b.segmented_control("Entry needs", ["All", "Any"], key="sb_all", on_change=_custom, help="All = every entry rule, Any = one is enough")
+    span = c.segmented_control("Test period", list(PERIODS), default="5Y", key="sb_period") or "5Y"
     for col, (k, (label, top)) in zip(st.columns(4), LIMITS.items()):
         col.number_input(label, 0, top, step=1, key=f"sb_{k}", on_change=_custom, help="0 = off")
     with st.expander("Indicator settings and costs"):
@@ -84,7 +87,7 @@ def _controls() -> dict:
         for i, (k, (label, lo, hi, step)) in enumerate(NUMBERS.items()):
             cols[i % 5].number_input(label, lo, hi, step=step, key=f"sb_{k}", on_change=_custom)
     g = lambda k: st.session_state[f"sb_{k}"]
-    return {k: g("all") != "Any" if k == "all" else g("mode") == MODES[1] if k == "short" else g(k) for k in S.config()}
+    return {k: g("all") != "Any" if k == "all" else g("mode") == MODES[1] if k == "short" else g(k) for k in S.config()}, span
 
 
 def _num(v, f="{:.2f}"):
@@ -163,7 +166,7 @@ def _record():
     o = pd.DataFrame(RECORD, columns=["Strategy", "Return", "Largest fall", "Profit factor", "Win rate", "Made money", "Beat buy and hold"])
     n = lambda v: "–" if pd.isna(v) else f"{v:.0f} of 20"
     st.dataframe(o.style.format({"Return": "{:+.0%}", "Largest fall": "{:.0%}", "Profit factor": "{:.2f}", "Win rate": "{:.0%}", "Made money": n,
-                                 "Beat buy and hold": n}, na_rep="–"), hide_index=True, use_container_width=True)
+                                 "Beat buy and hold": n}, na_rep="–"), hide_index=True, row_height=26, use_container_width=True)
     st.caption("December 2021 to December 2026, 20 transport and port stocks, middle stock of each test, Buy / Sell mode, costs included. The settings of the score were "
                "chosen on other stocks and earlier years, so this is a fair test, and it did not pass: more indicators did not give better "
                "trades. Trend following earned about the same as buy and hold with smaller falls. On 88 stocks outside the sector it lost 5%, "
@@ -178,9 +181,9 @@ def _search(sym: str, last: str, n: int, fee: float, _sig) -> dict | None:
 
 @st.fragment
 def render(sym: str, res: dict, bench: pd.DataFrame | None = None):
-    st.markdown("### Strategy builder")
-    p = _controls()
-    span = st.segmented_control("Test period", list(PERIODS), default="5Y", key="sb_period") or "5Y"
+    with st.container(key="sb_order"):
+        st.markdown("### Strategy builder")
+        p, span = _controls()
     if msg := _legal(p):
         st.info(msg)
         return
@@ -242,7 +245,7 @@ def render(sym: str, res: dict, bench: pd.DataFrame | None = None):
                                 b1: "" if t["open"] else days[t["out"]], b2: t["sell"],
                                 "Result": t["ret"], "Sessions": t["out"] - t["in"], "Reason": t["why"]} for t in reversed(bt["trades"])])
             st.dataframe(td.style.format({a2: "{:.2f}", b2: "{:.2f}", "Result": "{:+.1%}"}).map(
-                lambda v: f"color:{'#00c076' if v > 0 else '#ff3b4e'}", subset=["Result"]), hide_index=True, use_container_width=True)
+                lambda v: f"color:{'#00c076' if v > 0 else '#ff3b4e'}", subset=["Result"]), hide_index=True, row_height=26, use_container_width=True)
             st.download_button("Download trades", td.to_csv(index=False).encode("utf-8-sig"), f"trades_{sym}.csv", "text/csv", key="sb_csv")
         else:
             st.caption("These rules made no trade in this period.")
@@ -259,7 +262,7 @@ def render(sym: str, res: dict, bench: pd.DataFrame | None = None):
                          "Max drawdown": y["dd"], "Sharpe": y["sharpe"], "Win rate": y["win"], "Trades": y["trades"]})
         o = pd.DataFrame(rows).sort_values("Sharpe", ascending=False, na_position="last")
         st.dataframe(o.style.format({"Score": "{:.0f}", "Net profit": "{:+.0%}", "Buy and hold": "{:+.0%}", "Max drawdown": "{:.0%}", "Sharpe": "{:.2f}", "Win rate": "{:.0%}"},
-                                    na_rep="–"), hide_index=True, use_container_width=True, height=38 + 35 * len(o))
+                                    na_rep="–"), hide_index=True, row_height=26, use_container_width=True, height=38 + 26 * len(o))
         st.caption(f"Beats buy and hold on {int((o['Net profit'] > o['Buy and hold']).sum())} of {len(o)} stocks. "
                    "Rules that work on one stock only are more likely to be luck.")
 
@@ -288,7 +291,7 @@ def _finder(sym: str, sig, days: list[str], n: int, fee: float, end: int):
     pc, f2 = "{:+.1%}", "{:.2f}"
     st.dataframe(pd.DataFrame(rows).style.format({"#": "{:.0f}", "Profit, chosen on": pc, "Sharpe, chosen on": f2, "Profit, unseen": pc, "Sharpe, unseen": f2,
                                                   "Drawdown, unseen": "{:.1%}", "Trades, unseen": "{:.0f}"}, na_rep="–"),
-                 hide_index=True, use_container_width=True, column_config={"Rules": st.column_config.TextColumn(width="large")})
+                 hide_index=True, row_height=26, use_container_width=True, column_config={"Rules": st.column_config.TextColumn(width="large")})
     won = sum(b["test"]["net"] > r["hold_test"]["net"] for b in r["best"])
     made = sum(b["test"]["net"] > 0 for b in r["best"])
     st.markdown(f"Of these {len(r['best'])}, **{made}** made money and **{won}** beat buy and hold on unseen prices (from {days[r['cut']]}). "

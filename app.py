@@ -38,50 +38,84 @@ html, body, [data-testid="stAppViewContainer"] {font-size: 13px;}
 header[data-testid="stHeader"] {background: #0d0f12; border-bottom: 1px solid #23272e; height: 2.2rem;}
 section[data-testid="stSidebar"] {background: #0d0f12; border-right: 1px solid #23272e;}
 section[data-testid="stSidebar"] .block-container, section[data-testid="stSidebar"] > div {padding-top: .6rem;}
-h1, h2, h3, h4, h5 {color: #e6e8eb; font-weight: 600 !important; letter-spacing: 0;}
-h2, h3 {font-size: .95rem !important; text-transform: uppercase; letter-spacing: .04em; color: #c9ccd1;
-        border-bottom: 1px solid #23272e; padding: 0 0 4px !important; margin: .8rem 0 .5rem;}
+h1, h2, h3, h4, h5 {color: #f2f4f7; font-weight: 700 !important; letter-spacing: 0;}
+h2, h3, h5 {font-size: .9rem !important; line-height: 1.3 !important; background: linear-gradient(#3a3f47, #1d2025); border: 1px solid #4a4f58;
+        padding: 4px 8px !important; margin: .5rem 0 .3rem !important;}
+[data-testid="stTabPanel"] :is(.stMarkdown, [data-testid="stCaptionContainer"]) [data-testid="stMarkdownContainer"], [data-testid="stMarkdownContainer"]:has(h2, h3, h5) {margin-bottom: 0 !important;}
+[data-testid="stTabPanel"] [data-testid="stMarkdownContainer"] > p:last-child {margin-bottom: 0;}
 p, li, label {font-size: .92rem;}
-[data-testid="stCaptionContainer"] {color: #7b8494;}
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p {color: #98a1ae !important; opacity: 1;}
 
 /* quote strip (top) */
-.qstrip {display: flex; flex-wrap: wrap; background: #0d0f12; border: 1px solid #23272e; margin-bottom: 8px;
+.qstrip {display: flex; flex-wrap: wrap; background: linear-gradient(#3a3f47, #1d2025); border: 1px solid #4a4f58; margin-bottom: 8px;
          font-variant-numeric: tabular-nums;}
-.q {padding: 5px 14px; border-right: 1px solid #23272e; display: flex; align-items: baseline; gap: 7px; white-space: nowrap;}
-.ql {color: #7b8494; font-size: .72rem; letter-spacing: .05em; font-weight: 600;}
+.q {padding: 4px 12px; border-right: 1px solid #4a4f58; display: flex; align-items: baseline; gap: 7px; white-space: nowrap;}
+.ql {color: #b4b9c2; font-size: .72rem; letter-spacing: .05em; font-weight: 600;}
 .qv {color: #e6e8eb; font-weight: 600; font-size: .95rem;}
 .qc {font-size: .8rem; font-weight: 600;}
 .qt {margin-left: auto; border-right: none; color: #7b8494; font-size: .75rem;}
 
 /* metrics as small quote boxes */
-div[data-testid="stMetric"] {background: #0d0f12; border: 1px solid #23272e; padding: 6px 10px;}
-div[data-testid="stMetricLabel"] p {color: #7b8494; font-size: .7rem; text-transform: uppercase; letter-spacing: .05em;}
-div[data-testid="stMetricValue"] {font-size: 1.15rem; color: #e6e8eb; font-weight: 600; font-variant-numeric: tabular-nums;}
+div[data-testid="stMetric"] {background: #000; border: 1px solid #4a4f58; border-radius: 0; padding: 4px 8px;}
+div[data-testid="stMetricLabel"] p {color: #9fb4d0; font-size: .78rem;}
+div[data-testid="stMetricValue"] {font-size: 1.1rem; line-height: 1.35; color: #fff; font-weight: 700; font-variant-numeric: tabular-nums;}
+div[data-testid="stMetricDelta"] {font-size: .8rem; font-weight: 600;}
 
 /* tabs as window tabs */
-[role="tablist"] {gap: 0 !important; background: #0d0f12; border: 1px solid #23272e !important; border-bottom: none !important;}
+[role="tablist"] {gap: 0 !important; background: linear-gradient(#3a3f47, #1d2025); border: 1px solid #4a4f58 !important; border-bottom: none !important;}
 [role="tablist"]::after, [role="tablist"] > span {display: none !important;}
-[data-testid="stTab"], [role="tab"] {background: transparent; padding: 7px 16px !important; margin: 0 !important;
-        border-right: 1px solid #23272e; border-top: 2px solid transparent; height: auto;}
-[data-testid="stTab"] p, [role="tab"] p {color: #8a919c; font-size: .78rem !important; font-weight: 600;
-        text-transform: uppercase; letter-spacing: .05em;}
-[data-testid="stTab"]:hover {background: #15181d;}
-[data-testid="stTab"][aria-selected="true"], [role="tab"][aria-selected="true"] {background: #1a1e24 !important;
-        border-top: 2px solid #d81222;}
-[data-testid="stTab"][aria-selected="true"] p, [role="tab"][aria-selected="true"] p {color: #fff !important;}
-[data-testid="stTabPanel"], [role="tabpanel"] {border: 1px solid #23272e; background: #08090b; padding: 10px 12px !important;
-        margin-top: 0 !important;}
+[role="tab"] {background: transparent; padding: 5px 13px !important; margin: 0 !important; border-right: 1px solid #4a4f58; height: auto;}
+[role="tab"] p {color: #b4b9c2; font-size: .86rem !important; font-weight: 600;}
+[role="tab"]:hover {background: #454b55;}
+[role="tab"][aria-selected="true"] {background: #000 !important; box-shadow: inset 0 2px 0 #4aa3ff;}
+[role="tab"][aria-selected="true"] p {color: #fff !important;}
+[role="tab"] > div:last-child:not([data-testid]) {display: none;}
+[role="tabpanel"] {border: 1px solid #4a4f58; background: #000; padding: 8px !important; margin-top: 0 !important;}
 
 /* panels */
-div[data-testid="stExpander"] details {border: 1px solid #23272e; border-radius: 0; background: #0d0f12;}
-div[data-testid="stExpander"] summary {font-size: .82rem; text-transform: uppercase; letter-spacing: .04em;}
-[data-testid="stDataFrame"], [data-testid="stPlotlyChart"] {border: 1px solid #23272e;}
-[data-testid="stVerticalBlockBorderWrapper"] {border-radius: 0 !important;}
-.stButton button, .stDownloadButton button {border-radius: 2px; font-size: .82rem; padding: 2px 12px; min-height: 30px;}
-.stButton button[kind="primary"] {background: #1f6feb; border-color: #1f6feb;}
-[data-baseweb="select"] > div, [data-baseweb="input"] > div, .stTextInput input {border-radius: 2px !important;
-        min-height: 30px; font-size: .88rem;}
-[data-testid="stAlert"] {border-radius: 0;}
+div[data-testid="stExpander"] details {border: 1px solid #4a4f58; border-radius: 0; background: #000;}
+div[data-testid="stExpander"] summary {background: linear-gradient(#3a3f47, #1d2025); border-radius: 0; padding: 3px 8px; min-height: 0;}
+div[data-testid="stExpander"] summary p {font-size: .86rem; font-weight: 700; color: #f2f4f7;}
+[data-testid="stExpanderDetails"] {padding: 8px;}
+[data-testid="stDataFrame"], [data-testid="stPlotlyChart"] {border: 1px solid #4a4f58;}
+[data-testid="stVerticalBlockBorderWrapper"], [data-testid="stAlert"], [data-testid="stAlertContainer"] {border-radius: 0 !important;}
+[data-testid="stAlertContainer"] {padding: 6px 10px;}
+[data-testid="stTabPanel"] [data-testid="stVerticalBlock"] {gap: .55rem;}
+
+/* order-ticket controls: short, square, light outline */
+[data-testid="stWidgetLabel"] {min-height: 0; margin-bottom: 2px;}
+[data-testid="stWidgetLabel"] p {color: #9fb4d0; font-size: .8rem; font-weight: 600;}
+:is(.stSelectbox, .stMultiSelect, .stTextInput, .stNumberInput, .stDateInput) :is([role="group"], [data-testid="stNumberInputContainer"], [data-testid="stTextInputRootElement"])
+   {background: #101216; border: 1px solid #5a606b; border-radius: 0; min-height: 26px;}
+:is(.stSelectbox, .stTextInput, .stNumberInput, .stDateInput) :is([role="group"], [data-testid="stNumberInputContainer"], [data-testid="stTextInputRootElement"]) {height: 26px;}
+:is(.stSelectbox, .stMultiSelect, .stTextInput, .stNumberInput, .stDateInput) :is([role="group"], [data-testid="stNumberInputContainer"], [data-testid="stTextInputRootElement"]):focus-within
+   {border-color: #4aa3ff; box-shadow: none;}
+:is(.stSelectbox, .stMultiSelect, .stTextInput, .stNumberInput, .stDateInput) input {font-size: .86rem; font-weight: 600; color: #fff; padding-top: 2px; padding-bottom: 2px;}
+.stMultiSelect [role="group"] [role="group"] {border: none; background: transparent; min-height: 0;}
+.stMultiSelect [data-tag] {background: #2b4a78; border-radius: 0; height: 18px; font-size: .78rem; font-weight: 600; color: #fff;}
+.stNumberInput [data-testid="stNumberInputContainer"] button {background: #2a2e35; border-left: 1px solid #5a606b; border-radius: 0; height: 24px; min-height: 0;}
+.stNumberInput [data-testid="stNumberInputContainer"] button:hover {background: #2b4a78;}
+:is(.stButton, .stDownloadButton, .stFormSubmitButton, .stLinkButton) :is(button, a) {background: linear-gradient(#3a3f47, #1d2025); border: 1px solid #5a606b; border-radius: 0; color: #f2f4f7;
+        padding: 1px 12px; min-height: 26px;}
+:is(.stButton, .stDownloadButton, .stFormSubmitButton, .stLinkButton) :is(button, a) p {font-size: .84rem; font-weight: 600;}
+:is(.stButton, .stDownloadButton, .stFormSubmitButton, .stLinkButton) :is(button, a):hover {border-color: #4aa3ff; color: #fff;}
+:is(.stButton, .stFormSubmitButton) button[kind^="primary"] {background: linear-gradient(#2f7de0, #1b4f9c); border-color: #4aa3ff;}
+.stButtonGroup [role="radio"], .stButtonGroup button[data-variant] {background: #16181c; border: 1px solid #5a606b; border-radius: 0 !important; min-height: 24px; height: 24px; padding: 0 11px;}
+.stButtonGroup [role="radio"] p, .stButtonGroup button[data-variant] p {font-size: .8rem; font-weight: 600; color: #b4b9c2;}
+.stButtonGroup button:is([aria-checked="true"], [aria-pressed="true"], [data-selected="true"]) {background: #2b4a78; border-color: #4aa3ff;}
+.stButtonGroup button:is([aria-checked="true"], [aria-pressed="true"], [data-selected="true"]) p {color: #fff;}
+[class*="st-key-detail_sym"], [class*="st-key-fc_sym"] {max-width: 240px;}
+[class*="st-key-detail_sym"] [role="group"], [class*="st-key-fc_sym"] [role="group"] {border-color: #e9e337;}
+
+/* strategy settings as the navy order entry window */
+.st-key-sb_order {background: #07103f; border: 1px solid #4a4f58; padding: 0 10px 10px; gap: .5rem !important;}
+.st-key-sb_order h3 {margin: 0 -10px !important; border-width: 0 0 1px;}
+.st-key-sb_order [data-testid="stElementContainer"]:has(h3), .st-key-sb_order [data-testid="stMarkdownContainer"]:has(h3) {overflow: visible; margin-bottom: 0 !important;}
+.st-key-sb_order [data-testid="stWidgetLabel"] p {color: #c4d0ee;}
+.st-key-sb_order :is(.stSelectbox, .stMultiSelect, .stNumberInput) :is([role="group"], [data-testid="stNumberInputContainer"]) {background: #0c0e14; border-color: #5566a0;}
+.st-key-sb_order .stMultiSelect [role="group"] [role="group"] {background: transparent;}
+.st-key-sb_order div[data-testid="stExpander"] details {background: #050b2c; border-color: #5566a0;}
+.st-key-sb_order div[data-testid="stExpander"] summary {background: #121c55;}
 
 /* sidebar watchlist */
 .brand {margin: 0 0 10px; padding-bottom: 8px; border-bottom: 1px solid #23272e;}
@@ -89,14 +123,16 @@ div[data-testid="stExpander"] summary {font-size: .82rem; text-transform: upperc
 .brand .name b {color: #d81222;}
 .brand .tag {color: #7b8494; font-size: .72rem; text-transform: uppercase; letter-spacing: .05em;}
 .board {width: 100%; border-collapse: collapse; font-size: .82rem; font-variant-numeric: tabular-nums;
-        background: #08090b; border: 1px solid #23272e;}
-.board th {color: #7b8494; font-weight: 600; text-align: right; padding: 3px 6px; background: #15181d;
-           border-bottom: 1px solid #23272e; font-size: .66rem; text-transform: uppercase; letter-spacing: .05em;}
+        background: #000; border: 1px solid #4a4f58;}
+.board th {color: #d6d9de; font-weight: 700; text-align: right; padding: 2px 6px; background: linear-gradient(#3a3f47, #1d2025);
+           border-bottom: 1px solid #4a4f58; font-size: .76rem;}
 .board th:first-child, .board td:first-child {text-align: left;}
-.board td {padding: 2px 6px; text-align: right; font-weight: 600; border-bottom: 1px solid #121418;}
+.board td {padding: 1px 6px; text-align: right; font-weight: 600; border-bottom: 1px solid #1c1f24; border-right: 1px solid #1c1f24;}
+.board td.up {background: #0b4a26; color: #fff;}
+.board td.dn {background: #6b1018; color: #fff;}
 .board tr:hover td {background: #1a2433;}
 .board .hdr {display: flex; justify-content: space-between; padding: 4px 6px; color: #e6e8eb; font-weight: 700;
-             background: #15181d; font-size: .75rem; text-transform: uppercase; letter-spacing: .04em;}
+             background: linear-gradient(#3a3f47, #1d2025); font-size: .84rem;}
 .pill {color: white; padding: 2px 8px; border-radius: 2px; font-weight: 700; font-size: .8rem;}
 </style>""", unsafe_allow_html=True)
 
@@ -279,7 +315,7 @@ else:
 if res:  # FireAnt-style watchlist board, sorted by % change like the original
     rows_html = "".join(
         f"<tr style='color:{r['color']}'><td>{r['sym']}</td>"
-        f"<td>{r['snap']['close']:.2f}</td><td>{r['chg_1d']:+.2%}</td>"
+        f"<td>{r['snap']['close']:.2f}</td><td class='{'up' if r['chg_1d'] > 1e-9 else 'dn' if r['chg_1d'] < -1e-9 else ''}'>{r['chg_1d']:+.2%}</td>"
         f"<td style='color:#d1d4dc'>{fmt_vol(r['d']['volume'].iloc[-1])}</td></tr>"
         for r in sorted(res.values(), key=lambda r: -r["chg_1d"]))
     avg = np.mean([r["chg_1d"] for r in res.values()])
@@ -358,7 +394,7 @@ with tab_rank:
                       subset=["Price", "1D"])
                .map(lambda v: "color:#e8eaed;font-weight:700", subset=["Ticker"])
                .map(lambda v: f"background-color:{rating_color(v)};color:white;font-weight:600", subset=["Rating"]))
-        st.dataframe(sty, use_container_width=True, hide_index=True, height=35 * len(tbl) + 38, row_height=35)
+        st.dataframe(sty, use_container_width=True, hide_index=True, height=26 * len(tbl) + 38, row_height=26)
 
         fig = go.Figure(go.Bar(x=tbl["Ticker"], y=tbl["SCORE"], text=[f"{v:.0f}" for v in tbl["SCORE"]], textposition="outside",
                                marker=dict(color=[rating_color(x) for x in tbl["Rating"]], line_width=0), customdata=tbl["Rating"],
@@ -523,7 +559,7 @@ with tab_fc:
             st.markdown("**Backtest windows** (forecast made at *start*, compared with what actually happened)")
             st.dataframe(bt.style.format({"last_close": "{:.2f}", "pred_end": "{:.2f}", "actual_end": "{:.2f}",
                                           "pred_ret": "{:+.1%}", "actual_ret": "{:+.1%}", "mape": "{:.1%}",
-                                          "naive_mape": "{:.1%}"}), use_container_width=True, hide_index=True)
+                                          "naive_mape": "{:.1%}"}), use_container_width=True, hide_index=True, row_height=26)
     else:
         st.info("Press the button to run the forecast and its rolling backtest for this ticker.")
 
@@ -547,12 +583,12 @@ published. Score = % of the universe the stock is predicted to beat.""")
         st.dataframe(g[["Ticker", "ML score", "Main drivers"]].style.format({"ML score": "{:.0f}"}, na_rep="–")
                      .map(lambda v: f"color:{UP if v >= 60 else REF if v >= 40 else DOWN};font-weight:700"
                           if isinstance(v, float) and not pd.isna(v) else "", subset=["ML score"]),
-                     use_container_width=True, hide_index=True)
+                     use_container_width=True, hide_index=True, row_height=26)
         with st.expander("Top 15 across the whole ML universe"):
             top = ml[ml["investable"]].sort_values("ml_score", ascending=False).head(15)
             st.dataframe(pd.DataFrame({"Ticker": top.index, "ML score": top["ml_score"].round(0),
                                        "Main drivers": top["why"].map(lambda w: " · ".join(t for _, t in w[:2]))}),
-                         use_container_width=True, hide_index=True)
+                         use_container_width=True, hide_index=True, row_height=26)
 
     bt = ml_backtest()
     if bt:
@@ -570,7 +606,7 @@ published. Score = % of the universe the stock is predicted to beat.""")
                              "Top-quintile excess / mo": s["top_excess_m"], "Q5 − Q1 / mo": s["spread_m"]})
         st.dataframe(pd.DataFrame(rows).style.format(
             {"Rank IC": "{:+.3f}", "IC t-stat": "{:+.1f}", "IC > 0": "{:.0%}", "Top-quintile excess / mo": "{:+.2%}",
-             "Q5 − Q1 / mo": "{:+.2%}"}), use_container_width=True, hide_index=True)
+             "Q5 − Q1 / mo": "{:+.2%}"}), use_container_width=True, hide_index=True, row_height=26)
         st.caption("Rank IC = correlation between the predicted ranking and the realised 20-day return ranking each "
                    "month (0 = no skill; +0.03–0.05 is useful in practice). t-stat above ~2 means unlikely to be luck. "
                    "Top-quintile excess = return of the top 20% picks minus the average stock.")
