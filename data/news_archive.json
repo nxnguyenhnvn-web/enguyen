@@ -1,5 +1,19 @@
 [
  {
+  "title": "Hàng không Việt Nam phục vụ hơn 132 triệu lượt khách trong năm 2026",
+  "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOTHJPS2xpTlBLVzlRWFFSdl90VDVsVnFhbFVCdXpUSkliTkFweDVuLVBLVEhYdVNZZ0o5OHowS2xmbmozMTZJd25nNjZDVkF3aVJVVEtXUWUzSWJMSVNJRG1xRmJhYzFlLWdQZkkwOXVtb2Nwa3FnMzNLVE5IcmYyRFZscUtFWnFFZE1HY01XOHM2b2Fx?oc=5",
+  "source": "Vietnam.vn",
+  "published": "2026-12-24T00:44:43+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Hàng không"
+  ],
+  "tickers": [],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
   "title": "Ngày 23/12, máy bay quân sự Thái Lan khổng lồ gần 70 tấn đáp xuống Việt Nam, bên trong là 12 vị khách đặc biệt",
   "link": "https://cafef.vn/ngay-23-12-may-bay-quan-su-thai-lan-khong-lo-gan-70-tan-dap-xuong-viet-nam-ben-trong-la-12-vi-khach-dac-biet-188261223233734678.chn",
   "source": "CafeF – Doanh nghiệp",
@@ -11,6 +25,20 @@
   ],
   "tickers": [],
   "sentiment": 1,
+  "rumor": false
+ },
+ {
+  "title": "The Logistics Department donated to support the families of officers whose children were involved in serious traffic accidents.",
+  "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPRlJqY2wyVnlEdUZlWTFVeUczNDR0ZHhNT2szRnJkRE5EaEZGS0Jkdk85cVc3SHVOTjdlMnBsWmlQOVJ5eTlWY2JjSFlQcmp3VnN1cWNEYVRCOVhRTGgxbXZPdjBsUXdLV2IxcU5uanN1TVc0Y1FUN29TVTRHeFVoYUxtS0NXTDlEOTd2dGxuQU9Kb29JVFVINWhKclFLT19mdXJ6QWlhY0ZfeVE4V1hpaGNwZzRRQQ?oc=5",
+  "source": "Vietnam.vn",
+  "published": "2026-12-23T23:53:07+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Logistics"
+  ],
+  "tickers": [],
+  "sentiment": 0,
   "rumor": false
  },
  {
@@ -43,6 +71,20 @@
   "rumor": false
  },
  {
+  "title": "Reasons why the Can Tho - China container train route only has 2 trips in 4 months.",
+  "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOSDI2eFE5cHZlZG9wYS1MLWFxNTY4Wkd2bk14ZHBZdk1iSWNBNDBZMnpyVU10SnNwQzUzY3YtZldDTnJQQzBTc2N2NzJ4UTJfUW04SnNfZjZ2QXlwaUF2cXdpOURhdHJRNnpYdWZyTC13UTFBTHVtdlZ1NTF6OTBOckYwQXpTQ2VjRTBmZ3JzRzNxdmt6a0NBaDJB?oc=5",
+  "source": "Vietnam.vn",
+  "published": "2026-12-23T21:51:36+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Cảng biển"
+  ],
+  "tickers": [],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
   "title": "Mừng 15 năm cất cánh, Vietjet tặng hành khách 3 ngày vàng ưu đãi",
   "link": "https://baoxaydung.vn/mung-15-nam-cat-canh-vietjet-tang-hanh-khach-3-ngay-vang-uu-dai-192261223174617395.htm",
   "source": "Báo Giao thông",
@@ -56,6 +98,20 @@
    "VJC"
   ],
   "sentiment": -1,
+  "rumor": false
+ },
+ {
+  "title": "Tự doanh 23/12 mua ròng 601 tỷ, GMD được mua ròng 383 tỷ, lớn nhất 180 phiên. 👀 GMD vừa có phiên Tự ...",
+  "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQZWFwNks1TGViX3B1QnFOeWNxdHkxd0U5ZTNORWtIckFUYUVETmwxbi0zM0VfdU1lWXlNbG1sM1hFaGtHUWlBWWhMeVdpenJWeWlYMzRSN2dzS0FnS1RuVXpfXzcwcWFOOC1sdEhwWTdNT0Z4LU5ZRFgwN19LdEo2SDJteU5zaExmSU9LcDJYdExqS0JJVjdpNzRtam5GT29zcnljQUYzVHFibDhCZDFBcXBuVENGOFFPQnlWWFZLNnZjaVhycnpVWVZqZXRzUnB2RW5jTVU0ZmlfSk1ETjg0Y0prVTZHa3dTX1lGeQ?oc=5",
+  "source": "24HMoney",
+  "published": "2026-12-23T21:31:15+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [],
+  "tickers": [
+   "GMD"
+  ],
+  "sentiment": 0,
   "rumor": false
  },
  {
@@ -1076,20 +1132,6 @@
   "rumor": false
  },
  {
-  "title": "Long Thành hoàn thành hai công trình suất ăn và dịch vụ mặt đất",
-  "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQYUNYYlFEVmF0M3dOVVYzV3VkVGRsMVQ5ZzJSZ3hlSWk1ZU96X25jdnltSkg5UF9vX2NsU2NrQ19IQ2FBVXNhUEdCaHJKaGkteXlpQUVtUUx5Y2pQaVhnY0EzNHFFVTQ3eDA4NXJOVk9YSFFVcDlSLVl2UzczaDNfUXpoUFg3MUs4eWFjcGIyUQ?oc=5",
-  "source": "Vietnam.vn",
-  "published": "2026-12-23T09:50:12+07:00",
-  "summary": "",
-  "kind": "gnews",
-  "sectors": [
-   "Hàng không"
-  ],
-  "tickers": [],
-  "sentiment": 0,
-  "rumor": false
- },
- {
   "title": "TP.HCM tổ chức phân luồng lại các tuyến vận tải hàng hóa kết nối từ khu công nghiệp đến các trung tâm logistics và cảng biển",
   "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNTDRDZ0lCTDhWS01KRDJudjMtOWFhMlZmcnh6YWtHZGlNYUZ1TTBPZHJ5aHQ2SUxwdUtKWFRLamJwbHI0Wl95MG5qcERObUNwNGR5X2RPbkVoTHA5SHZrVThBNGlhTFZXWjlIYzdVQ1dlMkNheXMyN0tEcEpyZ00talNBanJMRGp6cVpJOXQxMGhBTHpMN0RmZWd2djRZVFFURUpCbTV2UnhVY0d2WmxLSEE4NWJwQkZwTUNPMnNrMUFHcF9BTmNJU25EaWxZa1o2b2pCemt4MVAwdUp3MW4tbWR3N01VYlMyRjY2S2s0MUJaYUR0Wnc?oc=5",
   "source": "Tạp chí Doanh nhân trẻ",
@@ -1117,6 +1159,20 @@
   "tickers": [
    "ACV"
   ],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
+  "title": "Báo cáo ngành Cảng biển: Lạch Huyện bước vào chu kỳ cạnh tranh mới với 6 bến mới",
+  "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPbUVlRXRya3o4d2RicVZHSnh6YW54Q1pkaUVPc1NIZW9WTHQ0ZHRJcW85R0tQOVV4TlBsUHlQMU9GNzJfY2ZlX2x5R1M4aUxWMkEzMGNoZDZIMmdSRHptbno0Wk42X2dTYkVURVE3U2hQbWFLZjZQV0kycjhZem5lRjZNWXpPWG5kNUdGcmFoRzRGUnlWY1Zvd0puaDl0SDJVU3RQWnhKOW1aeVQzWHJ3RUQ3Sk5jaVJhS0NBSFBxLUhMLVBJeng2OUFicUJXQ1E1RXh4VkdydDhzT2x4dC1fVGs4NA?oc=5",
+  "source": "VietstockFinance",
+  "published": "2026-12-23T09:17:36+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Cảng biển"
+  ],
+  "tickers": [],
   "sentiment": 0,
   "rumor": false
  },
@@ -1263,6 +1319,20 @@
    "VSC"
   ],
   "sentiment": 1,
+  "rumor": false
+ },
+ {
+  "title": "Long Thành hoàn thành hai công trình suất ăn và dịch vụ mặt đất",
+  "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNQks2QlJYanktaENPRzJHLTJ6UG9RWTh2eUhsc0tFMmlHQlBBMC1sR3p2NXhHalRkSkJMNDdhbW1EM1pzWDlxWFoyQThRQWxoQS11bWxLOHNDYUMzaHlJVDNmWDdtN3VFMXh2NHd2a0xPd3MxS1dtUElMUEtoLXVNNWhTQ1g2dkphYXZqOUs2VFBicVJtRTd5RE9Eb2huaDVlcmd6UmEtYUU5TEZ3Q0E?oc=5",
+  "source": "Khoa học và Đời sống",
+  "published": "2026-12-23T06:47:00+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Hàng không"
+  ],
+  "tickers": [],
+  "sentiment": 0,
   "rumor": false
  },
  {
@@ -2458,20 +2528,6 @@
   "rumor": false
  },
  {
-  "title": "Một số cổ phiếu cần quan tâm 22/12: Cơ hội tiềm năng với POW và HAH",
-  "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNMGk2azhTMUN0WDBGZXNKWURLY3FncTFDSUJrc05RRU1WN2s3VkFKcHE4NzFocVVpM2p2WUNlMkVOaG1XaDNJWkQwdVdfa0w4bkJPbnd4MXJYZl85WkdtbVdMNTAzNF9USVNLekIzVm1vQXhpaUxqdjhPaG1aa3ZaNWdWSHMxSmxISlhYOXFUQkN1dE5xMWZKVG5zeTBJanoteDlnaVRKU21OUkHSAbABQVVfeXFMTkM1MURLVVhoNGVETXQ5S09UVUotbUZYQmt4eGJmdGp3R0U3VGRmTTRYbFF6QTZqTW5tNVkxUnRvU2ZjMnRVZFRSS25rOHZOQjlxN0p6eHhHdFBIUGV5MENvMGtjUDNxQVJkTUJ0bnRlR3ZQa1VfWVl5UEtRbk1uM2lLVWRyUnA2UlJ2VjBIVVo0dHhIc1A5NHpOUkp3YmREY2xRYng4Qk1BQmxLZm4zSkY?oc=5",
-  "source": "VOV.VN",
-  "published": "2026-12-21T22:00:00+07:00",
-  "summary": "",
-  "kind": "gnews",
-  "sectors": [],
-  "tickers": [
-   "HAH"
-  ],
-  "sentiment": 0,
-  "rumor": false
- },
- {
   "title": "Khảo sát hiện trạng, quy hoạch phát triển hệ thống logistics Đà Nẵng",
   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPc0dIOGk2MF9aRm16b25PSFFIVktrMWFrMnpfVThFODNYX0lKclVfMTRucWJCVUFRdzhCZ0ZrNmY2MTA1b1JYdkU5amU5UVZ2Q3dCamFwZS1vZm90Rl9pN2lfM0R5Yk8wOHNlUU8yNzZ2RVdUU3BoZWY0X3UzMTY4cUZiSHVLMWFEMmhmSkxudFYzSFNKd0RoV2lYbG1aTlBCQ1R3?oc=5",
   "source": "Báo Công Thương",
@@ -3177,6 +3233,20 @@
   ],
   "tickers": [
    "VJC"
+  ],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
+  "title": "Một số cổ phiếu cần quan tâm 22/12: Cơ hội tiềm năng với POW và HAH",
+  "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNMGk2azhTMUN0WDBGZXNKWURLY3FncTFDSUJrc05RRU1WN2s3VkFKcHE4NzFocVVpM2p2WUNlMkVOaG1XaDNJWkQwdVdfa0w4bkJPbnd4MXJYZl85WkdtbVdMNTAzNF9USVNLekIzVm1vQXhpaUxqdjhPaG1aa3ZaNWdWSHMxSmxISlhYOXFUQkN1dE5xMWZKVG5zeTBJanoteDlnaVRKU21OUkE?oc=5",
+  "source": "VOV.VN",
+  "published": "2026-12-21T14:00:00+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [],
+  "tickers": [
+   "HAH"
   ],
   "sentiment": 0,
   "rumor": false
@@ -6086,6 +6156,20 @@
   "rumor": false
  },
  {
+  "title": "LOGISTICS VÙNG BIÊN 2026: Kết nối nguồn lực, mở rộng không gian kinh tế",
+  "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQTHh2S3pFSG5weHl0N1ROTy1yRk1mVTBuYkttRDJLSVJxQTZPbTRiSURJdnJxQTAtenljdzYtMl9rQUt5S0NtMkxiTzlCR0JJTjlzaFFzVlF1SVZkV08yU1F0NFpCX3Uzd3MtbHZUWndoSVRjMnlBd2FuWUFMci1JZVYzZGdsMlhOSmVrVlc2R1lsQUt3WERnVlBfRE5YQTNyNEN4TUVMZ1VpZ2RTZFVSMVVJRQ?oc=5",
+  "source": "Tạp chí Diễn đàn Doanh nghiệp",
+  "published": "2026-12-18T16:37:01+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Logistics"
+  ],
+  "tickers": [],
+  "sentiment": 1,
+  "rumor": false
+ },
+ {
   "title": "Bộ Xây dựng hối 5 địa phương gỡ 'nút thắt' cho cao tốc TP.HCM-Trung Lương-Mỹ Thuận",
   "link": "https://thanhnien.vn/bo-xay-dung-hoi-5-dia-phuong-go-nut-that-cho-cao-toc-tphcm-trung-luong-my-thuan-185261218161134135.htm",
   "source": "Thanh Niên",
@@ -6240,6 +6324,20 @@
    "PVP",
    "PVT"
   ],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
+  "title": "Phát triển 2 cụm cảng có tổng công suất thiết kế 22 triệu tấn hàng hóa mỗi năm tại Quảng Ninh",
+  "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQZVNZbmNVU0hvYktYMTZjZU5naGxORDdRaVNJMHdoN0gzbnl3NmNvaUZSN0Q3WE9wTWNON3FqZGRnSkNlREtfX1c4RWsxMnQ3T1lhVHRKUUpia1NYbXdWVVBzSzJZOWZkSkl2emJOb2JyRFdTVWRCbnlDYlNKQ3JRTGpiOFpVck5PY3VHWmNhNE5xamFzcjZvWkR4cklTT2NsOUw4d25PZHMtb1hpVVVFUlZ0TTBhcFd4Q2JDaTBLM3NaRXB2WUhJdmJCMUc3dw?oc=5",
+  "source": "CafeF",
+  "published": "2026-12-18T16:01:00+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Cảng biển"
+  ],
+  "tickers": [],
   "sentiment": 0,
   "rumor": false
  },
@@ -6632,20 +6730,6 @@
   "rumor": false
  },
  {
-  "title": "Phát triển 2 cụm cảng có tổng công suất thiết kế 22 triệu tấn hàng hóa mỗi năm tại Quảng Ninh",
-  "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQWWNLU29FdmppTHRudlU0YjAxUnl3cjVPNGdRYmpEM015aUEzR1Y1RkhkeFM2dDdwV3BVS2xCZ3I0UUFLQWJjWnZBcF8yMmZ1VDdMcF9pWWdfUXZDb25INU9XMWpVaEtleVBORFNyc211YmxFSG8yN185SF9xbl9CVmVFVHhtZnRDcnZUbEw4UDRqMWEtT09FbzZlOVFZRUs0TmVRbzNZVXBnTU1wX1JRUGZITi1MTHdNb3U4SVNSMzk4Y2hjeU1FSXFudjR1MkNNNFlEZWNR?oc=5",
-  "source": "baochinhphu.vn",
-  "published": "2026-12-18T13:58:00+07:00",
-  "summary": "",
-  "kind": "gnews",
-  "sectors": [
-   "Cảng biển"
-  ],
-  "tickers": [],
-  "sentiment": 0,
-  "rumor": false
- },
- {
   "title": "Toàn cảnh công trường nút giao gần 3.000 tỷ đồng mở hướng kết nối Cần Giờ",
   "link": "https://baoxaydung.vn/toan-canh-cong-truong-nut-giao-gan-3000-ty-dong-mo-huong-ket-noi-can-gio-192261218114013385.htm",
   "source": "Báo Giao thông",
@@ -6887,7 +6971,7 @@
  {
   "title": "Logistics nội địa kết nối khu công nghiệp, mở đường cho nhà cung ứng Việt vào chuỗi sản xuất",
   "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQc2dRR0pCc240RXVsY1JGWmxJV2MzcjhvV3BCQnA0RkgzNFNhUF9obDJnTm9PcmZENG9NX09vMTN5UWVwSzQxbmJ4TkVNcDIyREE5R2Q0bnlHczlrc09SSzFDY05sZmhZQzQ4cXdsY242XzVPMmx6VlZFa1J5bXpaTjJqRFRlN0dSLUF5dlU0R3hEYzd0YTNMQkNHSjUwSlpDTU5ULW5CY2wtTy1PVXRRaml0NW5qZFMwNFZOU1J4anVKME1hYnhPTXZ4M1djaUx4czJuQw?oc=5",
-  "source": "thuonghieucongluan.com.vn",
+  "source": "Thuonghieucongluan.com.vn",
   "published": "2026-12-18T11:44:13+07:00",
   "summary": "",
   "kind": "gnews",
