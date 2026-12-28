@@ -151,7 +151,6 @@
       "keywords": [
         "liên chiểu",
         "lien chieu",
-        "hateco",
         "apm terminals"
       ],
       "sources": [
@@ -539,6 +538,67 @@
       ]
     },
     {
+      "id": "vung-ang-lng",
+      "short": "Vung Ang LNG terminal",
+      "name": "Vung Ang LNG import terminal (North Central LNG hub)",
+      "name_vi": "Kho cảng LNG Vũng Áng (Kho LNG Bắc Trung Bộ)",
+      "region": "Ha Tinh",
+      "lat": 18.038,
+      "lon": 106.453,
+      "half_km": 2.5,
+      "status": "construction",
+      "tickers": [
+        "GAS"
+      ],
+      "watch": [
+        "PVT",
+        "POW"
+      ],
+      "owner": "PV GAS (GAS), Petrovietnam group",
+      "capex": "≈ VND 30,228 bn (≈ USD 1.14 bn); VND 26,736 bn when approved in 2025",
+      "capacity": "3 Mt/yr of LNG; 2 tanks, 400,000 m³ in total; 372 m berth for LNG carriers up to 123,000 DWT; ≈ 1.5 km breakwater",
+      "summary": "Groundbreaking on 27 December 2026 in the Vung Ang economic zone, Ha Tinh, starting with site levelling. Due to open in Q1 2030. Will first supply the Vung Ang III, Quang Trach II and Quang Trach III gas-fired power plants. Petrovietnam says it will be the largest LNG terminal in Vietnam. Site ≈ 53 ha of land and 426 ha of water, next to the Formosa steel complex. Map location is approximate.",
+      "start": "2026-12-27",
+      "finish": "2030-03-31",
+      "timeline": [
+        {
+          "date": "2025-09-21",
+          "approx": true,
+          "event": "Investment policy and investor approved by Ha Tinh (Decision 41/QĐ-UBND)",
+          "source": "https://baodautu.vn/ha-tinh-chap-thuan-chu-truong-dau-tu-du-an-kho-lng-bac-trung-bo-d390092.html"
+        },
+        {
+          "date": "2026-08-10",
+          "approx": true,
+          "event": "Detailed 1/500 site plan approved",
+          "source": "https://hatinh.gov.vn/vi/bai-viet/phe-duyet-quy-hoach-chi-tiet-kho-lng-bac-trung-bo---kho-lng-vung-ang"
+        },
+        {
+          "date": "2026-12-27",
+          "event": "Groundbreaking",
+          "source": "https://nangluongvietnam.vn/khoi-cong-du-an-kho-cang-lng-vung-ang-lng-hub-bac-trung-bo-37110.html"
+        },
+        {
+          "date": "2030-03-31",
+          "approx": true,
+          "event": "Opening (target Q1 2030)",
+          "planned": true
+        }
+      ],
+      "keywords": [
+        "lng vũng áng",
+        "lng bắc trung bộ",
+        "lng hub bắc trung bộ",
+        "kho cảng lng lớn",
+        "kho cảng lng hơn 30.000 tỷ"
+      ],
+      "sources": [
+        "https://nangluongvietnam.vn/khoi-cong-du-an-kho-cang-lng-vung-ang-lng-hub-bac-trung-bo-37110.html",
+        "https://www.sggp.org.vn/khoi-cong-du-an-kho-cang-lng-vung-ang-post888798.html",
+        "https://hatinh.gov.vn/vi/bai-viet/phe-duyet-quy-hoach-chi-tiet-kho-lng-bac-trung-bo---kho-lng-vung-ang"
+      ]
+    },
+    {
       "id": "hai-phong-lng",
       "short": "Hai Phong LNG terminal",
       "name": "Hai Phong LNG import terminal & gas power",
@@ -576,9 +636,9 @@
       ],
       "keywords": [
         "lng hải phòng",
-        "kho cảng lng",
         "kho lng hải phòng",
         "điện khí hải phòng",
+        "điện khí tại hải phòng",
         "lng tại hải phòng",
         "điện lng 1.600"
       ],
@@ -688,6 +748,7 @@
       ],
       "keywords": [
         "cảng sông chanh",
+        "hai cụm cảng chiến lược",
         "song chanh 3",
         "cảng biển hơn 3.800 tỷ",
         "bến cảng hơn 3.800 tỷ",

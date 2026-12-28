@@ -695,7 +695,9 @@
    "ship": "300,000 DWT",
    "role": "Steel complex",
    "tickers": [],
-   "projects": []
+   "projects": [
+    "vung-ang-lng"
+   ]
   },
   {
    "port": "ha-tinh",
