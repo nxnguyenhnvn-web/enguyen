@@ -20,6 +20,8 @@ UNLISTED = {"SNP": "Saigon Newport", "FLDC": "FLDC", "ITC": "ITC", "Hateco": "Ha
 # Small Sài Gòn river terminals start here, so totals that include them start here too.
 FULL_FROM = "2023-01"
 LATE = {"VICT", "Bến Nghé", "Sài Gòn", "Lotus"}
+# National total given before the split by region is out. Hidden once container_region.csv has that month.
+EARLY = ("2026-11", "2.68M TEU", "January–November 27.06M, +9.8% YoY")
 
 
 @st.cache_data(show_spinner=False)
@@ -242,8 +244,13 @@ def render():
     for i, x in enumerate(r.sort_values("teu", ascending=False).itertuples(), 1):
         c[i].metric(x.region, f"{x.teu / 1e3:,.0f}k", f"{_growth(x.teu, x.teu_year_ago):+.1f}% YoY")
 
+    if EARLY[0] > rm:
+        st.caption(f"{_label(EARLY[0])}: {EARLY[1]} in total ({EARLY[2]}). The split by region is not published yet.")
+
     st.markdown(CSS, unsafe_allow_html=True)
     st.markdown("##### Volume by terminal")
+    if last < max(rm, EARLY[0]):
+        st.caption(f"Terminal figures run to {_label(last)}. Later months are only published as totals, shown above.")
     _table(d)
 
     st.markdown("##### History")
