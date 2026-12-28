@@ -2,6 +2,70 @@
   "_note": "Port & shipping projects for the Projects tab. Figures come from press reports and company announcements; check the official decision before relying on them. Coordinates are approximate (site centre). status: operating | construction | approved | proposed. Timeline 'planned': true = a target date, not yet happened. 'keywords' pick related news, filings and tenders.",
   "projects": [
     {
+      "id": "lach-huyen-7-8",
+      "short": "Lach Huyen berths 7–8",
+      "name": "Lach Huyen container terminals 7 & 8",
+      "name_vi": "Bến container số 7, số 8 Lạch Huyện – Tân Cảng Sài Gòn",
+      "region": "Hai Phong",
+      "lat": 20.778,
+      "lon": 106.918,
+      "half_km": 2.5,
+      "status": "construction",
+      "tickers": [],
+      "watch": [
+        "PHP",
+        "GMD",
+        "VSC",
+        "HAH"
+      ],
+      "owner": "Saigon Newport Corporation (SNP), Ministry of National Defence",
+      "capex": "≈ VND 14,766 bn (VND 12,793 bn when approved in 2023)",
+      "capacity": "1.9 m TEU/yr; 2 berths, 900 m quay + 200 m barge berth; ships up to 200,000 DWT (≈ 18,000 TEU)",
+      "summary": "Groundbreaking on 24 December 2026. Built in one phase and due to open between late 2028 and early 2029, about a year later than the 2023–2027 schedule in the original approval. Will run together with berths 1–2 (HICT), also Saigon Newport. Site ≈ 80 ha of land and water. New competition for Hai Phong's listed port operators, two years before berths 9–10. Map location is approximate.",
+      "start": "2026-12-24",
+      "finish": "2029-03-31",
+      "timeline": [
+        {
+          "date": "2023-04-21",
+          "event": "Investment policy and investor approved (Decision 428/QĐ-TTg)",
+          "source": "https://saigonnewport.com.vn/tin-tuc/pdf/hoat-dong-kinh-doanh/tong-cong-ty-tan-cang-sai-gon-duoc-thu-tuong-chinh-phu-chap-thuan-chu-truong-dau-tu-du-an-ben-so-7-so-8-o-lach-huyen.html"
+        },
+        {
+          "date": "2026-12-24",
+          "event": "Groundbreaking",
+          "source": "https://baohaiphong.vn/tong-cong-ty-tan-cang-sai-gon-khoi-cong-du-an-ben-so-7-so-8-lach-huyen-561751.html"
+        },
+        {
+          "date": "2028-12-31",
+          "approx": true,
+          "event": "Opening (target late 2028 – early 2029)",
+          "planned": true
+        }
+      ],
+      "keywords": [
+        "số 7, số 8",
+        "số 7 và số 8",
+        "số 7, 8",
+        "số 7 và 8",
+        "bến 7, 8",
+        "bến 7-8",
+        "bến 7 và 8",
+        "14.766 tỷ",
+        "14.766 tỉ",
+        "14.770 tỉ",
+        "14.700 tỷ",
+        "14.800 tỷ",
+        "hai bến container tại cảng lạch huyện",
+        "hai bến cảng biển tại lạch huyện",
+        "2 bến cảng gần 15.000 tỷ"
+      ],
+      "sources": [
+        "https://baohaiphong.vn/tong-cong-ty-tan-cang-sai-gon-khoi-cong-du-an-ben-so-7-so-8-lach-huyen-561751.html",
+        "https://haiphong.gov.vn/doanh-nghiep/khoi-cong-ben-so-7-so-8-cang-lach-huyen-von-dau-tu-gan-14-766-ty-dong-mo-rong-he-sinh-thai-cang--1040735",
+        "https://vneconomy.vn/techconnect/thu-tuong-chap-thuan-xay-dung-ben-container-so-7-8-tai-cang-lach-huyen-gan-13-000-ty-dong.htm"
+      ]
+    },
+    {
       "id": "lien-chieu-cdn",
       "short": "Liên Chiểu – Da Nang Port berths",
       "name": "Liên Chiểu general, bulk & container berths (Da Nang Port)",
@@ -243,8 +307,8 @@
       "name": "Lach Huyen container terminals 9 – 12",
       "name_vi": "Bến container số 9 – 12 Lạch Huyện",
       "region": "Hai Phong",
-      "lat": 20.782,
-      "lon": 106.902,
+      "lat": 20.768,
+      "lon": 106.925,
       "half_km": 3.0,
       "status": "construction",
       "tickers": [],
