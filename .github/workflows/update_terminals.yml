@@ -1,0 +1,33 @@
+name: Update terminal volume from Excel
+
+on:
+  push:
+    branches: [main]
+    paths: ["data/excel/*.xls*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: update-terminals
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install openpyxl
+      - run: python update_terminals.py
+      - name: Commit if changed
+        if: always()
+        run: |
+          git config user.name "volume-bot"
+          git config user.email "volume-bot@users.noreply.github.com"
+          git add -A data/excel data/container_volume.csv
+          git diff --cached --quiet || (git commit -m "volume: terminal figures from Excel [skip ci]" && git pull --rebase && git push)
