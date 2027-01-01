@@ -1,5 +1,19 @@
 [
  {
+  "title": "Sân bay quốc tế gần 90 năm của Việt Nam do Pháp xây dựng: Đề xuất xây đường băng thứ 2, nâng công suất 12 triệu khách/năm",
+  "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPMWhQSlRYcFlBTDk4bnZ0UENIZGY5S0tIOEpPSkNJamU0OWhZdmZUQVVUWTNqNHBSLU9YejAzU0NGcW40UlZ3eEd2eVkzLVdGSW5xcGphY0FFWXU5Ui01b3NtRFA0MEpmMExpR1BxOVhUcFFvcmQ2YTk3elhONkxxelhJN1RsX3NObGVsY3dPbXQza0FUelJ5M2Fsb0gxOGlwNTYtU1F5NDRvRnFKMFNrb2lsam1SVGw1NWxXUzFtOWJCTFZVOHVJV0pNTXltZzJsLUNjLXRyeTBWT1lxYnY0TGQwWVhqM3UtOXRZ?oc=5",
+  "source": "Người Quan Sát",
+  "published": "2027-01-02T00:39:01+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Hàng không"
+  ],
+  "tickers": [],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
   "title": "Bộ Xây dựng thống nhất đầu mối nghiên cứu đầu tư cao tốc Lạng Sơn - Thái Nguyên",
   "link": "https://baoxaydung.vn/bo-xay-dung-thong-nhat-dau-moi-nghien-cuu-dau-tu-cao-toc-lang-son-thai-nguyen-192270101190904685.htm",
   "source": "Báo Giao thông",
@@ -253,22 +267,6 @@
   "rumor": false
  },
  {
-  "title": "Cảng Hải Phòng đón mã hàng đầu tiên năm 2027 trong đêm giao thừa",
-  "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPMDNjdWc4NC0tUTNVMkVwVENERXYyZUdoN1ZERmlYWHprenNURG1JVEU0dlhUak1DekZrdEZJQ1pmZHpjaTlvM1NZTGJFblBEWmJ2Wmt4XzZDU3BJb29wWHM5dlRLdFdRcXVTQXdMenZwNG56TTA1dERZOEQxUVdoUFQzM3BEX3NzX1F3dUpaUVA?oc=5",
-  "source": "Vietnam.vn",
-  "published": "2027-01-01T15:34:52+07:00",
-  "summary": "",
-  "kind": "gnews",
-  "sectors": [
-   "Cảng biển"
-  ],
-  "tickers": [
-   "PHP"
-  ],
-  "sentiment": 0,
-  "rumor": false
- },
- {
   "title": "Cảng container quốc tế Hateco Hải Phòng cán mốc 1 triệu TEU: Dấu ấn bứt phá của cửa ngõ nước sâu Lạch Huyện",
   "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOZVktS3BKcTBMUWZTRkZqTHQ1bE1vMmljN2JYWlZ1dGQwQjBPaU5jRzlxSWNiNDJuUExNY0otcXRwS0NQaklNejNvbFZ5cXhiakY0ZzhQT1pPM1lYRlFxRUZWSzNCQVFWLVAtMzBiYi02N0w4YW5vcnJBY0ZndmZoNXYyc18yRWRmYXdiS2ZkTDRkQXZ1T2tNVkxGZjdBWFpGQTFudkE1SVVrLUhtS0FsaUw2Tms3MkMzWEs1cGlSTkZfZ3ZCQWhxVHN3TUE?oc=5",
   "source": "Báo Văn Hóa",
@@ -326,6 +324,22 @@
    "PHP"
   ],
   "sentiment": 1,
+  "rumor": false
+ },
+ {
+  "title": "Cảng Hải Phòng đón mã hàng đầu tiên năm 2027 trong đêm giao thừa",
+  "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQVmxvbWFYZUc1ODB0enhEX29XRlBMQmx1cmh2TFdWVlpKX09IdFhDdW9Fa1FmMWFVZUtkR25pV2FGbkJncnpzOVdBVEpNVnBlU2pQeUNwdS0zQmU1RlZtYjFJZFF4ZTFfazN6S3YxMWVnWVdZTDc0bWFJb2xBOHBYZXFQb2FEN2ptS1lXZEtndm9MUEEy?oc=5",
+  "source": "Báo Văn Hóa",
+  "published": "2027-01-01T15:08:55+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Cảng biển"
+  ],
+  "tickers": [
+   "PHP"
+  ],
+  "sentiment": 0,
   "rumor": false
  },
  {
@@ -964,20 +978,6 @@
   "rumor": false
  },
  {
-  "title": "Lịch cổ tức tuần tới: Viconship, Đường Quảng Ngãi, IDICO cùng loạt doanh nghiệp chốt quyền",
-  "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOWC1vT2FTREZzUEItODhQLUY0dzhUbmQwV1hjdktGWkJXOEFOd1luclNSNWtRQlpvaEhpZ1FpVGlQVjZTNndXX3JDVHRMbW1qTGlQazY0SEQ1ZnVBVmRhOURzSHpOb1N1RWhCbi02T0NER1RWOHZvanJkWTgxSzlET2x5S3lHTjFxYWlqS2pMQTFQZEJGSHB6OEN3VmJLc2l5a0ttX2l1Y21BbTRLT0Z6RGgyalZma1VZd2x0bnB4VWRZUy1EbXlhQlctQQ?oc=5",
-  "source": "VietnamBiz",
-  "published": "2027-01-01T08:00:00+07:00",
-  "summary": "",
-  "kind": "gnews",
-  "sectors": [],
-  "tickers": [
-   "VSC"
-  ],
-  "sentiment": 1,
-  "rumor": false
- },
- {
   "title": "Cảng Hải Phòng khai xuân 2027, quyết tâm tăng trưởng hai con số",
   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNV0Vsa2VyN1g0WFRodG1RbDNtakVQWGhHUVJWMjV5RFp5U0FtSmNyMW1BMHo4aHB6QU1zQkNiTkhCeHZ5VFpDZXBBdGNwc0J4dEJfS2d3T3hxQW5yWG5pdHp3QWp2M1NqNUlWZ0Z6ZnZSWW4tZmgzdVpHVlNDYm90QUZQT0dCZm56SGlhVDhYVUZEVXlnX3JhTnpKTDYzbjdZNUh4R1JKR1NpXy1tNGtv?oc=5",
   "source": "Trung tâm Nội dung số và Truyền thông",
@@ -989,6 +989,20 @@
   ],
   "tickers": [
    "PHP"
+  ],
+  "sentiment": 1,
+  "rumor": false
+ },
+ {
+  "title": "Lịch cổ tức tuần tới: Viconship, Đường Quảng Ngãi, IDICO cùng loạt doanh nghiệp chốt quyền",
+  "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOWC1vT2FTREZzUEItODhQLUY0dzhUbmQwV1hjdktGWkJXOEFOd1luclNSNWtRQlpvaEhpZ1FpVGlQVjZTNndXX3JDVHRMbW1qTGlQazY0SEQ1ZnVBVmRhOURzSHpOb1N1RWhCbi02T0NER1RWOHZvanJkWTgxSzlET2x5S3lHTjFxYWlqS2pMQTFQZEJGSHB6OEN3VmJLc2l5a0ttX2l1Y21BbTRLT0Z6RGgyalZma1VZd2x0bnB4VWRZUy1EbXlhQlctQQ?oc=5",
+  "source": "VietnamBiz",
+  "published": "2027-01-01T08:00:00+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [],
+  "tickers": [
+   "VSC"
   ],
   "sentiment": 1,
   "rumor": false
@@ -2954,6 +2968,20 @@
   "rumor": false
  },
  {
+  "title": "Quản trị nguồn nhân lực xanh, thực hành logistics xanh và hiệu suất bền vững: Phân tích trắc lượng thư mục - Chuyên trang Nghiên cứu Kinh tế-Tài chính",
+  "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQaXI1bUNFa0Q3cUQ0RG43SVdLMDBzNG9FWDNOSDRILVJjMkRMU0Z6Qk9aWkd3WWhTWmlnTkFwMGNiR2VJRjFBUGdBMVZMTlozckpmQXZXMy1TYWl3bEJHblFQQ3ZGMG1xS2hieEl2YmJfbGk4cHpyREdNLXgwZmM0eWpKUnRPak9XSDFlcjJaamRDODFMcjBpNkpMUVFlWVZQZWdhSnZ3ZVNKS21XZGpicEE3cy1JNEtQbmJGQkFJa0JadEkyb1RUUDE4eXZSVzdLOHVqN09xOGI0RjBoY0o5aUVwOWdOMmY1dlBfNlZzZw?oc=5",
+  "source": "Chuyên trang Nghiên cứu Kinh tế-Tài chính",
+  "published": "2026-12-30T14:40:56+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Logistics"
+  ],
+  "tickers": [],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
   "title": "Cao tốc CT33 đoạn Vĩnh Long - Cần Thơ dự kiến xây dựng 21km cầu cạn",
   "link": "https://baoxaydung.vn/cao-toc-ct33-doan-vinh-long-can-tho-du-kien-xay-dung-21km-cau-can-192261230140319009.htm",
   "source": "Báo Giao thông",
@@ -3600,7 +3628,7 @@
  {
   "title": "Thủ tướng: Không chạy theo phong trào làm sân bay, cảng biển, khu thương mại tự do",
   "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOQ3hvSVR6NzZLclpIYW1mbXhPbUhXMkp1NVRVejdzb0xwY0dvMkdMeWNES2MxUTVyWnN5RmVqT25EX1FJREpReFlFODUzMVBvdnA2VFlhSDI2TWV2RWlfUklMam5CWWxoTGpNbHhCQ04zN2xpbFhVR0pDOF9JOEdRUzdhYTYzRlB0VldRQXkwUWxQcHk2RkxwV0ltOWpYVnhzMEdnUENialJMOTFwWkk5UFB5NTJBYmxKLTAxZA?oc=5",
-  "source": "Tuổi Trẻ",
+  "source": "Báo Tuổi Trẻ",
   "published": "2026-12-29T21:34:00+07:00",
   "summary": "",
   "kind": "gnews",
@@ -4499,6 +4527,20 @@
   "rumor": false
  },
  {
+  "title": "TP.HCM tái cấu trúc hạ tầng logistics, mở đường đón dòng vốn mới",
+  "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPMWN0SEY5UDBwdi1DcU40aFJxREhCajNIVHFBN2dqSUlHaGkxWjNwWTRmZDdEUzF2QlptajZBeHZkNWEyb2F6MkhSQU9yWFlGdm5RYkVwMlNVYXNFRldtamJJMlVCcnJiU1JVR1pxcnQ4QlZfMEEyMDZ0bUtrVDhLRWl3X3QxSUhvTlBUejM2OGJRdVhodW1MMWZpZzRtaDU4cVNWUVVoejJHY0tBRGc?oc=5",
+  "source": "Tạp chí Doanh nghiệp & Đầu tư",
+  "published": "2026-12-29T10:22:30+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Logistics"
+  ],
+  "tickers": [],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
   "title": "Thúc đẩy đổi mới bền vững trong doanh nghiệp logistics Việt Nam: Thực tiễn và hàm ý chính sách",
   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNMjBwLVFhQkJVTW5tTGdBWFV3TVdSc0E3cm4xRGFUaFktcUVkWVdzY3BnQ0ZFQVljMjNFd3d6RVVDZjhJa05NQUgzblFuWmVQZ1Awc0tELXdtVjJMYUFweTlRelZMYWNFY0tidFVGX1BSWG5HbkV4YU1Wd0lSa3ZhVUt4QlVNSmU3NTV3VlI1Nk9hR1p6dGFSUWtvbFRSNWhGYUJiNzZzbWozME5wTllsZ0NSSHMxMHRVSERRbWdn?oc=5",
   "source": "Tạp chí KH&CN Việt Nam",
@@ -4886,20 +4928,6 @@
   ],
   "tickers": [],
   "sentiment": -1,
-  "rumor": false
- },
- {
-  "title": "TP HCM tái cấu trúc hạ tầng logistics, mở đường đón dòng vốn mới",
-  "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNNVFvaWJLZnhTamotMGdRTUZzSE5RbWJ0TVZBenRMX3hzUmp3YlZwQkF3d0ZFQ0M3b3J1alpMa2ptNnZLVlctU3lBQ1hpOVJ3QmRSTzEtQ3RDU1hWVDhRYnFVbnpvMTNaTWRURmZpbER1NUZrb3dNVDRTcVJhQ1R6TTRnaVVRMFFJdmdtSUxCQng4NU0?oc=5",
-  "source": "Vietpress.vn",
-  "published": "2026-12-29T01:46:00+07:00",
-  "summary": "",
-  "kind": "gnews",
-  "sectors": [
-   "Logistics"
-  ],
-  "tickers": [],
-  "sentiment": 0,
   "rumor": false
  },
  {
@@ -5337,6 +5365,20 @@
   "rumor": false
  },
  {
+  "title": "Kết nối kho lạnh, logistics để nâng hiệu quả thương mại biên giới",
+  "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPdlNTNlBnbW5FOXRxUzluZ0FjTDlTMGlTM2s4a0hrTGpwSks1UF96R2VyUUFtR0hyZGxmOFdFZVhoVDlMQ2NzQ0JOV1prWUpTa1gwVExGdDRzdU1mVVlsd1Z6Vi03MFQzT3VYaHNIemhjS2NpeF81T0M5TjFIdnhrMXZIMWN0TW1KenVpaXQ0eWJxaGNtSmxMQjRXdFBRUQ?oc=5",
+  "source": "Báo Công Lý",
+  "published": "2026-12-28T17:34:00+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [
+   "Logistics"
+  ],
+  "tickers": [],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
   "title": "Viết code PHP trên trình duyệt",
   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9DaTdCYTA0TXVXcnBCaWkwRUFOamxQOE13ZDYzWHJ4THhpWnJGUUhJYzJwRTV1LTMtYjRMXzlrTFpfVk1qS05EOEFBUFJoVzh0UjZDX2xaSTlJRV9MbHdSaTNhNkc0aWxOYk5pTE1B?oc=5",
   "source": "QuanTriMang.com",
@@ -5529,20 +5571,6 @@
   "rumor": false
  },
  {
-  "title": "HAH:Công ty Cổ phần Vận tải và Xếp dỡ Hải An (HOSE)",
-  "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1haDZVOU5lempucmhwSkozeTUyM0lNTlRJUGwxdWx1VGhKLVRDUlBISkgyb2R4UXAzSTNNc1U2YkNEREIwWllJekZVN29uNlM1dUp5OUVTUktnQ0NJ?oc=5",
-  "source": "CafeF",
-  "published": "2026-12-28T15:00:00+07:00",
-  "summary": "",
-  "kind": "gnews",
-  "sectors": [],
-  "tickers": [
-   "HAH"
-  ],
-  "sentiment": 0,
-  "rumor": false
- },
- {
   "title": "VIMC Future Leader 2026 – Kiến tạo thế hệ lãnh đạo tương lai",
   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPaE9PSWEwdnJiZy1HcnVRb0gwcDVOZzkyX1VhTlVoRkk3VTRaTkhBYmg2X1BPbWVUOXZ5Vm55cHB0QlktRVlVRXFrZUJEYnFaNnZ5aU53eDdDRVA4a3VsNXgyd0ktS0RpX2FvQ0JobzNsRVVMNWI3MnNPNElsekViM2pwMHo5YzMt?oc=5",
   "source": "Vietnam.vn",
@@ -5552,6 +5580,20 @@
   "sectors": [],
   "tickers": [
    "MVN"
+  ],
+  "sentiment": 0,
+  "rumor": false
+ },
+ {
+  "title": "HAH:Công ty Cổ phần Vận tải và Xếp dỡ Hải An (HOSE)",
+  "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1haDZVOU5lempucmhwSkozeTUyM0lNTlRJUGwxdWx1VGhKLVRDUlBISkgyb2R4UXAzSTNNc1U2YkNEREIwWllJekZVN29uNlM1dUp5OUVTUktnQ0NJ?oc=5",
+  "source": "CafeF",
+  "published": "2026-12-28T15:00:00+07:00",
+  "summary": "",
+  "kind": "gnews",
+  "sectors": [],
+  "tickers": [
+   "HAH"
   ],
   "sentiment": 0,
   "rumor": false
