@@ -1,17 +1,5 @@
 [
  {
-  "symbol": "CDN",
-  "title": "Chào năm mới 2027 – Vững bến Vươn khơi",
-  "link": "https://danangport.com/chao-nam-moi-2027-vung-ben-vuon-khoi/",
-  "published": "2027-01-01T11:11:41+07:00",
-  "kind": "website",
-  "category": "Investment / expansion",
-  "body": "❤️ Chào đón năm mới 2027, Cảng Đà Nẵng trân trọng gửi đến Quý Khách hàng, Quý Đối tác cùng toàn thể cán bộ, công nhân viên và gia đình lời chúc SỨC KHỎE – BÌNH AN – HẠNH PHÚC – THÀNH CÔNG – THỊNH VƯỢNG. Chúc Quý Khách hàng, Quý Đối tác tiếp tục",
-  "pdf": "",
-  "summary": "❤️ Chào đón năm mới 2027, Cảng Đà Nẵng trân trọng gửi đến Quý Khách hàng, Quý Đối tác cùng toàn thể cán bộ, công nhân viên và gia đình lời chúc SỨC KHỎE – BÌNH AN – HẠNH PHÚC – THÀNH CÔNG – THỊNH VƯỢNG. Chúc Quý Khách hàng, Quý Đối tác tiếp tục",
-  "summary_by": "rule"
- },
- {
   "symbol": "PVT",
   "title": "PVT: Thông báo thay đổi nhân sự (kèm Quyết định HĐQT)",
   "link": "https://cafef.vn/du-lieu/PVT-3054903/pvt-thong-bao-thay-doi-nhan-su-kem-quyet-dinh-hdqt.chn",
@@ -528,18 +516,6 @@
   "summary_by": "rule"
  },
  {
-  "symbol": "DXP",
-  "title": "DXP: Quyết định chấm dứt hoạt động chi nhánh",
-  "link": "https://cafef.vn/du-lieu/DXP-3041823/dxp-quyet-dinh-cham-dut-hoat-dong-chi-nhanh.chn",
-  "published": "2026-12-14T00:00:00+07:00",
-  "kind": "filing",
-  "category": "Announcement",
-  "body": "Quyết định chấm dứt hoạt động chi nhánh . File đính kèm: 1.DXP_2026.12.14_0a2f9c5_EN_DecisionOnTerminationOfOperationsOfBranches.pdf 2.DXP_2026.12.14_20527cd_VI_QuyetDinhChamDutHoatDongChiNhanh.pdf <div",
-  "pdf": "https://cafefnew.mediacdn.vn/download/141226/dxp-quyet-dinh-cham-dut-hoat-dong-chi-nhanh-0-644797.pdf?v=1797243724204",
-  "summary": "Cảng Đoạn Xá (DXP) công bố quyết định chấm dứt hoạt động chi nhánh. Công bố thông tin bắt buộc theo quy định.",
-  "summary_by": "rule"
- },
- {
   "symbol": "SGP",
   "title": "SGP: Ngân hàng TMCP Công Thương Việt Nam (VietinBank) đăng ký bán 19.314.627 CP",
   "link": "https://cafef.vn/du-lieu/SGP-3041896/sgp-ngan-hang-tmcp-cong-thuong-viet-nam-vietinbank-dang-ky-ban-19314627-cp.chn",
@@ -561,6 +537,18 @@
   "body": "Ngân hàng TMCP Công Thương Việt Nam (VietinBank) - người có liên quan đến Ủy viên HĐQT - đã bán 0 CP - Tên tổ chức thực hiện giao dịch: Ngân hàng TMCP Công Thương Việt Nam (VietinBank) - Mã chứng khoán: SGP - Số lượng cổ phiếu nắm giữ trước khi thực hiện giao dịch: 19.314.627 CP (tỷ lệ 8,93%) - Tên của người có liên quan tại TCNY: Hồ Thị Thu Hiền - Chức vụ hiện nay của NCLQ tại tổ chức niêm yết: Ủy viên HĐQT - Chức vụ hiện nay của NCLQ tại tổ chức thực hiện giao dịch: Người đại diện phần vốn góp - Số lượng cổ phiếu NCLQ đang nắm giữ: 0 CP (tỷ lệ 0%) - Số lượng cổ phiếu đăng ký bán: 19.314.627 ",
   "pdf": "",
   "summary": "SGP công bố ngân hàng TMCP Công Thương Việt Nam (VietinBank) đã bán 0 CP. Bán ra của người nội bộ hoặc cổ đông lớn có thể tạo áp lực cung ngắn hạn lên cổ phiếu.",
+  "summary_by": "rule"
+ },
+ {
+  "symbol": "DXP",
+  "title": "DXP: Quyết định chấm dứt hoạt động chi nhánh",
+  "link": "https://cafef.vn/du-lieu/DXP-3041823/dxp-quyet-dinh-cham-dut-hoat-dong-chi-nhanh.chn",
+  "published": "2026-12-14T00:00:00+07:00",
+  "kind": "filing",
+  "category": "Announcement",
+  "body": "Quyết định chấm dứt hoạt động chi nhánh . File đính kèm: 1.DXP_2026.12.14_0a2f9c5_EN_DecisionOnTerminationOfOperationsOfBranches.pdf 2.DXP_2026.12.14_20527cd_VI_QuyetDinhChamDutHoatDongChiNhanh.pdf <div",
+  "pdf": "https://cafefnew.mediacdn.vn/download/141226/dxp-quyet-dinh-cham-dut-hoat-dong-chi-nhanh-0-644797.pdf?v=1797243724204",
+  "summary": "Cảng Đoạn Xá (DXP) công bố quyết định chấm dứt hoạt động chi nhánh. Công bố thông tin bắt buộc theo quy định.",
   "summary_by": "rule"
  },
  {
@@ -972,18 +960,6 @@
   "summary_by": "rule"
  },
  {
-  "symbol": "VOS",
-  "title": "VOS: Nghị quyết HĐQT về việc tăng hạn mức tín dụng ngắn hạn cho hoạt động kinh doanh thương mại",
-  "link": "https://cafef.vn/du-lieu/VOS-3022637/vos-nghi-quyet-hdqt-ve-viec-tang-han-muc-tin-dung-ngan-han-cho-hoat-dong-kinh-doanh-thuong-mai.chn",
-  "published": "2026-11-16T00:00:00+07:00",
-  "kind": "filing",
-  "category": "Debt / financing",
-  "body": "Công ty Cổ phần Vận tải Biển Việt Nam công bố Nghị quyết HĐQT về việc tăng hạn mức tín dụng ngắn hạn cho hoạt động kinh doanh thương mại như sau:",
-  "pdf": "https://cafefnew.mediacdn.vn/download/161126/vos-nghi-quyet-h-qt-ve-viec-tang-han-muc-tin-dung-ngan-han-cho-hoat-dong-kinh-doanh-thuong-mai-0.pdf?v=1794812981692",
-  "summary": "Công ty Cổ phần Vận tải Biển Việt Nam công bố nghị quyết HĐQT về việc tăng hạn mức tín dụng ngắn hạn cho hoạt động kinh doanh thương mại. Tăng nghĩa vụ nợ: theo dõi tỷ lệ nợ/vốn chủ và mục đích sử dụng vốn.",
-  "summary_by": "rule"
- },
- {
   "symbol": "VIP",
   "title": "VIP: Thông báo nhận được Đơn từ nhiệm của ông Nguyễn Tiến Sang - thành viên HĐQT độc lập nhiệm kỳ 2026 - 2031",
   "link": "https://cafef.vn/du-lieu/VIP-3022691/vip-thong-bao-nhan-duoc-don-tu-nhiem-cua-ong-nguyen-tien-sang-thanh-vien-hdqt-doc-lap-nhiem-ky-2026-2031.chn",
@@ -996,6 +972,18 @@
   "summary_by": "rule"
  },
  {
+  "symbol": "VOS",
+  "title": "VOS: Nghị quyết HĐQT về việc tăng hạn mức tín dụng ngắn hạn cho hoạt động kinh doanh thương mại",
+  "link": "https://cafef.vn/du-lieu/VOS-3022637/vos-nghi-quyet-hdqt-ve-viec-tang-han-muc-tin-dung-ngan-han-cho-hoat-dong-kinh-doanh-thuong-mai.chn",
+  "published": "2026-11-16T00:00:00+07:00",
+  "kind": "filing",
+  "category": "Debt / financing",
+  "body": "Công ty Cổ phần Vận tải Biển Việt Nam công bố Nghị quyết HĐQT về việc tăng hạn mức tín dụng ngắn hạn cho hoạt động kinh doanh thương mại như sau:",
+  "pdf": "https://cafefnew.mediacdn.vn/download/161126/vos-nghi-quyet-h-qt-ve-viec-tang-han-muc-tin-dung-ngan-han-cho-hoat-dong-kinh-doanh-thuong-mai-0.pdf?v=1794812981692",
+  "summary": "Công ty Cổ phần Vận tải Biển Việt Nam công bố nghị quyết HĐQT về việc tăng hạn mức tín dụng ngắn hạn cho hoạt động kinh doanh thương mại. Tăng nghĩa vụ nợ: theo dõi tỷ lệ nợ/vốn chủ và mục đích sử dụng vốn.",
+  "summary_by": "rule"
+ },
+ {
   "symbol": "MVN",
   "title": "Chính phủ cho phép chủ đầu tư dự án siêu cảng Cần Giờ 5 tỷ USD chia cổ tức bằng cổ phiếu",
   "link": "https://cafef.vn/chinh-phu-cho-phep-chu-dau-tu-du-an-sieu-cang-can-gio-5-ty-usd-chia-co-tuc-bang-co-phieu-188261113090920499.chn",
@@ -1005,6 +993,18 @@
   "body": "Nghị quyết số 46/2026/NQ-CP có hiệu lực thi hành từ ngày 25/12/2026.",
   "pdf": "",
   "summary": "Nghị quyết số 46/2026/NQ-CP có hiệu lực thi hành từ ngày 25/12/2026.",
+  "summary_by": "rule"
+ },
+ {
+  "symbol": "MVN",
+  "title": "MVN: Nghị quyết của Chính phủ số 46",
+  "link": "https://cafef.vn/du-lieu/MVN-3021154/mvn-nghi-quyet-cua-chinh-phu-so-46.chn",
+  "published": "2026-11-13T00:00:00+07:00",
+  "kind": "filing",
+  "category": "Board resolution",
+  "body": "Nghị quyết của Chính phủ số 46 . File đính kèm: 1.MVN_2026.11.13_7c5f2e5_signed.1638_tkth__cbtt_bat_thuong_vv_nq_chia_co_tuc.pdf 2.MVN_2026.11.13_a32d269_2020.46_2026_nqcp_10112026signed.pdf_v.v_chia_co_tuc.pdf <div",
+  "pdf": "https://cafefnew.mediacdn.vn/download/131126/mvn-nghi-quyet-cua-chinh-phu-so-46-0-642020.pdf?v=1794563013120",
+  "summary": "Vimc (MVN) công bố nghị quyết của Chính phủ số 46. Quyết định của HĐQT; xem file đính kèm để biết chi tiết.",
   "summary_by": "rule"
  },
  {
@@ -1029,18 +1029,6 @@
   "body": "Thông báo phát hành cổ phiếu để tăng vốn cổ phần từ nguồn vốn từ nguồn vốn chủ sở hữu . File đính kèm: 1.DXP_2026.11.13_141be9c_EN_NoticeOfShareIssuance.pdf 2.DXP_2026.11.13_9476143_VI_ThongBaoPhatHanhCoPhieu.pdf <div",
   "pdf": "https://cafefnew.mediacdn.vn/download/131126/dxp-thong-bao-phat-hanh-co-phieu-de-tang-von-co-phan-tu-nguon-von-tu-nguon-von-chu-so-huu-0-642066.pdf?v=1794565366242",
   "summary": "Cảng Đoạn Xá (DXP) công bố phát hành cổ phiếu để tăng vốn cổ phần từ nguồn vốn từ nguồn vốn chủ sở hữu. Số cổ phiếu lưu hành tăng, có thể pha loãng EPS; xem giá phát hành và mục đích.",
-  "summary_by": "rule"
- },
- {
-  "symbol": "MVN",
-  "title": "MVN: Nghị quyết của Chính phủ số 46",
-  "link": "https://cafef.vn/du-lieu/MVN-3021154/mvn-nghi-quyet-cua-chinh-phu-so-46.chn",
-  "published": "2026-11-13T00:00:00+07:00",
-  "kind": "filing",
-  "category": "Board resolution",
-  "body": "Nghị quyết của Chính phủ số 46 . File đính kèm: 1.MVN_2026.11.13_7c5f2e5_signed.1638_tkth__cbtt_bat_thuong_vv_nq_chia_co_tuc.pdf 2.MVN_2026.11.13_a32d269_2020.46_2026_nqcp_10112026signed.pdf_v.v_chia_co_tuc.pdf <div",
-  "pdf": "https://cafefnew.mediacdn.vn/download/131126/mvn-nghi-quyet-cua-chinh-phu-so-46-0-642020.pdf?v=1794563013120",
-  "summary": "Vimc (MVN) công bố nghị quyết của Chính phủ số 46. Quyết định của HĐQT; xem file đính kèm để biết chi tiết.",
   "summary_by": "rule"
  },
  {
@@ -1908,18 +1896,6 @@
   "summary_by": "rule"
  },
  {
-  "symbol": "HAH",
-  "title": "HAH: Nghị quyết HĐQT phê duyệt giao dịch ký kết Hợp đồng hợp tác kinh doanh với bên liên quan - Công ty TNHH Vận tải Container Håi An",
-  "link": "https://cafef.vn/du-lieu/HAH-2992222/hah-nghi-quyet-hdqt-phe-duyet-giao-dich-ky-ket-hop-dong-hop-tac-kinh-doanh-voi-ben-lien-quan-cong-ty-tnhh-van-tai-container-hi-an.chn",
-  "published": "2026-10-06T00:00:00+07:00",
-  "kind": "filing",
-  "category": "Related-party deal",
-  "body": "Công ty Cổ phần Vận tải và Xếp dỡ Hải An thông báo Nghị quyết HĐQT ngày 05/10/2026 như sau:",
-  "pdf": "https://cafefnew.mediacdn.vn/download/061026/hah-nghi-quyet-h-qt-ngay-05-10-2026-0.pdf?v=1791275735478",
-  "summary": "Công ty Cổ phần Vận tải và Xếp dỡ Hải An thông báo nghị quyết HĐQT phê duyệt giao dịch ký kết Hợp đồng hợp tác kinh doanh với bên liên quan - Công ty TNHH Vận tải Container Håi An (ngày 05/10/2026). Giao dịch với bên liên quan: nên xem điều khoản để đánh giá lợi ích của cổ đông thiểu số.",
-  "summary_by": "rule"
- },
- {
   "symbol": "CCR",
   "title": "CCR: Nghị quyết HĐQT bán toàn bộ 48.200 cổ phiểu",
   "link": "https://cafef.vn/du-lieu/CCR-2992293/ccr-nghi-quyet-hdqt-ban-toan-bo-48200-co-phieu.chn",
@@ -1929,6 +1905,18 @@
   "body": "File đính kèm: 1.CCR_2026.10.6_8da2b75_EN_Boardresolution.pdf 2.CCR_2026.10.6_cb3ea74_VI_Nghiquyethoidongquantri.pdf <div",
   "pdf": "https://cafefnew.mediacdn.vn/download/061026/ccr-nghi-quyet-hoi-dong-quan-tri-0-636988.pdf?v=1791278193150",
   "summary": "Cảng Cam Ranh (CCR) công bố nghị quyết HĐQT bán toàn bộ 48.200 cổ phiểu. Quyết định của HĐQT; xem file đính kèm để biết chi tiết.",
+  "summary_by": "rule"
+ },
+ {
+  "symbol": "HAH",
+  "title": "HAH: Nghị quyết HĐQT phê duyệt giao dịch ký kết Hợp đồng hợp tác kinh doanh với bên liên quan - Công ty TNHH Vận tải Container Håi An",
+  "link": "https://cafef.vn/du-lieu/HAH-2992222/hah-nghi-quyet-hdqt-phe-duyet-giao-dich-ky-ket-hop-dong-hop-tac-kinh-doanh-voi-ben-lien-quan-cong-ty-tnhh-van-tai-container-hi-an.chn",
+  "published": "2026-10-06T00:00:00+07:00",
+  "kind": "filing",
+  "category": "Related-party deal",
+  "body": "Công ty Cổ phần Vận tải và Xếp dỡ Hải An thông báo Nghị quyết HĐQT ngày 05/10/2026 như sau:",
+  "pdf": "https://cafefnew.mediacdn.vn/download/061026/hah-nghi-quyet-h-qt-ngay-05-10-2026-0.pdf?v=1791275735478",
+  "summary": "Công ty Cổ phần Vận tải và Xếp dỡ Hải An thông báo nghị quyết HĐQT phê duyệt giao dịch ký kết Hợp đồng hợp tác kinh doanh với bên liên quan - Công ty TNHH Vận tải Container Håi An (ngày 05/10/2026). Giao dịch với bên liên quan: nên xem điều khoản để đánh giá lợi ích của cổ đông thiểu số.",
   "summary_by": "rule"
  },
  {
@@ -1980,18 +1968,6 @@
   "summary_by": "rule"
  },
  {
-  "symbol": "DXP",
-  "title": "DXP: Bà Nguyễn Thị Thảo phụ trách Kế toán từ 30.9.2026",
-  "link": "https://cafef.vn/du-lieu/DXP-2989404/dxp-ba-nguyen-thi-thao-phu-trach-ke-toan-tu-3092026.chn",
-  "published": "2026-10-02T00:00:00+07:00",
-  "kind": "filing",
-  "category": "Announcement",
-  "body": "File đính kèm: 1.DXP_2026.10.2_404bc16_BanCheThongBaoThayDoiNhanSu.pdf 2.DXP_2026.10.2_84d12c0_BanCheChangeInPersonnel.pdf <div",
-  "pdf": "https://cafefnew.mediacdn.vn/download/021026/dxp-thay-doi-nhan-su-0-636592.pdf?v=1790914927432",
-  "summary": "Cảng Đoạn Xá (DXP) công bố bà Nguyễn Thị Thảo phụ trách Kế toán từ 30.9.2026. Công bố thông tin bắt buộc theo quy định.",
-  "summary_by": "rule"
- },
- {
   "symbol": "HAH",
   "title": "HAH: Công ty TNHH MTV Quản lý quỹ Ngân hàng TMCP Công Thương Việt Nam - CĐL đã mua 2.000.000 cp",
   "link": "https://cafef.vn/du-lieu/HAH-2989248/hah-cong-ty-tnhh-mtv-quan-ly-quy-ngan-hang-tmcp-cong-thuong-viet-nam-cdl-da-mua-2000000-cp.chn",
@@ -2001,6 +1977,18 @@
   "body": "Công ty TNHH MTV Quản lý quỹ Ngân hàng TMCP Công Thương Việt Nam báo cáo về thay đổi sở hữu của cổ đông lớn Công ty Cổ phần Vận tải và Xếp dỡ Hải An như sau:",
   "pdf": "https://cafefnew.mediacdn.vn/download/021026/hah-bao-cao-ve-thay-doi-so-huu-cua-co-dong-lon-cong-ty-tnhh-mtv-quan-ly-quy-ngan-hang-tmcp-cong-thuong-viet-nam-0.pdf?v=1790907159000",
   "summary": "Công ty TNHH MTV Quản lý quỹ Ngân hàng TMCP Công Thương Việt Nam báo cáo công ty TNHH MTV Quản lý quỹ Ngân hàng TMCP Công Thương Việt Nam - cổ đông lớn đã mua 2.000.000 cổ phiếu. Người nội bộ hoặc cổ đông lớn mua vào thường được xem là tín hiệu tích cực về giá trị cổ phiếu.",
+  "summary_by": "rule"
+ },
+ {
+  "symbol": "DXP",
+  "title": "DXP: Bà Nguyễn Thị Thảo phụ trách Kế toán từ 30.9.2026",
+  "link": "https://cafef.vn/du-lieu/DXP-2989404/dxp-ba-nguyen-thi-thao-phu-trach-ke-toan-tu-3092026.chn",
+  "published": "2026-10-02T00:00:00+07:00",
+  "kind": "filing",
+  "category": "Announcement",
+  "body": "File đính kèm: 1.DXP_2026.10.2_404bc16_BanCheThongBaoThayDoiNhanSu.pdf 2.DXP_2026.10.2_84d12c0_BanCheChangeInPersonnel.pdf <div",
+  "pdf": "https://cafefnew.mediacdn.vn/download/021026/dxp-thay-doi-nhan-su-0-636592.pdf?v=1790914927432",
+  "summary": "Cảng Đoạn Xá (DXP) công bố bà Nguyễn Thị Thảo phụ trách Kế toán từ 30.9.2026. Công bố thông tin bắt buộc theo quy định.",
   "summary_by": "rule"
  },
  {
@@ -3792,18 +3780,6 @@
   "summary_by": "rule"
  },
  {
-  "symbol": "DVP",
-  "title": "DVP: Báo cáo tình hình Quản trị công ty 6 tháng đầu năm 2026",
-  "link": "https://cafef.vn/du-lieu/DVP-2942513/dvp-bao-cao-tinh-hinh-quan-tri-cong-ty-6-thang-dau-nam-2026.chn",
-  "published": "2026-07-31T00:00:00+07:00",
-  "kind": "filing",
-  "category": "Admin / legal",
-  "body": "Công ty Cổ phần Đầu tư và Phát triển Cảng Đình Vũ báo cáo tình hình Quản trị công ty 6 tháng đầu năm 2026 như sau:",
-  "pdf": "https://cafef1.mediacdn.vn/download/310726/dvp-bao-cao-tinh-hinh-quan-tri-cong-ty-6-thang-dau-nam-2026-0.pdf",
-  "summary": "Công ty Cổ phần Đầu tư và Phát triển Cảng Đình Vũ báo cáo tình hình Quản trị công ty 6 tháng đầu năm 2026. Thủ tục định kỳ hoặc hành chính, thường ít ảnh hưởng đến giá.",
-  "summary_by": "rule"
- },
- {
   "symbol": "CDN",
   "title": "CDN: Báo cáo quản trị công ty bán niên 2026",
   "link": "https://cafef.vn/du-lieu/CDN-2942928/cdn-bao-cao-quan-tri-cong-ty-ban-nien-2026.chn",
@@ -3813,6 +3789,18 @@
   "body": "File đính kèm: 1.CDN_2026.7.31_3734826_EN__corporategovernancereport.pdf 2.CDN_2026.7.31_7f625c7_VI_baocaoquantricongty.pdf <div",
   "pdf": "https://cafef1.mediacdn.vn/download/310726/cdn-bao-cao-quan-tri-cong-ty-ban-nien-2026-0-627942.pdf",
   "summary": "Cảng Đà Nẵng (CDN) công bố báo cáo quản trị công ty bán niên 2026. Thủ tục định kỳ hoặc hành chính, thường ít ảnh hưởng đến giá.",
+  "summary_by": "rule"
+ },
+ {
+  "symbol": "DVP",
+  "title": "DVP: Báo cáo tình hình Quản trị công ty 6 tháng đầu năm 2026",
+  "link": "https://cafef.vn/du-lieu/DVP-2942513/dvp-bao-cao-tinh-hinh-quan-tri-cong-ty-6-thang-dau-nam-2026.chn",
+  "published": "2026-07-31T00:00:00+07:00",
+  "kind": "filing",
+  "category": "Admin / legal",
+  "body": "Công ty Cổ phần Đầu tư và Phát triển Cảng Đình Vũ báo cáo tình hình Quản trị công ty 6 tháng đầu năm 2026 như sau:",
+  "pdf": "https://cafef1.mediacdn.vn/download/310726/dvp-bao-cao-tinh-hinh-quan-tri-cong-ty-6-thang-dau-nam-2026-0.pdf",
+  "summary": "Công ty Cổ phần Đầu tư và Phát triển Cảng Đình Vũ báo cáo tình hình Quản trị công ty 6 tháng đầu năm 2026. Thủ tục định kỳ hoặc hành chính, thường ít ảnh hưởng đến giá.",
   "summary_by": "rule"
  },
  {
@@ -3876,18 +3864,6 @@
   "summary_by": "rule"
  },
  {
-  "symbol": "GIC",
-  "title": "GIC: Báo cáo quản trị công ty bán niên năm 2026",
-  "link": "https://cafef.vn/du-lieu/GIC-2941870/gic-bao-cao-quan-tri-cong-ty-ban-nien-nam-2026.chn",
-  "published": "2026-07-30T00:00:00+07:00",
-  "kind": "filing",
-  "category": "Admin / legal",
-  "body": "File đính kèm: 1.GIC_2026.7.30_8f4fb83_Bao_cao_tinh_hinh_quan_tri_06_thang_2026_Report_on_Corporate_Governance_cbtt.pdf <div",
-  "pdf": "https://cafef1.mediacdn.vn/download/300726/gic-bao-cao-quan-tri-cong-ty-ban-nien-2026-0-627544.pdf",
-  "summary": "Đầu tư Dịch vụ và Phát triển Xanh (GIC) công bố báo cáo quản trị công ty bán niên năm 2026. Thủ tục định kỳ hoặc hành chính, thường ít ảnh hưởng đến giá.",
-  "summary_by": "rule"
- },
- {
   "symbol": "CCR",
   "title": "CCR: Báo cáo quản trị công ty bán niên 2026",
   "link": "https://cafef.vn/du-lieu/CCR-2941462/ccr-bao-cao-quan-tri-cong-ty-ban-nien-2026.chn",
@@ -3897,6 +3873,18 @@
   "body": "File đính kèm: 1.CCR_2026.7.30_09569bd_EN_ReportOnCorporateGovernance_First6monthsof_2026.pdf 2.CCR_2026.7.30_95b212d_VI_BaocaoQuanTri_6Tdaunam2026.pdf <div",
   "pdf": "https://cafef1.mediacdn.vn/download/300726/ccr-bao-cao-quan-tri-cong-ty-ban-nien-2026-0-627356.pdf",
   "summary": "Cảng Cam Ranh (CCR) công bố báo cáo quản trị công ty bán niên 2026. Thủ tục định kỳ hoặc hành chính, thường ít ảnh hưởng đến giá.",
+  "summary_by": "rule"
+ },
+ {
+  "symbol": "GIC",
+  "title": "GIC: Báo cáo quản trị công ty bán niên năm 2026",
+  "link": "https://cafef.vn/du-lieu/GIC-2941870/gic-bao-cao-quan-tri-cong-ty-ban-nien-nam-2026.chn",
+  "published": "2026-07-30T00:00:00+07:00",
+  "kind": "filing",
+  "category": "Admin / legal",
+  "body": "File đính kèm: 1.GIC_2026.7.30_8f4fb83_Bao_cao_tinh_hinh_quan_tri_06_thang_2026_Report_on_Corporate_Governance_cbtt.pdf <div",
+  "pdf": "https://cafef1.mediacdn.vn/download/300726/gic-bao-cao-quan-tri-cong-ty-ban-nien-2026-0-627544.pdf",
+  "summary": "Đầu tư Dịch vụ và Phát triển Xanh (GIC) công bố báo cáo quản trị công ty bán niên năm 2026. Thủ tục định kỳ hoặc hành chính, thường ít ảnh hưởng đến giá.",
   "summary_by": "rule"
  },
  {
@@ -4008,18 +3996,6 @@
   "summary_by": "rule"
  },
  {
-  "symbol": "VSG",
-  "title": "VSG: Thay đổi giấy đăng ký kinh doanh",
-  "link": "https://cafef.vn/du-lieu/VSG-2939434/vsg-thay-doi-giay-dang-ky-kinh-doanh.chn",
-  "published": "2026-07-28T00:00:00+07:00",
-  "kind": "filing",
-  "category": "Admin / legal",
-  "body": "Thay đổi giấy đăng ký kinh doanh File đính kèm: 1.VSG_2026.7.28_04e05e0_VSG__CBTT_32_Giay_CN_DKDN_thay_doi_lan_thu_20_Giay_hen_tra_KQ.kyso.pdf <div",
-  "pdf": "https://cafef1.mediacdn.vn/download/280726/vsg-thay-doi-giay-dang-ky-kinh-doanh-0-626848.pdf",
-  "summary": "Container Phía Nam (VSG) công bố thay đổi giấy đăng ký kinh doanh. Thủ tục định kỳ hoặc hành chính, thường ít ảnh hưởng đến giá.",
-  "summary_by": "rule"
- },
- {
   "symbol": "VIP",
   "title": "VIP: Báo cáo tình hình quản trị 6 tháng đầu năm 2026",
   "link": "https://cafef.vn/du-lieu/VIP-2939859/vip-bao-cao-tinh-hinh-quan-tri-6-thang-dau-nam-2026.chn",
@@ -4029,6 +4005,18 @@
   "body": "Công ty Cổ phần Vận tải Xăng dầu VIPCO công bố Báo cáo tình hình quản trị 6 tháng đầu năm 2026 như sau:",
   "pdf": "https://cafef1.mediacdn.vn/download/280726/vip-bao-cao-tinh-hinh-quan-tri-6-thang-dau-nam-2026-0.pdf",
   "summary": "Công ty Cổ phần Vận tải Xăng dầu VIPCO công bố báo cáo tình hình quản trị 6 tháng đầu năm 2026. Công bố thông tin bắt buộc theo quy định.",
+  "summary_by": "rule"
+ },
+ {
+  "symbol": "VSG",
+  "title": "VSG: Thay đổi giấy đăng ký kinh doanh",
+  "link": "https://cafef.vn/du-lieu/VSG-2939434/vsg-thay-doi-giay-dang-ky-kinh-doanh.chn",
+  "published": "2026-07-28T00:00:00+07:00",
+  "kind": "filing",
+  "category": "Admin / legal",
+  "body": "Thay đổi giấy đăng ký kinh doanh File đính kèm: 1.VSG_2026.7.28_04e05e0_VSG__CBTT_32_Giay_CN_DKDN_thay_doi_lan_thu_20_Giay_hen_tra_KQ.kyso.pdf <div",
+  "pdf": "https://cafef1.mediacdn.vn/download/280726/vsg-thay-doi-giay-dang-ky-kinh-doanh-0-626848.pdf",
+  "summary": "Container Phía Nam (VSG) công bố thay đổi giấy đăng ký kinh doanh. Thủ tục định kỳ hoặc hành chính, thường ít ảnh hưởng đến giá.",
   "summary_by": "rule"
  },
  {
@@ -4188,18 +4176,6 @@
   "summary_by": "rule"
  },
  {
-  "symbol": "TJC",
-  "title": "TJC: Nghị quyết HĐQT lựa chọn đơn vị kiểm toán các BCTC năm 2026",
-  "link": "https://cafef.vn/du-lieu/TJC-2933320/tjc-nghi-quyet-hdqt-lua-chon-don-vi-kiem-toan-cac-bctc-nam-2026.chn",
-  "published": "2026-07-20T00:00:00+07:00",
-  "kind": "filing",
-  "category": "Admin / legal",
-  "body": "File đính kèm: 1.TJC_2026.7.20_77dfe83_CBTT_Nghi_quyet_HDQT_so_10__Full.pdf <div",
-  "pdf": "https://cafef1.mediacdn.vn/download/200726/tjc-nghi-quyet-hoi-dong-quan-tri-0-625127.pdf",
-  "summary": "Dịch vụ Vận tải và Thương mại (TJC) công bố nghị quyết HĐQT lựa chọn đơn vị kiểm toán các báo cáo tài chính năm 2026. Thủ tục định kỳ hoặc hành chính, thường ít ảnh hưởng đến giá.",
-  "summary_by": "rule"
- },
- {
   "symbol": "ULG",
   "title": "HNX: Bản công bố thông tin của CTCP Logistics U&I (ULG)",
   "link": "https://cafef.vn/du-lieu/ULG-2933679/hnx-ban-cong-bo-thong-tin-cua-ctcp-logistics-ui-ulg.chn",
@@ -4221,6 +4197,18 @@
   "body": "Quyết định chấp thuận đăng ký giao dịch cổ phiếu của CTCP Logistics U&I (ULG) File đính kèm: 1.960-qd_0001.pdf <div",
   "pdf": "https://cafef1.mediacdn.vn/download/200726/hnx-quyet-dinh-chap-thuan-dang-ky-giao-dich-co-phieu-cua-ctcp-logistics-u-i-ulg-0-60023069.pdf",
   "summary": "HNX thông báo quyết định chấp thuận đăng ký giao dịch 72.000.000 cổ phiếu của Công ty Cổ phần Logistics U&I (ULG). Số cổ phiếu lưu hành tăng, có thể pha loãng EPS; xem giá phát hành và mục đích.",
+  "summary_by": "rule"
+ },
+ {
+  "symbol": "TJC",
+  "title": "TJC: Nghị quyết HĐQT lựa chọn đơn vị kiểm toán các BCTC năm 2026",
+  "link": "https://cafef.vn/du-lieu/TJC-2933320/tjc-nghi-quyet-hdqt-lua-chon-don-vi-kiem-toan-cac-bctc-nam-2026.chn",
+  "published": "2026-07-20T00:00:00+07:00",
+  "kind": "filing",
+  "category": "Admin / legal",
+  "body": "File đính kèm: 1.TJC_2026.7.20_77dfe83_CBTT_Nghi_quyet_HDQT_so_10__Full.pdf <div",
+  "pdf": "https://cafef1.mediacdn.vn/download/200726/tjc-nghi-quyet-hoi-dong-quan-tri-0-625127.pdf",
+  "summary": "Dịch vụ Vận tải và Thương mại (TJC) công bố nghị quyết HĐQT lựa chọn đơn vị kiểm toán các báo cáo tài chính năm 2026. Thủ tục định kỳ hoặc hành chính, thường ít ảnh hưởng đến giá.",
   "summary_by": "rule"
  },
  {
@@ -4260,18 +4248,6 @@
   "summary_by": "rule"
  },
  {
-  "symbol": "PSP",
-  "title": "PSP: Ký hợp đồng kiểm toán báo cáo tài chính năm 2026",
-  "link": "https://cafef.vn/du-lieu/PSP-2931930/psp-ky-hop-dong-kiem-toan-bao-cao-tai-chinh-nam-2026.chn",
-  "published": "2026-07-17T00:00:00+07:00",
-  "kind": "filing",
-  "category": "Admin / legal",
-  "body": "Ký hợp đồng kiểm toán báo cáo tài chính năm 2026 . File đính kèm: 1.PSP_2026.7.17_a0b2aa8_413_Cong_bo_thong_tin_ve_viec_ky_Hop_dong_kiem_toan_cho_nam_tai_chinh_2026_signed.pdf <div",
-  "pdf": "https://cafef1.mediacdn.vn/download/170726/psp-ky-hop-dong-kiem-toan-bao-cao-tai-chinh-nam-2026-0-624972.pdf",
-  "summary": "Cảng Dịch vụ Dầu khí Đình Vũ (PSP) công bố ký hợp đồng kiểm toán báo cáo tài chính năm 2026. Thủ tục định kỳ hoặc hành chính, thường ít ảnh hưởng đến giá.",
-  "summary_by": "rule"
- },
- {
   "symbol": "PJT",
   "title": "PJT: Quyết định của HĐQT về việc phê duyệt bổ sung danh mục, chủ trương đầu tư mua Trụ sở Văn phòng làm việc",
   "link": "https://cafef.vn/du-lieu/PJT-2932107/pjt-quyet-dinh-cua-hdqt-ve-viec-phe-duyet-bo-sung-danh-muc-chu-truong-dau-tu-mua-tru-so-van-phong-lam-viec.chn",
@@ -4281,6 +4257,18 @@
   "body": "Công ty Cổ phần Vận tải Xăng dầu Đường thủy Petrolimex thông báo Quyết định của HĐQT về việc phê duyệt bổ sung danh mục, chủ trương đầu tư mua Trụ sở Văn phòng làm việc như sau:",
   "pdf": "https://cafef1.mediacdn.vn/download/170726/pjt-quyet-dinh-cua-h-qt-ve-viec-phe-duyet-bo-sung-danh-muc-chu-truong-dau-tu-mua-tru-so-van-phong-lam-viec-0.pdf",
   "summary": "Công ty Cổ phần Vận tải Xăng dầu Đường thủy Petrolimex thông báo quyết định của HĐQT về việc phê duyệt bổ sung danh mục, chủ trương đầu tư mua Trụ sở Văn phòng làm việc. Kế hoạch mở rộng năng lực: cần vốn lớn, tác động đến lợi nhuận thường sau 1–2 năm.",
+  "summary_by": "rule"
+ },
+ {
+  "symbol": "PSP",
+  "title": "PSP: Ký hợp đồng kiểm toán báo cáo tài chính năm 2026",
+  "link": "https://cafef.vn/du-lieu/PSP-2931930/psp-ky-hop-dong-kiem-toan-bao-cao-tai-chinh-nam-2026.chn",
+  "published": "2026-07-17T00:00:00+07:00",
+  "kind": "filing",
+  "category": "Admin / legal",
+  "body": "Ký hợp đồng kiểm toán báo cáo tài chính năm 2026 . File đính kèm: 1.PSP_2026.7.17_a0b2aa8_413_Cong_bo_thong_tin_ve_viec_ky_Hop_dong_kiem_toan_cho_nam_tai_chinh_2026_signed.pdf <div",
+  "pdf": "https://cafef1.mediacdn.vn/download/170726/psp-ky-hop-dong-kiem-toan-bao-cao-tai-chinh-nam-2026-0-624972.pdf",
+  "summary": "Cảng Dịch vụ Dầu khí Đình Vũ (PSP) công bố ký hợp đồng kiểm toán báo cáo tài chính năm 2026. Thủ tục định kỳ hoặc hành chính, thường ít ảnh hưởng đến giá.",
   "summary_by": "rule"
  },
  {
@@ -4428,27 +4416,15 @@
   "summary_by": "rule"
  },
  {
-  "symbol": "VGR",
-  "title": "VGR: Ký hợp đồng kiểm toán báo cáo tài chính năm 2026",
-  "link": "https://cafef.vn/du-lieu/VGR-2923221/vgr-ky-hop-dong-kiem-toan-bao-cao-tai-chinh-nam-2026.chn",
-  "published": "2026-07-05T23:00:00+07:00",
-  "kind": "filing",
-  "category": "Admin / legal",
-  "body": "Ký hợp đồng kiểm toán báo cáo tài chính năm 2026 . File đính kèm: 1.VGR_2026.7.5_ed0df0d_EN_Notice_of_signing_audit_contract.pdf <div",
-  "pdf": "https://cafef1.mediacdn.vn/download/050726/vgr-ky-hop-dong-kiem-toan-bao-cao-tai-chinh-nam-2026-0-623050.pdf",
-  "summary": "Cảng Xanh Vip (VGR) công bố ký hợp đồng kiểm toán báo cáo tài chính năm 2026. Thủ tục định kỳ hoặc hành chính, thường ít ảnh hưởng đến giá.",
-  "summary_by": "rule"
- },
- {
-  "symbol": "PSP",
-  "title": "PSP: Quyết định xử phạt vi phạm hành chính về thuế",
-  "link": "https://cafef.vn/du-lieu/PSP-2923212/psp-quyet-dinh-xu-phat-vi-pham-hanh-chinh-ve-thue.chn",
-  "published": "2026-07-05T22:42:00+07:00",
-  "kind": "filing",
-  "category": "Penalty",
-  "body": "Quyết định xử phạt vi phạm hành chính về thuế . File đính kèm: 1.PSP_2026.7.5_0b4d343_2478_Quyet_dinh_Xu_phat_vi_pham_hanh_chinh_Decision_On_sanctioning_administrative_violations_signed.pdf <div",
-  "pdf": "https://cafef1.mediacdn.vn/download/050726/psp-quyet-dinh-xu-phat-vi-pham-hanh-chinh-ve-thue-0-623046.pdf",
-  "summary": "Cảng Dịch vụ Dầu khí Đình Vũ (PSP) công bố quyết định xử phạt vi phạm hành chính về thuế. Bị cơ quan nhà nước xử phạt; thường số tiền nhỏ nhưng nên xem nguyên nhân và có lặp lại không.",
+  "symbol": "CDN",
+  "title": "Chào năm mới 2027 – Vững bến Vươn khơi",
+  "link": "https://danangport.com/chao-nam-moi-2027-vung-ben-vuon-khoi/",
+  "published": "2027-01-01T11:11:41+07:00",
+  "kind": "website",
+  "category": "Investment / expansion",
+  "body": "❤️ Chào đón năm mới 2027, Cảng Đà Nẵng trân trọng gửi đến Quý Khách hàng, Quý Đối tác cùng toàn thể cán bộ, công nhân viên và gia đình lời chúc SỨC KHỎE – BÌNH AN – HẠNH PHÚC – THÀNH CÔNG – THỊNH VƯỢNG. Chúc Quý Khách hàng, Quý Đối tác tiếp tục",
+  "pdf": "",
+  "summary": "❤️ Chào đón năm mới 2027, Cảng Đà Nẵng trân trọng gửi đến Quý Khách hàng, Quý Đối tác cùng toàn thể cán bộ, công nhân viên và gia đình lời chúc SỨC KHỎE – BÌNH AN – HẠNH PHÚC – THÀNH CÔNG – THỊNH VƯỢNG. Chúc Quý Khách hàng, Quý Đối tác tiếp tục",
   "summary_by": "rule"
  },
  {
